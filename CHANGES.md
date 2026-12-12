@@ -1,3 +1,65 @@
+# SPIDERS.Mk1 — field baselines: normal flight and bench (2026-12-12)
+
+Tuned on `LIVE-20261212-045245-656f` (normal flight, 61 alerts / 4 incidents → 1 / 0) and `LIVE-20261210-133953-6c69` (stationary bench, indoors, 162 / 2 → 7 / 0). Tests: `backend/tests/test_field_baselines.py`.
+
+| Detector | Cause of the false alerts | Change (keys in `configs/default.yaml`) |
+|---|---|---|
+| GPS_INTEGRITY, baro/GPS altitude, Lua GPS | Indoor fix with 4–6 satellites wanders by itself | Ignored only while **disarmed** and the fix was below `min_sats`/`max_hdop` in the last `ground_settle_s`. Armed behaviour is unchanged |
+| IMU_CONSISTENCY | IMU samples 250 ms apart were compared, so vehicle motion looked like divergence | Only pairs within `max_pair_skew_ms` are compared; `persistence_s` 2 → 3 because there are half as many pairs; residual limits unchanged |
+| BATTERY | No battery monitor fitted (0.17 V all session) | Idle until a pack voltage ≥ `min_pack_voltage_v` has been seen |
+| MAVLINK_RATE | CUSUM `k` was below the mean of its noise input; Lua bridge banner every 60 s; one alert per message when the link drops | `cusum_k` 0.5 → 1.5, `burst_floor_hz`, silent vehicle left to HEARTBEAT |
+| MAVLINK_SEQUENCE | 11–13 % loss is normal on the 57600-baud radio; sequence compared across long silence | `loss_ratio_threshold` 0.10 → 0.20, `resync_after_s` |
+| PUSHPAK_FC | Vehicle reports its GCS silent, but this GCS never transmits; crash-check disarm read as command attack; 1–3 lost FC_EVENT lines | `gcs_silence_expected`, a crash-check disarm is attributed to the crash, not to a command attack, `event_gap_min_missing` |
+| SENSOR_HEALTH | `PREARM_CHECK` unhealthy on the bench | Reported only while armed |
+
+* **Crash alert:** FLIGHT_MODE raises one CRITICAL alert, "CRASH detected by the autopilot", from ArduPilot's crash-check message (`CRASH` in the timeline). It opens no incident.
+* **Import fix:** captures that start mid-message (`LIVE-…-6c69`, `LIVE-…-656f` and others) were rejected as "unrecognised format"; `detect_format` now accepts them.
+
+---
+
+# SPIDERS.Mk1 — GPS_INTEGRITY drift counter cap (2026-12-12)
+
+`backend/app/ids/gps.py`: the slow-drift CUSUM is capped at 4 × `cusum_h` (48). A 1–2 s GPS jump used to leave "Slow GPS drift" alerts repeating for 3–6 minutes; they now stop within 15 s. `CUSUM` in `stats.py` takes an optional `cap`; its other users are unchanged. Held offsets of about 8 m reach SUSPECTED less often, and offsets below 15 m stay SUSPECTED for less time. Tests: `backend/tests/test_gps_cusum.py`. Details: `docs/GNSS_INTEGRITY.md` §3.8.
+
+---
+
+# SPIDERS.Mk1 — firmware attack lab, native PARAMETER fix (2026-12-02)
+
+The GCS Attack Lab runs simulated MAVLink through the GCS; this adds the same kind of lab for the **firmware**: real ArduCopter SITL with AP_IDS, the GNSS engine and the Lua scripts, attacked and scored per layer.
+
+| Area | Change | Tests |
+|---|---|---|
+| Firmware attack lab | `firmware/attack_lab/run_firmware_attack_lab.py`: 10 tests (benign flight; GNSS drag-off and jump; IMU bias; rogue commands, parameter writes, mission upload and offboard hijack from SYSID 42; RC loss; GCS link loss), N runs each with random strength and timing. Scores detection rate, latency, CONFIRMED rate, peak confidence and false alarms for native AP_IDS, Lua and the GNSS engine; cost as host CPU per simulated second, Lua heap (`SCR`) and `IDSP.Pkts`. `ids_probe.lua` is a test-only script that exposes native detector state through `ids:get_channel`. Output in `validation/firmware/` | 30 SITL flights; all 10 tests pass, 0 false alarms, 0 Lua errors. Findings: `validation/firmware/FINDINGS.md` |
+| Native PARAMETER | `ParameterDetector::seed()`; `AP_IDS_Adapters.cpp` seeds the track from `AP_Param`'s current value before an untrusted `PARAM_SET` is applied, so the first write of a parameter is scored. `firmware/GNSSIntegrity_snapshot/fw14_param_seed.patch` (applies after `fw13`) | Lab FW-TC-06: native 0/3 → 3/3 CONFIRMED, 0.2 s. FW-TC-01 now includes trusted pre-flight sensitive writes and is scored from boot: 0 false alarms. All other tests unchanged. Snapshot + tracked patch + `fw01` + `fw01b` + `fw13` + `fw14` reproduces the WSL tree exactly |
+| GCS flight-mode names | Live `HEARTBEAT`: the mode table now follows the vehicle type (`mavutil.mode_mapping_bynumber`: Copter/Heli, Plane/VTOL, Rover/Boat, Sub, Tracker, Blimp); PX4 uses `interpret_px4_mode`; an unknown type shows `MODE_<n>` instead of a Copter guess (`mavlink/normalizer.py`). DataFlash import: the table follows the firmware named in the log's first `MSG` (`sources/files.py`). Before this, every vehicle was decoded with Copter's table (a Plane in AUTO showed as `OF_LOITER`), which also fed wrong names to the mission, offboard and flight-mode checks | `tests/test_mode_names.py` (18 cases; 13 failed before the fix); full backend suite 191 passed, 3 skipped; a real ArduCopter SITL log decodes STABILIZE → GUIDED → AUTO → BRAKE → LOITER → LAND |
+| Offboard hijack | Native: `OffboardDetector` scores an unexpected sender streaming setpoints to an armed vehicle ≥ 0.60 (≥ 0.80 in GUIDED); the adapter counts the vehicle's own SYSID (onboard companion) as expected (`fw14b_offboard_hijack.patch`, applies after `fw14`). Lua: `offboard_confirm.lua` re-checks GCS silence for the whole GUIDED period and makes GUIDED-by-command with the configured GCS silent SUSPECTED on its own while flying. ROMFS zip and the tree's `ROMFS_custom` resynced | Lab FW-TC-10: native SUSPECTED at 18 s → 3/3 CONFIRMED at 0.4 s; Lua 0/3 → 3/3 at 2.6 s. New benign FW-TC-11 (trusted GCS flies GUIDED with a setpoint stream): 0 alarms. Full lab (11 tests × 3) all pass, other tests unchanged. 2 new Lua desk tests (the hijack test gives no alarm on the old script); 29 passed |
+| Cost | 9 scripts: +7% host CPU in SITL (116.8 → 125.4 ms per simulated second, back to back); Lua heap 18.6 KB → 198.5 KB, peak 200.8 KB = 98% of the default `SCR_HEAP_SIZE` | `results_no_scripts.json`, `results_cost_with_scripts.json` |
+
+Pixhawk6C image rebuilt with `fw14` (`build_out/superseded_fw14/arducopter_fw14.apj`, APJ sha256 `a4224701…`), then again with `fw14b` and the new `offboard_confirm.lua` (see the offboard row): `firmware/build_out/arducopter_fw14b.apj` (APJ sha256 `56a04842…`, 0 errors, 0 warnings, 329,016 B flash free, all 10 embedded scripts match `firmware/scripts`). The 19 Nov image is kept in `build_out/superseded_fw13_fw01_fw01b/`. Not run on hardware yet, and not a release image (FW-00).
+
+Still open: only the GNSS engine sees a consistent GNSS drag-off; the engine alarms on IMU faults; Lua heap margin. See FW-14 in `firmware/FIRMWARE_WORK_REQUIRED.md`.
+
+---
+
+# SPIDERS.Mk1 — Pixhawk 6C stack overflow fix, FW-01 IDST/IDSP timing (2026-11-19)
+
+Found while preparing the first bench run on an STM32H743: the Pixhawk6C build warned `frame size of 8496 bytes is larger than 1300 bytes`, which SITL (megabyte stacks) never shows. The changes ship as three patches against the flat `libraries/AP_IDS/` tree (`firmware/GNSSIntegrity_snapshot/fw*.patch`); the engine fix is also in `firmware/native/`. Nothing has run on a Pixhawk yet.
+
+| Area | Change | Tests |
+|---|---|---|
+| Firmware blocker | `InertialPropagator::reset()` was `*this = InertialPropagator();`: an 8.5 KB temporary on a main-thread stack of 7,168 B (`HAL_PROCESS_STACK_SIZE 0x1C00`), reached through the first `update_ids()` → `AP_IDS::init()`. It now constructs in place: frame 8,512 B → 16 B. `fw13_propagator_reset_stack.patch` | 2 new host tests (a reset propagator behaves exactly like a new one after the history ring wrapped and the gravity monitor tripped; repeatable); three deliberately broken `reset()` variants are all caught; Pixhawk6C build 0 warnings; ELF scan: `reset()` 16 B, largest AP_IDS/GNSSInt frame 700 B |
+| Guard | `run_tests.sh` and `test_native_gnss_integrity.py` compile the engine with `-Wframe-larger-than=1300` (ArduPilot's limit). The old code fails it (8,496 B); every other engine file passes | confirmed failing on the old code |
+| IDST timing | `AP_IDS::update()` is timed (max, 64-bin p99, overruns, worst stage) and logged as `IDST` about once a second. Portable core `native/AP_IDS/AP_IDS_Timing.h`; `fw01_idst_timing.patch`. Differences from the FW-01 text are listed in `FIRMWARE_WORK_REQUIRED.md` | `test_idst_timing.cpp` 110 checks (9 broken variants caught; includes the packet monitor) via `test_native_idst_timing.py`. SITL log: 39 `IDST` rows at 1.00 s spacing, format `QIIIIH`. Injected 200 µs / 1500 µs delays gave the right stage (`Det` 0 → 5), overrun count and p99 (SITL's clock steps in 833 µs, so values are multiples of that) |
+| IDSP timing | `AP_IDS::handle_mavlink()` (per-packet MAVLink, Command, Parameter and Offboard work, which runs from `packetReceived`, not from `update_ids`) gets its own monitor and record: `IDSP QIIIIIH TimeUS, Boot, MaxUs, P99Us, Overruns, Pkts, Msg`. 4 µs bins; overrun threshold 180 µs (the declared GCS `update_receive` task budget); `Msg` is the slowest packet's message id. `fw01b_idst_packet_timing.patch` (applies on top of `fw01`) | SITL with a test GCS sending real packets: `Pkts` 505 of 505 sent. With a test-only delay on `COMMAND_LONG`: `Overruns` 33 of 33 sent, `Msg` 76. Pixhawk6C: 0 warnings, +4 B flash and +292 B RAM over fw13 + fw01 |
+| Build | Pixhawk6C ArduCopter 4.7.1 with all three patches: 0 errors, 0 warnings; +588 B flash (1,636,636 vs 1,636,048 B), +580 B RAM; 329,440 B flash free. SITL boots the engine: `IDSG` INITIALIZING → NO_TRUSTED_SEED → VALID | built in a throwaway copy of the WSL tree, apt `arm-none-eabi-g++ 13.2.1` |
+| Engine host suite | now 30 tests, 250 checks (was 153) | `test_native_gnss_integrity.py` |
+| Image | All three patches applied to the live WSL tree (`/root/ardupilot-471`; backups of `libraries/AP_IDS` in `/root/ap_ids_backup_before_fw01_fw13` and `/root/ap_ids_backup_before_fw01b`) and Pixhawk6C built: `firmware/build_out/` holds the APJ, the ELF and `BUILD_INFO.txt` with SHA-256s; the first image (without `IDSP`) is kept in `build_out/superseded_fw13_fw01/`. The APJ is byte-identical to the one verified in the throwaway copy. The sizes of all 10 embedded Lua scripts equal `firmware/scripts`, so DISC-005 is closed for this image. Not a release image (FW-00 still open: the tree is not a clean commit) | `./waf copter`: 0 errors, 0 warnings; ELF: `reset()` 16 B; `IDST` and `IDSP` format strings present; embedded-scripts check repeated on the final build |
+| Docs | FW-01 status, patch steps in `BUILD_AND_LINKING.md`, native README counts | — |
+
+Still open (see `firmware/FIRMWARE_WORK_REQUIRED.md`): the main-thread stack high-water mark and `update_ids()` run time are still unmeasured on the H743; the `update_ids` overrun budget is 500 µs in the Copter patch but 900 µs in FW-01 (`IDSP` uses 180 µs, the declared `update_receive` budget). The snapshot tarball was not regenerated, and `firmware/native/.../GNSSIntegrity.cpp` already differs from the snapshot copy (casts at lines 248–251).
+
+---
+
 # SPIDERS.Mk1 — SITL autotest fixes, script binding fixes (2026-11-11)
 
 Found by running the ArduPilot autotests and the scripts on 4.7.1 SITL instead of only the Lua mocks.
@@ -110,3 +172,13 @@ Start using the repository's existing launcher (`scripts/start.sh` or `scripts/s
 - DJI FlightRecord TXT v1–12 can be decoded when `pydjirecord` is installed. DJI v13–14 frame data requires per-flight DJI API keychains; this patch does not fetch/store API keys or bypass encryption. DJI aircraft DAT is only structurally triaged unless a compatible dedicated decoder is separately installed.
 - The isolated parser worker uses process limits and timeout. Bubblewrap adds read-only filesystem/network/capability isolation on Linux. Without Bubblewrap, the fallback is not a complete OS sandbox.
 - Behavioural ML is unsupervised per-recording screening (MAD + optional IsolationForest), not a validated general-purpose fault or intrusion classifier.
+
+---
+
+# Firmware builder (5 Dec 2026)
+
+* `firmware/builder/`: `fwbuild.py` builds ArduPilot 4.7.1 + AP_IDS + fw13/fw01/fw01b/fw14/fw14b + the Lua scripts for any ArduPilot board (copter or heli); `build_firmware.ps1` runs it in WSL; `targets.json` presets; `test_matrix.py` builds a board set and reports; `compat/` holds toolchain-compatibility patches (gcc 13 vs ChibiOS `-Waddress`).
+* GCS: **System → Firmware Builder** page (Engineer role) and `/api/firmware/*` (`backend/app/firmware_builder.py`). Builds files only; never flashes or contacts a vehicle. New config section `firmware_builder:`.
+* Attack lab: `--frame` (quad, X, hexa, octa, octa-quad, y6, tri, dodeca-hexa, heli); the stall watchdog now only fires when simulated time stops.
+* **Fix `mission_confirm.lua`:** HOME (mission item 0) is no longer fingerprinted. ArduPilot re-sets HOME at arming, which raised a false MISSION alarm on a benign helicopter flight. Regression test `test_home_reset_at_arming_is_not_tampering`. `ROMFS_custom_fixed.zip` updated. Pixhawk6C image rebuilt with it by the builder: `build_out/arducopter_fw14b_mfix.apj` (APJ SHA-256 `a3f2b38a…`, all 10 embedded scripts byte-identical to `firmware/scripts`, embedded defaults `SCR_ENABLE 1`, `SCR_HEAP_SIZE 400000`); the old image is in `build_out/superseded_fw14b/`. `build_out_pxfmini/` still embeds the old script. Bench checklist updated.
+* Validation: `validation/firmware_builder/REPORT.md`: 18 board builds pass; the builder's SITL image passes the attack lab; 9 airframes pass benign + attack tests.

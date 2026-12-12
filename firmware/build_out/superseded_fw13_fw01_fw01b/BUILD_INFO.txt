@@ -1,0 +1,14 @@
+SPIDERS.Mk1 Pixhawk6C image: FW-13 stack fix + FW-01 IDST (task) + IDSP (per-packet) timing
+built:        2026-11-19T12:13:53Z  (UTC, WSL clock)
+tree:         /root/ardupilot-471  HEAD=dbe7921  branch=feature/gnss-integrity-physics
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      fw13_propagator_reset_stack.patch   b1cea2f46221b475...
+              fw01_idst_timing.patch              8a7094db5ab90711...
+              fw01b_idst_packet_timing.patch      96e23a1577c5d50c...  (needs fw01)
+apj sha256:   77bed71d8203ad1be066530ac431c6f457c503cb38490a132bdcb61197c69220
+elf sha256:   28faf3ef30131a1d540d51f2d05ae3517e6ed6830a3ffdc76082879a6a3111e0
+size:         bin/arducopter   1632008      4628   160656               1636636          329440  Not Applicable         
+supersedes:   superseded_fw13_fw01/ (APJ sha256 16ad724f13a49c6e96e7ff40f5bbe3c27a9db7a9bfd23db678b8d88155851abc): same image without IDSP
+NOT A RELEASE: FW-00 (release baseline, clean commit) is still open. Bench use only, props off.
+Bench: LOG_DISARMED=1 to record while disarmed; SCR_ENABLE=1, SCR_HEAP_SIZE=400000 for the Lua scripts.
+Read the LAST IDST row (update_ids task) and the LAST IDSP row (per MAVLink packet) of the .bin.

@@ -1,0 +1,27 @@
+SPIDERS.Mk1 custom image: Pixhawk6C / heli
+built:        2026-12-05T07:44:44+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+defines:      (none)
+scripts:      embed (10 embedded in ROMFS)
+defaults:     SCR_ENABLE=1
+arducopter-heli.apj         6fc2f4cc73d978366076bfde2076a67afab72d0c01ed865edd45197ec1ebd03c  1480931 B
+arducopter-heli.bin         7516844b33331d8abe8ccfe013f6b74ce6cdc94984013b049832c21b20cbf202  1629648 B
+arducopter-heli.abin        3d8b8142d26bdf17e5cd93b52aced47950f5bada660a6cd8fd97d60726014876  1629743 B
+arducopter-heli.elf         9e9cddada817834ec65aaae154173404f3f30ddfa0504bcd0a89566e0660ba16  3376660 B
+size:
+  Target               Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter-heli   1625016      4628   161320               1629644          336432  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

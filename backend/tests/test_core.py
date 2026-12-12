@@ -31,6 +31,32 @@ def run(scenario, rules=True, fault=None, duration=120):
     return p, err
 
 
+def _param_stream(name, duration=300, period=32):
+    """Heartbeats at 1 Hz from SYSID 1 plus a PARAM_VALUE for `name` that increments every `period` s,
+    like ArduPilot re-sending STAT_RUNTIME."""
+    from pymavlink.dialects.v20 import ardupilotmega as mav
+    m = mav.MAVLink(None, srcSystem=1, srcComponent=1)
+    p = Pipeline(session_id="T", kind="test", source_desc="param", config=CFG, registry=REG, errors=ErrorRegistry(),
+                 capabilities={}, allocator=IncidentIdAllocator())
+    for s in range(duration):
+        hb = m.heartbeat_encode(mav.MAV_TYPE_QUADROTOR, mav.MAV_AUTOPILOT_ARDUPILOTMEGA, 81, 0, mav.MAV_STATE_STANDBY)
+        p.handle_item(SourceItem("frame", 1000.0 + s, bytes(hb.pack(m)), link="test", source="LIVE"))
+        if s % period == 0:
+            pv = m.param_value_encode(name.encode(), float(45000 + s), mav.MAV_PARAM_TYPE_INT32, 900, 1)
+            p.handle_item(SourceItem("frame", 1000.0 + s + 0.5, bytes(pv.pack(m)), link="test", source="LIVE"))
+    return p
+
+
+def test_stat_counters_are_not_parameter_anomalies():
+    # Regression: live Erle-Brain capture raised "Parameter anomaly: STAT_RUNTIME" every 32 s.
+    assert "PARAMETER" not in dets(_param_stream("STAT_RUNTIME"))
+    assert "PARAMETER" not in dets(_param_stream("STAT_FLTTIME"))
+
+
+def test_unexplained_parameter_change_still_detected():
+    assert "PARAMETER" in dets(_param_stream("WPNAV_SPEED"))
+
+
 def dets(p):
     return {a["detector"] for a in p.alerts.values() if a["state"] in ("ANOMALOUS", "SUSPECTED", "CONFIRMED")}
 

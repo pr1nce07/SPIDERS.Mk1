@@ -1,0 +1,73 @@
+{
+  "board": "CubeOrange",
+  "vehicle": "copter",
+  "target": "cubeorange",
+  "scripts": "embed",
+  "params": {
+    "SCR_ENABLE": "1",
+    "SCR_HEAP_SIZE": "400000",
+    "FRAME_CLASS": "2"
+  },
+  "defines": [],
+  "flash_kb": 2048,
+  "scripting": true,
+  "warnings": [],
+  "extra_patches": [],
+  "overlays": [],
+  "built": "2026-12-05T07:28:30+00:00",
+  "embedded_scripts": [
+    "scripts/command_confirm.lua",
+    "scripts/gps_confirm.lua",
+    "scripts/ids_gcs_bridge.lua",
+    "scripts/imu_confirm.lua",
+    "scripts/jamming_confirm.lua",
+    "scripts/mavlink_confirm.lua",
+    "scripts/mission_confirm.lua",
+    "scripts/modules/ids_common.lua",
+    "scripts/offboard_confirm.lua",
+    "scripts/parameter_confirm.lua"
+  ],
+  "artifacts": [
+    {
+      "file": "arducopter.apj",
+      "sha256": "319130c06760095477ad69c48d740953b0513d26adf814dc8f0ea9b1e67f9446",
+      "bytes": 1539873
+    },
+    {
+      "file": "arducopter.bin",
+      "sha256": "7c1a4e5c59cf967363b33178ceb3131bcc80db158d86c92ec3947cfd25aafa4a",
+      "bytes": 1691120
+    },
+    {
+      "file": "arducopter.abin",
+      "sha256": "c7fbd1347d0933f45ba1f56f429ef1e38d6844071b4ff4ce50d5097dfce660bd",
+      "bytes": 1691215
+    },
+    {
+      "file": "arducopter.elf",
+      "sha256": "8c16f5a745e57ee9bb47428590cbcc4832dcd7885fb9b4b09f4a147eccd36c29",
+      "bytes": 3470988
+    }
+  ],
+  "symbol_checks": {
+    "native AP_IDS": true,
+    "fw14 parameter seed": true,
+    "fw01 IDST timing": true,
+    "GNSS integrity engine": true,
+    "ids Lua binding": true
+  },
+  "size_summary": [
+    "Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)",
+    "bin/arducopter   1686488      4628   158808               1691116          274960  Not Applicable         "
+  ],
+  "base_commit": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+  "patches": [
+    "ardupilot_tracked_changes.patch",
+    "fw13_propagator_reset_stack.patch",
+    "fw01_idst_timing.patch",
+    "fw01b_idst_packet_timing.patch",
+    "fw14_param_seed.patch",
+    "fw14b_offboard_hijack.patch"
+  ],
+  "toolchain": "arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009"
+}

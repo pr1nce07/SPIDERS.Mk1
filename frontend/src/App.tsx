@@ -17,6 +17,7 @@ import Logs from "./pages/Logs";
 import HealthPage from "./pages/Health";
 import Settings from "./pages/Settings";
 import Silktrace from "./pages/Silktrace";
+import Firmware from "./pages/Firmware";
 import { setTheme, useTheme } from "./lib/theme";
 
 
@@ -33,6 +34,7 @@ const ICONS: Record<string, JSX.Element> = {
   logs: I("M6 3h9l4 4v14H6z|M14 3v5h5|M9 13h6|M9 17h6"),
   health: I("M3 12h4l3-7 4 14 3-7h4"),
   silktrace: I("M4 5h16v14H4z|M8 9h8|M8 13h5|M16 16l2 2 3-4"),
+  firmware: I("M7 7h10v10H7z|M10 10h4v4h-4z|M9 3v4|M15 3v4|M9 17v4|M15 17v4|M3 9h4|M3 15h4|M17 9h4|M17 15h4"),
   settings: I("M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z|M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"),
 };
 
@@ -47,6 +49,7 @@ const NAV: { id: string; label: string; modes: Mode[] }[] = [
   { id: "replay", label: "Replay", modes: ["INVESTIGATOR", "ENGINEER"] },
   { id: "packets", label: "Packets", modes: ["INVESTIGATOR", "ENGINEER"] },
   { id: "logs", label: "Logs", modes: ["INVESTIGATOR", "ENGINEER"] },
+  { id: "firmware", label: "Firmware Builder", modes: ["ENGINEER"] },
   { id: "health", label: "Health", modes: ["ENGINEER", "OPERATOR"] },
   { id: "settings", label: "Settings", modes: ["OPERATOR", "INVESTIGATOR", "ENGINEER"] },
 ];
@@ -192,7 +195,7 @@ export default function App() {
   }, [navOpen]);
   const Page = {
     dashboard: Dashboard, flight: Flight, ids: IDSPage, builder: Builder, alerts: Alerts, incidents: Incidents, forensics: Silktrace,
-    replay: Replay, packets: Packets, logs: Logs, health: HealthPage, settings: Settings, silktrace: Silktrace,
+    replay: Replay, packets: Packets, logs: Logs, health: HealthPage, settings: Settings, silktrace: Silktrace, firmware: Firmware,
   }[page] || Dashboard;
 
   return (
@@ -212,7 +215,7 @@ export default function App() {
               { label: "WORKSPACE", ids: ["dashboard", "flight", "ids", "builder"] },
               { label: "SECURITY INTELLIGENCE", ids: ["alerts", "incidents", "silktrace", "replay"] },
               { label: "DATA EXPLORER", ids: ["packets", "logs"] },
-              { label: "SYSTEM", ids: ["health", "settings"] },
+              { label: "SYSTEM", ids: ["firmware", "health", "settings"] },
             ] as const).map((group) => {
               const groupItems = group.ids.map((id) => NAV.find((n) => n.id === id)!).filter((n) => items.includes(n));
               if (!groupItems.length) return null;

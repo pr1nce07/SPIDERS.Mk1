@@ -1,0 +1,335 @@
+diff --git a/libraries/AP_IDS/AP_IDS.cpp b/libraries/AP_IDS/AP_IDS.cpp
+index 1f908f4..094b294 100644
+--- a/libraries/AP_IDS/AP_IDS.cpp
++++ b/libraries/AP_IDS/AP_IDS.cpp
+@@ -15,6 +15,7 @@
+ #include <AP_Mission/AP_Mission.h>
+ #include <AP_Arming/AP_Arming.h>
+ #include <AP_Vehicle/AP_Vehicle.h>
++#include <AP_Logger/AP_Logger.h>
+ #include <math.h>
+ 
+ AP_IDS *AP_IDS::_singleton = nullptr;
+@@ -85,13 +86,59 @@ void AP_IDS::init()
+ #endif
+ }
+ 
++// FW-01 timing marker: the time since the previous marker is charged to `stage`.
++// Compiles to nothing when AP_IDS_TIMING_ENABLED is 0.
++#if AP_IDS_TIMING_ENABLED
++#define AP_IDS_TIMING_LAP(stage) _timing.lap((stage), AP_HAL::micros())
++#else
++#define AP_IDS_TIMING_LAP(stage) do { } while (0)
++#endif
++
+ void AP_IDS::update()
+ {
+     if (!_initialised) {
+-        init();
++        init();   // lazy one-time init stays outside the timed run
+     }
++#if AP_IDS_TIMING_ENABLED
++    _timing.begin(AP_HAL::micros());
++    update_checks();
++    _timing.end(AP_HAL::micros(), IDSTiming::kBudgetUs);
++    log_timing();   // after end(): writing IDST is not part of the measured run
++#else
++    update_checks();
++#endif
++}
++
++#if AP_IDS_TIMING_ENABLED
++void AP_IDS::log_timing()
++{
++#if HAL_LOGGING_ENABLED
++    const uint32_t now_ms = AP_HAL::millis();
++    if (now_ms - _timing_last_log_ms < IDSTiming::kLogIntervalMs) {
++        return;
++    }
++    _timing_last_log_ms = now_ms;
++    // @LoggerMessage: IDST
++    // @Vehicles: Copter
++    // @Description: AP_IDS 5 Hz task run time, cumulative since boot. Written about once per second.
++    // @Field: TimeUS: Time since system startup
++    // @Field: Boot: AP_IDS boot identifier
++    // @Field: MaxUs: longest run since boot (us)
++    // @Field: P99Us: 99th percentile run time (us), 16 us resolution, never above MaxUs
++    // @Field: Overruns: runs longer than the budget (AP_IDS_TIMING_BUDGET_US)
++    // @Field: Det: stage that took longest in the run that set MaxUs (0-7 detector index, 8 GNSS engine log, 9 adapters, 65535 unmarked)
++    AP::logger().Write("IDST", "TimeUS,Boot,MaxUs,P99Us,Overruns,Det", "QIIIIH",
++                       AP_HAL::micros64(), uint32_t(0) /* Boot: FW-06 */, _timing.max_us(), _timing.p99_us(),
++                       _timing.overruns(), _timing.max_stage());
++#endif
++}
++#endif
++
++void AP_IDS::update_checks()
++{
+ #if AP_IDS_GNSSINT_ENABLED
+     gnss_integrity.update_logging(0);   // bounded: 1 Hz plus transitions
++    AP_IDS_TIMING_LAP(IDSTiming::kStageEngine);
+ #endif
+ 
+     AP_AHRS *ahrs = AP_AHRS::get_singleton();
+@@ -116,6 +163,7 @@ void AP_IDS::update()
+                 gps_result.position_residual_m,
+                 AP::gps().primary_sensor());
+     }
++    AP_IDS_TIMING_LAP(static_cast<uint16_t>(Detector::GPS));
+ 
+     static IMUDetector imu_detector;
+     AP_InertialSensor *ins = AP_InertialSensor::get_singleton();
+@@ -134,6 +182,7 @@ void AP_IDS::update()
+                 fmaxf(imu_result.accel_divergence, imu_result.gyro_divergence),
+                 imu_result.accel_outlier != 255U ? imu_result.accel_outlier : imu_result.gyro_outlier);
+     }
++    AP_IDS_TIMING_LAP(static_cast<uint16_t>(Detector::IMU));
+ 
+     static MissionDetector mission_detector;
+     AP_Mission *mission = AP_Mission::get_singleton();
+@@ -158,8 +207,10 @@ void AP_IDS::update()
+                 mission_result.mission_change_score,
+                 0);
+     }
++    AP_IDS_TIMING_LAP(static_cast<uint16_t>(Detector::MISSION));
+ 
+     update_adapters();
++    AP_IDS_TIMING_LAP(IDSTiming::kStageAdapters);
+ }
+ 
+ void AP_IDS::publish(Detector detector,
+@@ -317,4 +368,6 @@ bool AP_IDS::get_latest_event(Event &event) const
+     return true;
+ }
+ 
++#undef AP_IDS_TIMING_LAP
++
+ #endif // AP_IDS_ENABLED
+diff --git a/libraries/AP_IDS/AP_IDS.h b/libraries/AP_IDS/AP_IDS.h
+index d9bbeb4..a8c9fef 100644
+--- a/libraries/AP_IDS/AP_IDS.h
++++ b/libraries/AP_IDS/AP_IDS.h
+@@ -30,6 +30,7 @@ struct __mavlink_message;
+ #if AP_IDS_ENABLED
+ 
+ #include "AP_IDS_GNSSIntegrity.h"
++#include "AP_IDS_Timing.h"
+ 
+ class AP_IDS
+ {
+@@ -174,6 +175,13 @@ private:
+ 
+     static float clamp01(float value);
+     void update_adapters();   // RC poll + publish event-driven detectors (AP_IDS_Adapters.cpp)
++    void update_checks();     // the work scheduled at 5 Hz; update() times it as one run (FW-01)
++
++#if AP_IDS_TIMING_ENABLED
++    void log_timing();        // IDST at about 1 Hz, cumulative since boot (AP_IDS_Timing.h)
++    IDSTiming::Monitor _timing;
++    uint32_t _timing_last_log_ms = 0;
++#endif
+ 
+     ChannelState _channels[static_cast<uint8_t>(Detector::COUNT)];
+     Event _events[EVENT_RING_SIZE];
+diff --git a/libraries/AP_IDS/AP_IDS_Timing.h b/libraries/AP_IDS/AP_IDS_Timing.h
+new file mode 100644
+index 0000000..f8b1338
+--- /dev/null
++++ b/libraries/AP_IDS/AP_IDS_Timing.h
+@@ -0,0 +1,196 @@
++/*
++ * AP_IDS_Timing: run-time measurement of the AP_IDS 5 Hz task (SPIDERS FW-01).
++ *
++ * Portable and header-only: no ArduPilot includes, fixed memory, no heap. The
++ * caller supplies every timestamp (AP_HAL::micros() on the flight controller),
++ * so the logic is unit-tested on the host (firmware/native/tests/test_idst_timing.cpp).
++ *
++ * Passive by construction: it only reads a clock the caller already has and
++ * updates its own counters. It never touches detector state, MAVLink traffic or
++ * any control path (FW-12).
++ *
++ * What is measured
++ *   One "run" is one call of AP_IDS::update() (the Copter scheduler task
++ *   update_ids, 5 Hz). The lazy one-time init is excluded on purpose: it is a
++ *   boot-time spike, not steady-state cost.
++ *   Event-driven work in AP_IDS::handle_mavlink() runs from packetReceived, not
++ *   from update_ids, so it is NOT covered here.
++ *
++ * What is kept (fixed memory, about 280 bytes)
++ *   * max run time, and the stage that dominated the run that set it
++ *   * a 64-bin histogram of run times, for percentiles
++ *   * the number of runs longer than the budget
++ *   All of it is cumulative since boot. At 5 Hz a one-second window holds only
++ *   five samples, so a windowed p99 would be meaningless; the cumulative
++ *   figures are monotonic, so the LAST IDST row in a log summarises the session
++ *   and a dropped row loses nothing.
++ *
++ * IDST record (DataFlash, written about once per second by AP_IDS):
++ *   IDST  QIIIIH   TimeUS, Boot, MaxUs, P99Us, Overruns, Det
++ *     TimeUS    Q  FC monotonic time (us)
++ *     Boot      I  AP_IDS boot id (FW-06; 0 until implemented)
++ *     MaxUs     I  longest run since boot (us)
++ *     P99Us     I  99th percentile of run time (us). Upper bound with 16 us
++ *                  resolution, never above MaxUs. Runs >= 1008 us share one
++ *                  overflow bin, so a p99 in that bin is reported as MaxUs.
++ *     Overruns  I  runs longer than the budget (kBudgetUs)
++ *     Det       H  stage that took longest in the run that set MaxUs:
++ *                    0..7  AP_IDS::Detector index (GPS, MAVLINK, COMMAND,
++ *                          RC_LINK, IMU, MISSION, PARAMETER, OFFBOARD)
++ *                    8     GNSS integrity engine logging (kStageEngine)
++ *                    9     adapters: RC link poll + event-driven publishes (kStageAdapters)
++ *                    0xFFFF  time outside every marked stage (kNoStage)
++ *                  Note: FW-01 words this field "detector with the longest last
++ *                  run". Because the other fields are cumulative, it is tied to
++ *                  the worst run instead, which is the one worth explaining.
++ */
++#pragma once
++
++#include <stdint.h>
++
++#ifndef AP_IDS_TIMING_ENABLED
++#define AP_IDS_TIMING_ENABLED 1
++#endif
++
++// Overrun threshold. FW-01 text: 900 us. The scheduler entry in the Copter patch
++// (SCHED_TASK(update_ids, 5, 500, 170)) declares 500 us; to count against that
++// instead, change this value or define AP_IDS_TIMING_BUDGET_US before including.
++#ifndef AP_IDS_TIMING_BUDGET_US
++#define AP_IDS_TIMING_BUDGET_US 900
++#endif
++
++namespace IDSTiming {
++
++static const uint8_t  kBins          = 64;
++static const uint32_t kBinWidthUs    = 16;     // 64 x 16 us: bins cover 0..1023 us, last bin is overflow
++static const uint32_t kBudgetUs      = AP_IDS_TIMING_BUDGET_US;
++static const uint32_t kLogIntervalMs = 1000;
++
++static const uint16_t kStageEngine   = 8;      // == AP_IDS::Detector::COUNT
++static const uint16_t kStageAdapters = 9;
++static const uint16_t kNoStage       = 0xFFFF;
++
++class Monitor
++{
++public:
++    Monitor() { reset(); }
++
++    void reset()
++    {
++        for (uint8_t i = 0; i < kBins; i++) {
++            _bins[i] = 0;
++        }
++        _runs = 0;
++        _overruns = 0;
++        _max_us = 0;
++        _max_stage = kNoStage;
++        _active = false;
++        _t_begin = 0;
++        _t_mark = 0;
++        _run_stage = kNoStage;
++        _run_stage_us = 0;
++    }
++
++    // Start a run.
++    void begin(uint32_t now_us)
++    {
++        _active = true;
++        _t_begin = now_us;
++        _t_mark = now_us;
++        _run_stage = kNoStage;
++        _run_stage_us = 0;
++    }
++
++    // Charge the time since the previous marker (or begin) to `stage`.
++    void lap(uint16_t stage, uint32_t now_us)
++    {
++        if (!_active) {
++            return;
++        }
++        consider(stage, now_us - _t_mark);
++        _t_mark = now_us;
++    }
++
++    // Finish the run and fold it into the statistics. Time after the last lap is
++    // charged to kNoStage. Unsigned subtraction keeps it correct across the
++    // 32-bit micros() wrap (every 71.6 minutes).
++    void end(uint32_t now_us, uint32_t budget_us = kBudgetUs)
++    {
++        if (!_active) {
++            return;
++        }
++        consider(kNoStage, now_us - _t_mark);
++        _active = false;
++
++        const uint32_t dt = now_us - _t_begin;
++        uint32_t idx = dt / kBinWidthUs;
++        if (idx >= kBins) {
++            idx = kBins - 1U;
++        }
++        _bins[idx]++;
++        _runs++;
++        if (dt > budget_us) {
++            _overruns++;
++        }
++        if (dt > _max_us) {
++            _max_us = dt;
++            _max_stage = _run_stage;
++        }
++    }
++
++    uint32_t runs() const { return _runs; }
++    uint32_t overruns() const { return _overruns; }
++    uint32_t max_us() const { return _max_us; }
++    uint16_t max_stage() const { return _max_stage; }
++    uint32_t bin(uint8_t i) const { return i < kBins ? _bins[i] : 0U; }
++
++    // Smallest bin upper edge that covers `pct` percent of the runs, clamped to
++    // the observed maximum. Always >= the true percentile, and at most one bin
++    // width above it, except in the overflow bin where MaxUs is returned.
++    uint32_t percentile_us(uint8_t pct) const
++    {
++        if (_runs == 0) {
++            return 0;
++        }
++        uint64_t target = (static_cast<uint64_t>(_runs) * pct + 99U) / 100U;   // ceil(runs * pct / 100)
++        if (target == 0) {
++            target = 1;
++        }
++        uint64_t seen = 0;
++        for (uint8_t i = 0; i < kBins; i++) {
++            seen += _bins[i];
++            if (seen >= target) {
++                if (i == kBins - 1U) {
++                    return _max_us;
++                }
++                const uint32_t upper = (static_cast<uint32_t>(i) + 1U) * kBinWidthUs;
++                return upper < _max_us ? upper : _max_us;
++            }
++        }
++        return _max_us;
++    }
++
++    uint32_t p99_us() const { return percentile_us(99); }
++
++private:
++    void consider(uint16_t stage, uint32_t dur_us)
++    {
++        if (dur_us > _run_stage_us) {
++            _run_stage = stage;
++            _run_stage_us = dur_us;
++        }
++    }
++
++    uint32_t _bins[kBins];
++    uint32_t _runs;
++    uint32_t _overruns;
++    uint32_t _max_us;
++    uint16_t _max_stage;
++    bool _active;
++    uint32_t _t_begin;
++    uint32_t _t_mark;
++    uint16_t _run_stage;
++    uint32_t _run_stage_us;
++};
++
++} // namespace IDSTiming

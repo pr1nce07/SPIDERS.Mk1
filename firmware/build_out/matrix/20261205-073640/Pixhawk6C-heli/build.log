@@ -1,0 +1,330 @@
+
+$ /usr/bin/python3 ./waf configure --board=Pixhawk6C --default-parameters=/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6C-heli/defaults.parm
+Setting top to                           : /root/spiders-fwbuild/ardupilot 
+Setting out to                           : /root/spiders-fwbuild/ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.12.3 
+Setting board to                         : Pixhawk6C 
+Using toolchain                          : arm-none-eabi 
+Checking for 'g++' (C++ compiler)        : /usr/bin/arm-none-eabi-g++ 
+Checking for 'gcc' (C compiler)          : /usr/bin/arm-none-eabi-gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+Checking for program 'arm-none-eabi-nm'  : /usr/bin/arm-none-eabi-nm 
+CXX Compiler                             : g++ 13.2.1 
+Checking for program 'make'              : /usr/bin/make 
+Checking for program 'arm-none-eabi-objcopy' : /usr/bin/arm-none-eabi-objcopy 
+Default parameters                           : /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6C-heli/defaults.parm 
+Processing /root/spiders-fwbuild/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6C/hwdef.dat
+Adding environment USE_ALT_RAM_MAP 1
+Adding environment BUILD_ABIN True
+Setup for MCU STM32H743xx
+Default parameters path from command line: /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6C-heli/defaults.parm
+Writing hwdef setup in /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/hwdef.h
+Using ALT_RAM_MAP
+MCU Flags: cortex-m7 ['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard']
+args=['AP_Baro_MS5611::probe', '0', '118']
+args=['AP_Baro_MS5611::probe', '0', '119']
+args=['AP_Baro_BMP388::probe', '0', '119']
+Writing DMA map
+Setting up as normal
+Using ALT_RAM_MAP
+Generating ldscript.ld
+env set USE_ALT_RAM_MAP=1
+env set BUILD_ABIN=True
+env set ENABLE_DFU_BOOT=0
+env set WITH_FATFS=1
+env set PROCESS_STACK=0x1C00
+env set MAIN_STACK=0x600
+env set IOMCU_FW=0
+env set IOMCU_FW_WITH_HEATER=0
+env set PERIPH_FW=0
+env set HAL_NUM_CAN_IFACES=2
+env set HAL_CANFD_SUPPORTED=4
+env set BOARD_FLASH_SIZE=2048
+env set EXT_FLASH_SIZE_MB=0
+env set INT_FLASH_PRIMARY=False
+env set ENABLE_CRASHDUMP=True
+env set CPU_FLAGS=['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard', '-DARM_MATH_CM7', '-u_printf_float']
+env set CORTEX=cortex-m7
+env set APJ_BOARD_ID=56
+env set APJ_BOARD_TYPE=STM32H743xx
+env set USBID=0x3162/0x0053
+env set FLASH_RESERVE_START_KB=128
+env set EXT_FLASH_RESERVE_START_KB=0
+env set FLASH_TOTAL=1966080
+env set HAS_EXTERNAL_FLASH_SECTIONS=0
+env set ROMFS_FILES=[('io_firmware.bin', 'Tools/IO_Firmware/iofirmware_f103_lowpolh.bin'), ('io_firmware_dshot.bin', 'Tools/IO_Firmware/iofirmware_f103_dshot_lowpolh.bin'), ('defaults.parm', '/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/processed_defaults.parm'), ('hwdef.dat', '/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/hw.dat'), ('bootloader.bin', '/root/spiders-fwbuild/ardupilot/Tools/bootloaders/Pixhawk6C_bl.bin')]
+env set CHIBIOS_BUILD_FLAGS=USE_FATFS=yes CHIBIOS_STARTUP_MK=os/common/startup/ARMCMx/compilers/GCC/mk/startup_stm32h7xx.mk CHIBIOS_PLATFORM_MK=os/hal/ports/STM32/STM32H7xx/platform.mk MCU=cortex-m7 ENV_UDEFS=-DCHPRINTF_USE_FLOAT=1
+Enabling ChibiOS asserts                     : no 
+Disabling Watchdog                           : no 
+Enabling malloc guard                        : no 
+Enabling ChibiOS thread statistics           : no 
+Enabling -Werror                             : no 
+Checking for intelhex module:                : disabled 
+Enabled OpenDroneID                          : no 
+Enabled firmware ID checking                 : no 
+GPS Debug Logging                            : no 
+Enabled custom controller                    : no 
+Checking for HAVE_CMATH_ISFINITE             : yes 
+Checking for HAVE_CMATH_ISINF                : yes 
+Checking for HAVE_CMATH_ISNAN                : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : not found 
+Checking for header byteswap.h                 : not found 
+Checking for HAVE_MEMRCHR                      : no 
+Configured VSCode Intellisense:                : no 
+DC_DSDL compiler in                            : /root/spiders-fwbuild/ardupilot/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : yes 
+Checking for program 'git'                     : /usr/bin/git 
+Gtest                                          : STM32 boards currently don't support compiling gtest 
+Checking for program 'arm-none-eabi-size'      : /usr/bin/arm-none-eabi-size 
+Benchmarks                                     : disabled 
+Unit tests                                     : disabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : /usr/bin/rsync 
+Removing target_list file /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/target_list
+'configure' finished successfully (5.849s)
+
+$ /usr/bin/python3 ./waf heli -j10
+Waf: Entering directory `/root/spiders-fwbuild/ardupilot/build/Pixhawk6C'
+Padded 4 bytes for bootloader.bin to 17728
+Embedding file bootloader.bin:/root/spiders-fwbuild/ardupilot/Tools/bootloaders/Pixhawk6C_bl.bin
+Embedding file defaults.parm:/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/processed_defaults.parm
+Embedding file hwdef.dat:/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/hw.dat
+Embedding file io_firmware.bin:Tools/IO_Firmware/iofirmware_f103_lowpolh.bin
+Embedding file io_firmware_dshot.bin:Tools/IO_Firmware/iofirmware_f103_dshot_lowpolh.bin
+Embedding file scripts/command_confirm.lua:ROMFS_custom/scripts/command_confirm.lua
+Embedding file scripts/gps_confirm.lua:ROMFS_custom/scripts/gps_confirm.lua
+Embedding file scripts/ids_gcs_bridge.lua:ROMFS_custom/scripts/ids_gcs_bridge.lua
+Embedding file scripts/imu_confirm.lua:ROMFS_custom/scripts/imu_confirm.lua
+Embedding file scripts/jamming_confirm.lua:ROMFS_custom/scripts/jamming_confirm.lua
+Embedding file scripts/mavlink_confirm.lua:ROMFS_custom/scripts/mavlink_confirm.lua
+Embedding file scripts/mission_confirm.lua:ROMFS_custom/scripts/mission_confirm.lua
+Embedding file scripts/modules/ids_common.lua:ROMFS_custom/scripts/modules/ids_common.lua
+Embedding file scripts/offboard_confirm.lua:ROMFS_custom/scripts/offboard_confirm.lua
+Embedding file scripts/parameter_confirm.lua:ROMFS_custom/scripts/parameter_confirm.lua
+No target_list file found, creating
+Generating compile_commands.json
+Build commands will be stored in build/Pixhawk6C/compile_commands.json
+Generating compile_commands.json
+Build commands will be stored in build/Pixhawk6C/compile_commands.json
+[ 914/1284] Compiling libraries/AP_AHRS/AP_AHRS_Backend.cpp
+[ 915/1284] Compiling libraries/AP_AHRS/AP_AHRS.cpp
+[ 916/1284] Compiling libraries/AP_AHRS/AP_AHRS_DCM.cpp
+[ 917/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_Params.cpp
+[ 918/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_NMEA.cpp
+[ 919/1284] Compiling libraries/AP_Airspeed/AP_Airspeed.cpp
+[ 920/1284] Compiling libraries/AP_Baro/AP_Baro_SITL.cpp
+[ 921/1284] Compiling libraries/AP_Baro/AP_Baro.cpp
+[ 922/1284] Compiling libraries/AP_Baro/AP_Baro_Backend.cpp
+[ 923/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor.cpp
+[ 924/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Params.cpp
+[ 925/1284] Compiling libraries/AP_BoardConfig/AP_BoardConfig.cpp
+[ 926/1284] Compiling libraries/AP_HAL/SIMState.cpp
+[ 927/1284] Compiling libraries/AP_InertialSensor/FastRateBuffer.cpp
+[ 928/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp
+[ 929/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Invensensev3.cpp
+[ 930/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor.cpp
+[ 931/1284] Compiling libraries/AP_Math/SCurve.cpp
+[ 932/1284] Compiling libraries/AP_Mission/AP_Mission.cpp
+[ 933/1284] Compiling libraries/AP_DAL/AP_DAL.cpp
+[ 934/1284] Compiling libraries/AP_DAL/AP_DAL_Beacon.cpp
+[ 935/1284] Compiling libraries/AP_DAL/AP_DAL_RangeFinder.cpp
+[ 936/1284] Compiling libraries/AP_DAL/AP_DAL_VisualOdom.cpp
+[ 937/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2.cpp
+[ 938/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_OptFlowFusion.cpp
+[ 939/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_core.cpp
+[ 940/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Logging.cpp
+[ 941/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3.cpp
+[ 942/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp
+[ 943/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp
+[ 944/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_RngBcnFusion.cpp
+[ 945/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp
+[ 946/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp
+[ 947/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_AirDataFusion.cpp
+[ 948/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_GyroBias.cpp
+[ 949/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp
+[ 950/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_OptFlowFusion.cpp
+[ 951/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_VehicleStatus.cpp
+[ 952/1284] Compiling libraries/AP_Rally/AP_Rally.cpp
+[ 953/1284] Compiling libraries/AP_Scheduler/AP_Scheduler.cpp
+[ 954/1284] Compiling libraries/AP_Terrain/AP_Terrain.cpp
+[ 955/1284] Compiling libraries/AP_Vehicle/AP_Vehicle.cpp
+[ 956/1284] Compiling libraries/AP_Logger/AP_Logger.cpp
+[ 957/1284] Compiling libraries/AP_Logger/AP_Logger_Backend.cpp
+[ 958/1284] Compiling libraries/AP_Logger/AP_Logger_File.cpp
+[ 959/1284] Compiling libraries/AP_Logger/LoggerMessageWriter.cpp
+[ 960/1284] Compiling libraries/Filter/HarmonicNotchFilter.cpp
+[ 961/1284] Compiling libraries/GCS_MAVLink/GCS_Dummy.cpp
+[ 962/1284] Compiling libraries/GCS_MAVLink/GCS_Common.cpp
+[ 963/1284] Compiling libraries/GCS_MAVLink/GCS_Fence.cpp
+[ 964/1284] Compiling libraries/GCS_MAVLink/GCS_MAVLink_Parameters.cpp
+[ 965/1284] Compiling libraries/GCS_MAVLink/GCS.cpp
+[ 966/1284] Compiling libraries/RC_Channel/RC_Channel.cpp
+[ 967/1284] Compiling libraries/StorageManager/StorageManager.cpp
+[ 968/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_SPort_Passthrough.cpp
+[ 969/1284] Compiling libraries/AP_IBus_Telem/AP_IBus_Telem.cpp
+[ 970/1284] Compiling libraries/AP_Relay/AP_Relay.cpp
+[ 971/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_SRXL2.cpp
+[ 972/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_GHST.cpp
+[ 973/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_CRSF.cpp
+[ 974/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol.cpp
+[ 975/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FPort.cpp
+[ 976/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_UDP.cpp
+[ 977/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FPort2.cpp
+[ 978/1284] Compiling libraries/AP_BLHeli/AP_BLHeli.cpp
+[ 979/1284] Compiling libraries/AP_Proximity/AP_Proximity_Utils.cpp
+[ 980/1284] Compiling libraries/AC_Fence/AC_PolyFence_loader.cpp
+[ 981/1284] Compiling libraries/AC_Fence/AC_Fence.cpp
+[ 982/1284] Compiling libraries/AC_Avoidance/AP_OADatabase.cpp
+[ 983/1284] Compiling libraries/AC_Avoidance/AC_Avoid.cpp
+[ 984/1284] Compiling libraries/AC_Avoidance/AP_OABendyRuler.cpp
+[ 985/1284] Compiling libraries/AP_LandingGear/AP_LandingGear.cpp
+[1162/1284] Compiling libraries/AP_OSD/AP_OSD_Screen.cpp
+[1163/1284] Compiling libraries/AP_OSD/AP_OSD_ParamScreen.cpp
+[1164/1284] Compiling libraries/AP_OSD/AP_OSD_ParamSetting.cpp
+[1165/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_posix.cpp
+[1166/1284] Compiling libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp
+[1167/1284] Compiling libraries/AP_ADSB/AP_ADSB.cpp
+[1168/1284] Compiling libraries/AP_ESC_Telem/AP_ESC_Telem_Backend.cpp
+[1169/1284] Compiling libraries/AP_GyroFFT/AP_GyroFFT.cpp
+[1170/1284] Compiling libraries/AP_RCTelemetry/AP_RCTelemetry.cpp
+[1171/1284] Compiling libraries/AP_RCTelemetry/AP_CRSF_Telem.cpp
+[1172/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_InertialLabs.cpp
+[1173/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp
+[1174/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp
+[1175/1284] Compiling libraries/AP_AIS/AP_AIS.cpp
+[1176/1284] Compiling libraries/AP_Arming/AP_Arming.cpp
+[1177/1284] Compiling libraries/AP_Follow/AP_Follow.cpp
+[1178/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl.cpp
+[1179/1284] Compiling libraries/AC_AttitudeControl/AC_PosControl.cpp
+[1180/1284] Compiling libraries/AC_AttitudeControl/AC_WeatherVane.cpp
+[1181/1284] Compiling libraries/AC_PrecLand/AC_PrecLand.cpp
+[1182/1284] Compiling libraries/AC_WPNav/AC_Loiter.cpp
+[1183/1284] Compiling libraries/AC_WPNav/AC_WPNav.cpp
+[1184/1284] Compiling libraries/AC_WPNav/AC_Circle.cpp
+[1185/1284] Compiling libraries/AP_Motors/AP_MotorsTri.cpp
+[1186/1284] Compiling libraries/AP_Motors/AP_MotorsMulticopter.cpp
+[1187/1284] Compiling libraries/AP_Motors/AP_MotorsMatrix.cpp
+[1188/1284] Compiling libraries/AP_Motors/AP_Motors_Thrust_Linearization.cpp
+[1189/1284] Compiling libraries/AP_Avoidance/AP_Avoidance.cpp
+[1190/1284] Compiling libraries/AC_AutoTune/AC_AutoTune.cpp
+[1191/1284] Compiling libraries/AC_AutoTune/AC_AutoTune_Multi.cpp
+[1192/1284] Compiling libraries/AP_HAL_ChibiOS/GPIO.cpp
+[1193/1284] Compiling libraries/AP_HAL_ChibiOS/HAL_ChibiOS_Class.cpp
+[1194/1284] Compiling libraries/AP_HAL_ChibiOS/Storage.cpp
+[1195/1284] Compiling libraries/AP_HAL_ChibiOS/system.cpp
+[1196/1284] Compiling build/Pixhawk6C/libraries/AP_Scripting/lua_generated_bindings.cpp
+[1197/1284] Compiling libraries/AP_Scripting/lua_scripts.cpp
+[1198/1284] Compiling libraries/AP_Scripting/lua_boxed_numerics.cpp
+[1199/1284] Compiling libraries/AP_Scripting/lua_bindings.cpp
+[1200/1284] Compiling libraries/AP_Scripting/AP_Scripting_helpers.cpp
+[1201/1284] Compiling libraries/AP_Scripting/AP_Scripting_CRSFMenu.cpp
+[1202/1284] Compiling ArduCopter/takeoff_check.cpp
+[1203/1284] Compiling ArduCopter/navigation.cpp
+[1204/1284] Compiling ArduCopter/precision_landing.cpp
+[1205/1284] Compiling ArduCopter/standby.cpp
+[1206/1284] Compiling ArduCopter/failsafe.cpp
+[1207/1284] Compiling ArduCopter/Attitude.cpp
+[1208/1284] Compiling ArduCopter/toy_mode.cpp
+[1209/1284] Compiling ArduCopter/mode_loiter.cpp
+[1210/1284] Compiling ArduCopter/mode_flowhold.cpp
+[1211/1284] Compiling ArduCopter/AP_Rally.cpp
+[1212/1284] Compiling ArduCopter/events.cpp
+[1213/1284] Compiling ArduCopter/mode_flip.cpp
+[1214/1284] Compiling ArduCopter/ekf_check.cpp
+[1215/1284] Compiling ArduCopter/AP_State.cpp
+[1216/1284] Compiling ArduCopter/esc_calibration.cpp
+[1217/1284] Compiling ArduCopter/mode_rtl.cpp
+[1218/1284] Compiling ArduCopter/UserParameters.cpp
+[1219/1284] Compiling ArduCopter/takeoff.cpp
+[1220/1284] Compiling ArduCopter/Parameters.cpp
+[1221/1284] Compiling ArduCopter/tuning.cpp
+[1222/1284] Compiling ArduCopter/surface_tracking.cpp
+[1223/1284] Compiling ArduCopter/GCS_MAVLink_Copter.cpp
+[1224/1284] Compiling ArduCopter/mode_guided_nogps.cpp
+[1225/1284] Compiling ArduCopter/UserCode.cpp
+[1226/1284] Compiling ArduCopter/mode_stabilize_heli.cpp
+[1227/1284] Linking build/Pixhawk6C/lib/libArduCopter_libs.a
+[1228/1284] Compiling ArduCopter/mode_smart_rtl.cpp
+[1229/1284] Compiling ArduCopter/AP_Arming_Copter.cpp
+[1230/1284] Compiling ArduCopter/avoidance_adsb.cpp
+[1231/1284] Compiling ArduCopter/land_detector.cpp
+[1232/1284] Compiling ArduCopter/afs_copter.cpp
+[1233/1284] Compiling ArduCopter/mode_poshold.cpp
+[1234/1284] Compiling ArduCopter/mode_drift.cpp
+[1235/1284] Compiling ArduCopter/landing_gear.cpp
+[1236/1284] Compiling ArduCopter/motor_test.cpp
+[1237/1284] Compiling ArduCopter/avoidance.cpp
+[1238/1284] Compiling ArduCopter/terrain.cpp
+[1239/1284] Compiling ArduCopter/mode_avoid_adsb.cpp
+[1240/1284] Compiling ArduCopter/mode_althold.cpp
+[1241/1284] Compiling ArduCopter/mode_stabilize.cpp
+[1242/1284] Compiling ArduCopter/commands.cpp
+[1243/1284] Compiling ArduCopter/mode_autorotate.cpp
+[1244/1284] Compiling ArduCopter/system.cpp
+[1245/1284] Compiling ArduCopter/crash_check.cpp
+[1246/1284] Compiling ArduCopter/mode_turtle.cpp
+[1247/1284] Compiling ArduCopter/mode_acro_heli.cpp
+[1248/1284] Compiling ArduCopter/sensors.cpp
+[1249/1284] Compiling ArduCopter/mode_follow.cpp
+[1250/1284] Compiling ArduCopter/mode_zigzag.cpp
+[1251/1284] Compiling ArduCopter/mode_autotune.cpp
+[1252/1284] Compiling ArduCopter/mode.cpp
+[1253/1284] Compiling ArduCopter/RC_Channel_Copter.cpp
+[1254/1284] Compiling ArduCopter/heli.cpp
+[1255/1284] Compiling ArduCopter/mode_circle.cpp
+[1256/1284] Compiling ArduCopter/mode_guided.cpp
+[1257/1284] Compiling ArduCopter/fence.cpp
+[1258/1284] Compiling ArduCopter/mode_guided_custom.cpp
+[1259/1284] Compiling ArduCopter/mode_systemid.cpp
+[1260/1284] Compiling ArduCopter/radio.cpp
+[1261/1284] Compiling ArduCopter/autoyaw.cpp
+[1262/1284] Compiling ArduCopter/Log.cpp
+[1263/1284] Compiling ArduCopter/mode_sport.cpp
+[1264/1284] Compiling ArduCopter/AP_ExternalControl_Copter.cpp
+[1265/1284] Compiling ArduCopter/rate_thread.cpp
+[1266/1284] Compiling ArduCopter/baro_ground_effect.cpp
+[1267/1284] Compiling ArduCopter/mode_acro.cpp
+[1268/1284] Compiling ArduCopter/compassmot.cpp
+[1269/1284] Compiling ArduCopter/mode_brake.cpp
+[1270/1284] Compiling ArduCopter/mode_throw.cpp
+[1271/1284] Compiling ArduCopter/mode_land.cpp
+[1272/1284] Compiling ArduCopter/mode_auto.cpp
+[1273/1284] Compiling ArduCopter/motors.cpp
+[1274/1284] Compiling ArduCopter/GCS_Copter.cpp
+[1275/1284] Compiling ArduCopter/Copter.cpp
+[1276/1284] Compiling ArduCopter/inertia.cpp
+[1277/1284] Linking build/Pixhawk6C/bin/arducopter-heli
+[1278/1284] apj_tool build/Pixhawk6C/bin/arducopter-heli
+[1279/1284] checking symbols build/Pixhawk6C/bin/arducopter-heli
+Loaded binary file of length 3376660
+No param area found
+[1280/1284] Generating bin/arducopter-heli.bin
+[1281/1284] app_descriptor set_app_descriptor: build/Pixhawk6C/bin/arducopter-heli build/Pixhawk6C/bin/arducopter-heli.bin
+No APP_DESCRIPTOR found
+[1282/1284] apj_gen build/Pixhawk6C/bin/arducopter-heli.bin
+[1283/1284] bin cleanup build/Pixhawk6C/bin/arducopter-heli.bin
+[1284/1284] Generating bin/arducopter-heli.abin
+githash dbe792162d06cab66c3475fd5556bf7a120f119e md5 81e3f32c9c9ada227425888680e571e4
+Created bin/arducopter-heli.abin
+
+Waf: Leaving directory `/root/spiders-fwbuild/ardupilot/build/Pixhawk6C'
+
+BUILD SUMMARY
+Build directory: /root/spiders-fwbuild/ardupilot/build/Pixhawk6C
+Target               Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+---------------------------------------------------------------------------------------------------------------
+bin/arducopter-heli   1625016      4628   161320               1629644          336432  Not Applicable         
+
+'heli' finished successfully (1m33.465s)

@@ -166,6 +166,13 @@ git submodule update --init --recursive
      in `GNSSIntegrity_snapshot/ardupilot_untracked_AP_IDS_and_ROMFS.tar.gz`; apply
      `GNSSIntegrity_snapshot/ardupilot_tracked_changes.patch` on `dbe79216` for the Copter,
      binding and waf changes.
+   * Then apply the three later patches from the same folder, all touching only
+     `libraries/AP_IDS/` (order: `fw13` and `fw01` in either order, then `fw01b`), so `git apply <patch>` from the tree root works after the tarball is
+     extracted. **Skipping `fw13_propagator_reset_stack.patch` leaves an 8.5 KB stack temporary
+     that overflows the Pixhawk 6C main thread (7 KB) on the first `update_ids()` call.**
+     * `fw13_propagator_reset_stack.patch`: `InertialPropagator::reset()` constructs in place.
+     * `fw01_idst_timing.patch`: the `IDST` run-time record (see `FIRMWARE_WORK_REQUIRED.md` FW-01).
+     * `fw01b_idst_packet_timing.patch`: the `IDSP` per-packet record for `handle_mavlink()`. It modifies files `fw01` adds, so `fw01` must go on first.
    * `ROMFS_custom/scripts/` **at the tree root** — copy this folder's `scripts/` **including
      `modules/`** (or unzip `ROMFS_custom_fixed.zip` at the root). `Tools/ardupilotwaf/boards.py`
      embeds every file under `ROMFS_custom/`; no other location is picked up.
@@ -238,7 +245,7 @@ runs only when the original `ROMFS_custom.zip` is present. The tests need the `l
 | DISC-002 | `AP_IDSGCS::report_confirmed` is a stub | **Resolved.** 26 Sep build only; implemented in build_v3 and the 14 Oct build |
 | DISC-003 | only GPS/IMU/Mission detectors are driven | **Resolved.** 26 Sep build only; build_v3 drives all 8 (checked from call sites in the ELF) |
 | DISC-004 | PIDS state int→name mapping unverified | **Resolved.** `AP_IDS.h` `static_assert`s CLEAR=0, SUSPECTED=1, CONFIRMED=2 |
-| DISC-005 | build_v3 ROMFS embeds older copies of `command_confirm`, `ids_gcs_bridge`, `jamming_confirm`, `mavlink_confirm`, `offboard_confirm`, `modules/ids_common` (comment-only) | **Open for the build_v3 image.** Fixed in the source tree: `ROMFS_custom/scripts/` in `GNSSIntegrity_snapshot` is byte-identical to `scripts/`. Closes when a new board image is built from it (FW-00). Until then use path A with `SCR_DIR_DISABLE=1` |
+| DISC-005 | build_v3 ROMFS embeds older copies of `command_confirm`, `ids_gcs_bridge`, `jamming_confirm`, `mavlink_confirm`, `offboard_confirm`, `modules/ids_common` (comment-only) | **Open for the build_v3 image; closed for the 2026-11-19 image** (`firmware/build_out/`: the sizes of all 10 embedded scripts equal `scripts/`; it is not yet a release image, FW-00). Fixed in the source tree: `ROMFS_custom/scripts/` in `GNSSIntegrity_snapshot` is byte-identical to `scripts/`. Closes when a new board image is built from it (FW-00). Until then use path A with `SCR_DIR_DISABLE=1` |
 
 ---
 
@@ -250,7 +257,7 @@ runs only when the original `ROMFS_custom.zip` is present. The tests need the `l
 | `scripts/ids_gcs_bridge.lua` | bridge protocol v2: announces binding/state map, SYNC, reports native `event_sequence()` changes |
 | `scripts/modules/ids_common.lua` | shared helpers + hysteresis state machine |
 | `ROMFS_custom_fixed.zip` | zipped copy of `scripts/` for ROMFS drop-in |
-| `GNSSIntegrity_snapshot/` | the ArduPilot working tree: base commit, tracked-file patch, `libraries/AP_IDS` + `ROMFS_custom` tarball, last SITL build log. Base + patch + tarball reproduces the tree exactly |
+| `GNSSIntegrity_snapshot/` | the ArduPilot working tree: base commit, tracked-file patch, `libraries/AP_IDS` + `ROMFS_custom` tarball, last SITL build log. Base + patch + tarball reproduces the tree as of 2026-11-11; the three `fw*.patch` files here (2026-11-19) carry everything since, so the tarball itself was not regenerated |
 | `native/` | portable GNSS integrity engine, its host tests, and the reference adapter (opt-in defaults) |
 | `README.md` | what each script detects and why (the fix detail) |
 | `../configs/capabilities.json` | machine-checked firmware facts + discrepancies |

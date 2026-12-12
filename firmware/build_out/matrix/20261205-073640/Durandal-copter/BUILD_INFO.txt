@@ -1,0 +1,26 @@
+SPIDERS.Mk1 custom image: Durandal / copter
+built:        2026-12-05T07:52:08+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+defines:      (none)
+scripts:      embed (10 embedded in ROMFS)
+defaults:     SCR_ENABLE=1
+arducopter.apj              8f55287434203ad9e7a2592b5ac73fd9359393a66fa4ced2a3128ec500f9df3a  1489799 B
+arducopter.bin              e3cc7cf96c01629f8967904951a94ac6e9c6d06112f3ee0dd7914e4e632923aa  1644232 B
+arducopter.elf              7f8b6dd085769e6563c9037d305b14e8d149d39e5bb6abf63044a5f8eeffc6f3  3408552 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter   1639596      4628   161868               1644224          321848  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

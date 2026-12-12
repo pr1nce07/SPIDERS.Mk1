@@ -1,0 +1,24 @@
+SPIDERS.Mk1 custom image: sitl / copter
+built:        2026-12-05T07:36:41+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+defines:      (none)
+scripts:      sd
+defaults:     SCR_ENABLE=1
+arducopter                  beb813a590dfa59d93ce793d91685eb73ab7091c136e3a232c4c374a406ead4a  5725472 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter   4428365    209021   246240               4637386  Not Applicable  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

@@ -1,0 +1,28 @@
+SPIDERS.Mk1 custom image: MatekH743 / copter
+built:        2026-12-05T08:22:42+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+              gcc11plus_chibios_waddress.patch
+defines:      (none)
+scripts:      embed (10 embedded in ROMFS)
+defaults:     SCR_ENABLE=1
+arducopter.apj              68d2868023b41cb1534a6ec60c4130711f17672df03051c6e2a29ea09fbfe391  1436393 B
+arducopter.bin              15865ba0cba61fd79f936602d395d7dc79ae390f50e8d761d333ae9be90fab7e  1598224 B
+arducopter.abin             55ffb8715444ef9d5e9862b3cc824769b37b580553970fff0a461c8b5d1b9425  1598319 B
+arducopter.elf              3e5b59dfefb0133de391087014259224bdf1b19b544348a6db6c52c0114a8c48  3349576 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter   1593588      4628   160460               1598216          105712  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

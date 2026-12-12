@@ -1,0 +1,27 @@
+SPIDERS.Mk1 custom image: speedybeef4v4 / copter
+built:        2026-12-05T17:33:08+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+              gcc11plus_chibios_waddress.patch
+defines:      (none)
+scripts:      none
+defaults:     (none)
+arducopter.apj              fae19bb916084624c30bb231fb7383fef18d145b2a429fcd93f79618aacebc9f  848097 B
+arducopter.bin              7801f2aa86c6433c1ddaec7e588cd0c4af22a062dcaa050bb61a40c564b0ecad  921644 B
+arducopter.elf              4c02af55903815a1bfed2b326be612c33c48ff47595e3fd5d2ac230bc45bde91  1949832 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter    918528      3060   106016                921588           77780  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+WARNING: speedybeef4v4 has 1024 KB flash: ArduPilot builds it without Lua scripting, so only the native AP_IDS stage runs (no *_confirm.lua, no ids binding).
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

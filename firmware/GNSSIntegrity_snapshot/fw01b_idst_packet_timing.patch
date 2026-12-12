@@ -1,0 +1,176 @@
+diff --git a/libraries/AP_IDS/AP_IDS.cpp b/libraries/AP_IDS/AP_IDS.cpp
+index 094b294..4c3acca 100644
+--- a/libraries/AP_IDS/AP_IDS.cpp
++++ b/libraries/AP_IDS/AP_IDS.cpp
+@@ -130,6 +130,19 @@ void AP_IDS::log_timing()
+     AP::logger().Write("IDST", "TimeUS,Boot,MaxUs,P99Us,Overruns,Det", "QIIIIH",
+                        AP_HAL::micros64(), uint32_t(0) /* Boot: FW-06 */, _timing.max_us(), _timing.p99_us(),
+                        _timing.overruns(), _timing.max_stage());
++    // @LoggerMessage: IDSP
++    // @Vehicles: Copter
++    // @Description: AP_IDS per-packet run time of handle_mavlink(), cumulative since boot. Written about once per second, with IDST.
++    // @Field: TimeUS: Time since system startup
++    // @Field: Boot: AP_IDS boot identifier
++    // @Field: MaxUs: longest packet since boot (us)
++    // @Field: P99Us: 99th percentile packet time (us), 4 us resolution, never above MaxUs
++    // @Field: Overruns: packets longer than the budget (AP_IDS_TIMING_PKT_BUDGET_US, the declared GCS update_receive budget)
++    // @Field: Pkts: packets handled since boot
++    // @Field: Msg: MAVLink message id of the packet that set MaxUs (65535 unknown)
++    AP::logger().Write("IDSP", "TimeUS,Boot,MaxUs,P99Us,Overruns,Pkts,Msg", "QIIIIIH",
++                       AP_HAL::micros64(), uint32_t(0) /* Boot: FW-06 */, _pkt_timing.max_us(), _pkt_timing.p99_us(),
++                       _pkt_timing.overruns(), _pkt_timing.runs(), _pkt_timing.max_stage());
+ #endif
+ }
+ #endif
+diff --git a/libraries/AP_IDS/AP_IDS.h b/libraries/AP_IDS/AP_IDS.h
+index a8c9fef..387282c 100644
+--- a/libraries/AP_IDS/AP_IDS.h
++++ b/libraries/AP_IDS/AP_IDS.h
+@@ -176,10 +176,12 @@ private:
+     static float clamp01(float value);
+     void update_adapters();   // RC poll + publish event-driven detectors (AP_IDS_Adapters.cpp)
+     void update_checks();     // the work scheduled at 5 Hz; update() times it as one run (FW-01)
++    void handle_mavlink_checks(uint8_t chan, const struct __mavlink_message &msg);   // the per-packet work (AP_IDS_Adapters.cpp); handle_mavlink() times it (FW-01)
+ 
+ #if AP_IDS_TIMING_ENABLED
+-    void log_timing();        // IDST at about 1 Hz, cumulative since boot (AP_IDS_Timing.h)
+-    IDSTiming::Monitor _timing;
++    void log_timing();        // IDST and IDSP at about 1 Hz, cumulative since boot (AP_IDS_Timing.h)
++    IDSTiming::Monitor _timing;                                  // update(): the 5 Hz task
++    IDSTiming::Monitor _pkt_timing{IDSTiming::kPktBinWidthUs};   // handle_mavlink(): one run per packet
+     uint32_t _timing_last_log_ms = 0;
+ #endif
+ 
+diff --git a/libraries/AP_IDS/AP_IDS_Adapters.cpp b/libraries/AP_IDS/AP_IDS_Adapters.cpp
+index dacef34..ea74746 100644
+--- a/libraries/AP_IDS/AP_IDS_Adapters.cpp
++++ b/libraries/AP_IDS/AP_IDS_Adapters.cpp
+@@ -222,7 +222,22 @@ void observe_command(const mavlink_message_t &msg, uint16_t command, uint8_t tar
+ 
+ }  // namespace
+ 
++// Times every packet (FW-01, IDSP record): one run per packet, charged to its message id, so
++// the log names the slowest message. Wrapping the whole call also covers its early return.
+ void AP_IDS::handle_mavlink(uint8_t chan, const struct __mavlink_message &msg)
++{
++#if AP_IDS_TIMING_ENABLED
++    _pkt_timing.begin(AP_HAL::micros());
++    handle_mavlink_checks(chan, msg);
++    const uint32_t now_us = AP_HAL::micros();
++    _pkt_timing.lap(IDSTiming::msg_stage(msg.msgid), now_us);
++    _pkt_timing.end(now_us, IDSTiming::kPktBudgetUs);
++#else
++    handle_mavlink_checks(chan, msg);
++#endif
++}
++
++void AP_IDS::handle_mavlink_checks(uint8_t chan, const struct __mavlink_message &msg)
+ {
+     if (chan >= MAX_CHANNELS) {
+         return;
+diff --git a/libraries/AP_IDS/AP_IDS_Timing.h b/libraries/AP_IDS/AP_IDS_Timing.h
+index f8b1338..720b946 100644
+--- a/libraries/AP_IDS/AP_IDS_Timing.h
++++ b/libraries/AP_IDS/AP_IDS_Timing.h
+@@ -14,7 +14,8 @@
+  *   update_ids, 5 Hz). The lazy one-time init is excluded on purpose: it is a
+  *   boot-time spike, not steady-state cost.
+  *   Event-driven work in AP_IDS::handle_mavlink() runs from packetReceived, not
+- *   from update_ids, so it is NOT covered here.
++ *   from update_ids, so it has its own monitor and its own record (IDSP, below):
++ *   one run per MAVLink packet.
+  *
+  * What is kept (fixed memory, about 280 bytes)
+  *   * max run time, and the stage that dominated the run that set it
+@@ -43,6 +44,18 @@
+  *                  Note: FW-01 words this field "detector with the longest last
+  *                  run". Because the other fields are cumulative, it is tied to
+  *                  the worst run instead, which is the one worth explaining.
++ *
++ * IDSP record (second monitor: AP_IDS::handle_mavlink(), one run per MAVLink packet):
++ *   IDSP  QIIIIIH   TimeUS, Boot, MaxUs, P99Us, Overruns, Pkts, Msg
++ *     TimeUS, Boot, MaxUs, P99Us   as IDST, but per packet. 4 us bins: 0..251 us, runs of
++ *                  252 us or more share the overflow bin (p99 there is reported as MaxUs).
++ *     Overruns  I  packets longer than kPktBudgetUs (180 us). The Copter scheduler declares
++ *                  the WHOLE GCS update_receive task as 180 us, so one packet over that
++ *                  breaks the task budget by itself.
++ *     Pkts      I  packets handled since boot (the load the figures above were taken under)
++ *     Msg       H  MAVLink message id of the packet that set MaxUs; 65535 if unknown or if
++ *                  the id does not fit in 16 bits (kNoStage)
++ *   For this monitor the "stage" of a run is the message id, so max_stage() is that id.
+  */
+ #pragma once
+ 
+@@ -59,6 +72,13 @@
+ #define AP_IDS_TIMING_BUDGET_US 900
+ #endif
+ 
++// Per-packet overrun threshold for IDSP. The Copter scheduler declares the whole GCS
++// update_receive task as 180 us (SCHED_TASK_CLASS(GCS, ..., update_receive, 400, 180, 102)),
++// so a single packet that takes longer than that breaks the task budget by itself.
++#ifndef AP_IDS_TIMING_PKT_BUDGET_US
++#define AP_IDS_TIMING_PKT_BUDGET_US 180
++#endif
++
+ namespace IDSTiming {
+ 
+ static const uint8_t  kBins          = 64;
+@@ -70,10 +90,23 @@ static const uint16_t kStageEngine   = 8;      // == AP_IDS::Detector::COUNT
+ static const uint16_t kStageAdapters = 9;
+ static const uint16_t kNoStage       = 0xFFFF;
+ 
++static const uint32_t kPktBinWidthUs = 4;      // packets are short: 64 x 4 us covers 0..255 us, last bin is overflow
++static const uint32_t kPktBudgetUs   = AP_IDS_TIMING_PKT_BUDGET_US;
++
++// IDSP "Msg" field: the MAVLink message id, or kNoStage if it does not fit in 16 bits.
++static inline uint16_t msg_stage(uint32_t msgid)
++{
++    return msgid < static_cast<uint32_t>(kNoStage) ? static_cast<uint16_t>(msgid) : kNoStage;
++}
++
+ class Monitor
+ {
+ public:
+-    Monitor() { reset(); }
++    // bin_width_us sets the histogram resolution (and so the range: 64 bins).
++    explicit Monitor(uint32_t bin_width_us = kBinWidthUs) : _bin_width(bin_width_us != 0 ? bin_width_us : 1U)
++    {
++        reset();
++    }
+ 
+     void reset()
+     {
+@@ -123,7 +156,7 @@ public:
+         _active = false;
+ 
+         const uint32_t dt = now_us - _t_begin;
+-        uint32_t idx = dt / kBinWidthUs;
++        uint32_t idx = dt / _bin_width;
+         if (idx >= kBins) {
+             idx = kBins - 1U;
+         }
+@@ -143,6 +176,7 @@ public:
+     uint32_t max_us() const { return _max_us; }
+     uint16_t max_stage() const { return _max_stage; }
+     uint32_t bin(uint8_t i) const { return i < kBins ? _bins[i] : 0U; }
++    uint32_t bin_width_us() const { return _bin_width; }
+ 
+     // Smallest bin upper edge that covers `pct` percent of the runs, clamped to
+     // the observed maximum. Always >= the true percentile, and at most one bin
+@@ -163,7 +197,7 @@ public:
+                 if (i == kBins - 1U) {
+                     return _max_us;
+                 }
+-                const uint32_t upper = (static_cast<uint32_t>(i) + 1U) * kBinWidthUs;
++                const uint32_t upper = (static_cast<uint32_t>(i) + 1U) * _bin_width;
+                 return upper < _max_us ? upper : _max_us;
+             }
+         }
+@@ -181,6 +215,7 @@ private:
+         }
+     }
+ 
++    uint32_t _bin_width;
+     uint32_t _bins[kBins];
+     uint32_t _runs;
+     uint32_t _overruns;

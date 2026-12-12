@@ -25,10 +25,16 @@ class AnalysisContext:
     fc_states: dict = field(default_factory=dict)     # PUSHPAK FC detector → record
     lua_states: dict = field(default_factory=dict)    # PUSHPAK detector → last Lua confirmation
     detector_states: dict = field(default_factory=dict)  # ground detector id → state string
+    gnss_degraded_mono: Optional[float] = None        # last GNSS fix below the quality limits (set by GPS_INTEGRITY)
 
     @property
     def elapsed(self) -> float:
         return 0.0 if self.session_start_mono is None else self.mono - self.session_start_mono
+
+    def gnss_unusable_on_ground(self, settle_s: float = 15.0) -> bool:
+        """Disarmed with a poor fix now or within `settle_s` (bench, indoors, first fix): the position wanders
+        by itself, so it is no evidence of an attack. Never true while armed or when the arm state is unknown."""
+        return self.armed is False and self.gnss_degraded_mono is not None and self.mono - self.gnss_degraded_mono < settle_s
 
     def is_vehicle(self, ev: TelemetryEvent) -> bool:
         return self.vehicle_sysid is not None and ev.sysid == self.vehicle_sysid and ev.compid in (1, self.vehicle_compid)

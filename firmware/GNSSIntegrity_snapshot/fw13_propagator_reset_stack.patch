@@ -1,0 +1,27 @@
+diff --git a/libraries/AP_IDS/InertialPropagator.cpp b/libraries/AP_IDS/InertialPropagator.cpp
+index ad05766..5e2028e 100644
+--- a/libraries/AP_IDS/InertialPropagator.cpp
++++ b/libraries/AP_IDS/InertialPropagator.cpp
+@@ -1,11 +1,21 @@
+ #include "InertialPropagator.h"
+ #include "InertialSampleBuffer.h"
+ 
++#include <new>
++
+ namespace GNSSInt {
+ 
++// Re-initialise IN PLACE. The obvious `*this = InertialPropagator();` builds a complete
++// temporary first, and with the 32-entry history ring that temporary is about 8.5 KB of
++// stack. On the Pixhawk 6C the main thread has a 7 KB stack (HAL_PROCESS_STACK_SIZE
++// 0x1C00), and it reaches this function through AP_IDS::update() -> init() on the very first
++// update_ids() call, so the temporary overflowed it. Constructing directly into *this uses
++// no stack and still returns every member to its default. The destructor is trivial, so
++// not running it is fine.
++// Guarded by -Wframe-larger-than=1300 (ArduPilot's own limit) in run_tests.sh.
+ void InertialPropagator::reset()
+ {
+-    *this = InertialPropagator();
++    new (this) InertialPropagator();
+ }
+ 
+ void InertialPropagator::step(const IMUSample &s, uint8_t sample_flags, float yaw_mid, uint32_t heading_epoch,

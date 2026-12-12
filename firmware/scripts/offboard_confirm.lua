@@ -4,8 +4,13 @@
 -- In GUIDED, compares vehicle:get_target_location() with ahrs:get_location():
 --   * vehicle not converging on its target        -> KINEMATIC
 --   * target jumping frequently (> 3 in 10 s)     -> RATE
---   * GUIDED entered by GCS command while the
---     configured GCS is silent                    -> SOURCE
+--   * GUIDED entered by GCS command, and the
+--     configured GCS silent (> 3 s) at any time
+--     while GUIDED lasts                          -> SOURCE
+--     (SUSPECTED on its own while flying: the vehicle is under external
+--     control that is not the configured GCS. A hijacker switches mode
+--     at once, so silence is checked for the whole GUIDED period, not
+--     only at the moment of the mode change.)
 --   * while flying                                -> CONTEXT
 -- Setpoint streams themselves are not visible to Lua on this build.
 -- Report-only: never changes a flight mode or target.
@@ -22,22 +27,25 @@ local last_dist = nil
 local diverging_since = nil
 local jumps = {}
 local source_flag = false
+local guided_by_command = false
 local last_mode = nil
+local GCS_SILENT_MS = 3000
 
 local function update()
     local now = common.now_ms()
     local mode = vehicle:get_mode()
     local flying = vehicle:get_likely_flying()
     if mode ~= last_mode and mode == GUIDED then
-        local gcs_last = common.to_number(gcs:last_seen())
-        source_flag = vehicle:get_control_mode_reason() == REASON_GCS_COMMAND and (gcs_last == 0 or now - gcs_last > 3000)
+        guided_by_command = vehicle:get_control_mode_reason() == REASON_GCS_COMMAND
     end
     last_mode = mode
     if mode ~= GUIDED then
-        last_target, last_dist, diverging_since, source_flag = nil, nil, nil, false
+        last_target, last_dist, diverging_since, source_flag, guided_by_command = nil, nil, nil, false, false
         common.track(tracker, 0, 0, 0, 0)
         return update, 500
     end
+    local gcs_last = common.to_number(gcs:last_seen())
+    source_flag = guided_by_command and (gcs_last == 0 or now - gcs_last > GCS_SILENT_MS)
 
     local target = vehicle:get_target_location()
     local here = ahrs:get_location()
@@ -68,7 +76,7 @@ local function update()
     end
     if source_flag then
         evidence = evidence | common.EVID_SOURCE
-        conf = conf + 0.30
+        conf = conf + 0.45
     end
     if flying and evidence ~= 0 then
         evidence = evidence | common.EVID_CONTEXT

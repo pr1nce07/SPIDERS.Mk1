@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "release_version": "1.1.0-dev",
-  "generated_at": "2026-11-12T15:32:57.561088+00:00",
+  "generated_at": "2026-12-02T06:52:21.703201+00:00",
   "generator": {
     "python": "3.14.0",
-    "platform": "Windows-11-10.0.26200-SP0"
+    "platform": "Windows-11-10.0.26300-SP0"
   },
   "source_control": null,
   "firmware": {
@@ -56,7 +56,7 @@
     "backend/app/ids/ml.py": "e1b0120660c74c3c1fd8bf3c10f1163db4d87674293ba7e7138869024b0f2a49",
     "backend/app/ids/ml_profiles.py": "2066c8605d212e28405cb30a03ac8e1c4f325772de32235c7f3a8795c2400f19",
     "backend/app/ids/offboard.py": "76d5304d77f6df027fab8db112aa9964a7253141f90e1b69438bfb26c8fa65da",
-    "backend/app/ids/parameter.py": "8dca5111eff3ed541ad63c1730b62c3a29b46e45767a9471e29a6b0fa606f639",
+    "backend/app/ids/parameter.py": "1f1400d75f585cf2808abda1c50d6d3eaad8d8cdd5a2e27250e46711fd6c4f30",
     "backend/app/ids/pushpak_fc.py": "9b199ca698bd71bcbcb18f2b888f449592c102786c5733a8996a20b0cf9769cb",
     "backend/app/ids/rc.py": "3ed5bf132b8f382a47040cbfba5c7e3fc66d4949a219ebfd782202ba5208b228",
     "backend/app/ids/rule_store.py": "c29790243a396a88be441a789b2e6997b749abcec3b8efeba002008aee1eff3f",
@@ -67,7 +67,7 @@
     "backend/app/main.py": "981cb54052f9e799279c8ff90980114452673697bc023f0251bc57b092ba27b3",
     "backend/app/mavlink/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "backend/app/mavlink/decoder.py": "317055fee31abaf424ac84090bfe9aa2867a8a0c46da05ae3424406efa0ed113",
-    "backend/app/mavlink/normalizer.py": "c09f15e69e31db5381b5eb0df0cf3ff697f48e7f9bb42cfd04039198623a9056",
+    "backend/app/mavlink/normalizer.py": "de28071e87fc65397c4abb17db182ea33f60eeced65472731e610ddbe32fb52e",
     "backend/app/mavlink/pushpak.py": "ffe5185aada1758d4dbcee8a2651ec9929134d53db0f4de89c2c71b4e44453b9",
     "backend/app/mavlink/registry.py": "c70e0e967a70bc3ca8c619c416cdbf78d87f9e16046b51d65cfdc55cbca83235",
     "backend/app/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -90,7 +90,7 @@
     "backend/app/silktrace/sandbox.py": "cb10b172ef9bdb919441097be603a21f4b8ec85e241a3b16e6fa1a918573d63f",
     "backend/app/silktrace/service.py": "5b048ef274427baafa69a01084ca3a9ad7396f3651285e446cab280a29202c1b",
     "backend/app/sources/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "backend/app/sources/files.py": "55bf48c8dad8e9a5deeeb01c342c2afba2159a2af6baabde9a4e51c8cf7ba1ba",
+    "backend/app/sources/files.py": "562f80f4b66eeae0bec943774e5aa8f8c4228eba5b71a8d83ef3ca713ed6f06f",
     "backend/app/sources/live.py": "66ed4a9c170805f2b92f84dc2cb3782cf09bb379ae2818840d3fecea07d26d48",
     "backend/app/sources/simulation.py": "0a40945df3d83bd892abb8e8a340674bd7ea06f2353e36d68a03374b0b0dc118",
     "backend/app/storage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -100,8 +100,8 @@
     "backend/requirements.txt": "fcb3ec4104b6ef2be2175036b2f1911e7d0d77bc3f6e818c02fe076e0bf1d3e8",
     "backend/run.py": "178b15f2e789c142b561cd1daa7a4f98a1e2b3465890dfbd27dc2b46e2eabc8c",
     "configs/capabilities.json": "9ce61b97ea70b181f7e4c61fd335068eb1b5fe9643c5b74a7c113996ad7f5d3b",
-    "configs/default.yaml": "e045c189537f3961cbf48b88e6916208d6ab34abad79a618127de7234ad79a75",
-    "firmware/ROMFS_custom_fixed.zip": "700cee3d73da299634cf045a9e3262b0123fe033c5a9f13e164e01b4bdccfb0d",
+    "configs/default.yaml": "c1e43d4341340c5d45627cfc6772bf6e452f517987bf21bc21c69437087edf71",
+    "firmware/ROMFS_custom_fixed.zip": "750370bf69f0b44c19c10eaa77d0a2ced978928050e43715f88d3fe9155c33c1",
     "firmware/scripts/command_confirm.lua": "bc02c2fa3104e3f4b150ed01a21530b25fecdc09d7473c314047e7fce74901c6",
     "firmware/scripts/gps_confirm.lua": "b250231b6bf4f3575754aed86c2dd6852ab6f168d5715c6985a019f191088bae",
     "firmware/scripts/ids_gcs_bridge.lua": "87255f41d898b5b821dbdf221a3fece9a7923c76f47de3d19c75e75871889926",
@@ -110,7 +110,7 @@
     "firmware/scripts/mavlink_confirm.lua": "3bdecfff6d5c1bf8811d3adbeb3b655fe7851ef3e27d45b304428e718894ceaa",
     "firmware/scripts/mission_confirm.lua": "cccb737492bf148d16042ca12d9e802b105cbbb646c2598239dce146fbf0f9c5",
     "firmware/scripts/modules/ids_common.lua": "c8f599981d03ddf5ec4b3cd045f5a4c12518d1f5bf282be5132e1c597befd94d",
-    "firmware/scripts/offboard_confirm.lua": "b95f0507406ee8fbd18b94278ad8c01da5a78bf27f17ddecc6545fbda71540b1",
+    "firmware/scripts/offboard_confirm.lua": "f330fac46344553baaa7f5ce6f500982b99047e0d4e0e159c85bb90efe0727eb",
     "firmware/scripts/parameter_confirm.lua": "d1052e0bb5765aeb8742e811fb09176d8df683e358a08e21cc84a74b46bf5511",
     "frontend/dist/assets/html2canvas-Ed1ifNWH.js": "b4126caf469ace30af5da1810e99b5ff536c98ad12426fd2d8cf7022424a26f7",
     "frontend/dist/assets/index-6wH9TfMZ.css": "c4b4def681133d544a18cab08a3ff5fd6121e9c1c71adbc96aa185999d264ebd",
@@ -125,13 +125,14 @@
     "scripts/evaluate_detectors.py": "0f97e4b0f3415ada231f70bcdbd5cc516b9044def158eabcd98546313379809b",
     "scripts/fill_report_table.py": "bcb96e4cba934f7a9ff5ecc5f04a8e3542413f46e76c5f2597a2251cf41d1d0e",
     "scripts/make_release_manifest.py": "89e8c6a39f4172d5249a30783ebb5b6467c45907c9380bd2d100c91cf80ce16e",
+    "scripts/read_idst_log.py": "112380fc5a362c38e7dcc95d23c6591e135b8696db884dff4f939447485d4d5c",
     "scripts/run_validation.py": "42e74c42b85dea973017483c42b5df80e04acf6e5b929389691fc47675c74578",
     "scripts/setup.sh": "088f1bc31fde26f9b295deb3f9fb855580395d81d415008674c8b8b29adbc034",
     "scripts/start.ps1": "74a48e5906542a01ad608f38b5d341430c2202eee20aeea6740933e8fea0d7ee",
     "scripts/start.sh": "64248fc8dcab2262d5b12f9b3732fb38926e0ef6e2ee3dae6126c8e405bcba98",
     "scripts/test.sh": "24f87e3759028d3d391af9cb62399efc2fd3d6814094acddc8e886392785a5eb"
   },
-  "gcs_tree_sha256": "b16f3cf416df20ac90c2fedce2ac75d9a9ea0567b9975dc2c6c3a1fea52c5fb6",
+  "gcs_tree_sha256": "510aa51289fd8f6db6cf1ef5e2ec8432f3db4b4f649cc66af134a6cfbf20407e",
   "findings": [
     {
       "id": "REL-FW-IMAGES",

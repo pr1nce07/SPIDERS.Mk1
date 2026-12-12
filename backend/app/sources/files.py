@@ -11,6 +11,7 @@ import io
 import json
 import math
 from dataclasses import dataclass, field
+from itertools import islice
 from pathlib import Path
 from typing import Any, Iterator, Optional
 
@@ -29,6 +30,14 @@ class SourceItem:
 
 
 # -------------------------------------------------------------------- detection
+def _tlog_starting_mid_frame(head: bytes) -> bool:
+    """A live capture that connected mid-message: its first record is a partial frame (kept as BAD_DATA evidence),
+    followed by normal timestamp + frame records."""
+    if len(head) < 9 or not 946684800_000000 <= int.from_bytes(head[:8], "big") <= 4102444800_000000:
+        return False
+    return len(list(islice(iter_tlog(head), 2))) == 2
+
+
 def detect_format(path: Path) -> str:
     with open(path, "rb") as fh:
         head = fh.read(4096)
@@ -41,6 +50,8 @@ def detect_format(path: Path) -> str:
         ts = int.from_bytes(head[:8], "big")
         if 946684800_000000 <= ts <= 4102444800_000000:
             return "tlog"
+    if _tlog_starting_mid_frame(head):
+        return "tlog"
     if head[:2] == b"PK":
         return "zip"
     stripped = head.lstrip()
@@ -74,6 +85,10 @@ def iter_tlog_file(path: Path, source: str = "TLOG") -> Iterator[SourceItem]:
 
 # -------------------------------------------------------------------- DataFlash
 DF_GPS_STATUS = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+# ArduPilot writes its firmware name ("ArduPlane V4.7.1 ...") as a MSG at the start of every log;
+# MODE.ModeNum means a different mode per vehicle, so the name table follows that firmware.
+DF_FIRMWARE_MAV_TYPE = {"ArduCopter": 2, "ArduPlane": 1, "ArduRover": 10, "ArduSub": 12,
+                        "AntennaTracker": 5, "Blimp": 7}
 
 
 def iter_dataflash(path: Path) -> Iterator[SourceItem]:
@@ -85,6 +100,7 @@ def iter_dataflash(path: Path) -> Iterator[SourceItem]:
         else DFReader.DFReader_text(str(path), zero_time_base=False)
     xkf_vel: Optional[tuple] = None
     armed = None
+    mode_table: Optional[dict] = None   # from the firmware MSG; None until it is seen
     while True:
         try:
             m = reader.recv_msg()
@@ -134,12 +150,19 @@ def iter_dataflash(path: Path) -> Iterator[SourceItem]:
             mapped = ("SYS_STATUS", {"voltage_battery": int(d.get("Volt", 0) * 1000), "current_battery": int(d.get("Curr", 0) * 100),
                                      "battery_remaining": d.get("RemPct", -1)})
         elif typ == "MSG":
-            mapped = ("STATUSTEXT", {"text": d.get("Message", ""), "severity": None})
+            text = d.get("Message", "")
+            if mode_table is None:
+                fw = str(text).split(" ", 1)[0]
+                if fw in DF_FIRMWARE_MAV_TYPE:
+                    from pymavlink import mavutil
+                    mode_table = mavutil.mode_mapping_bynumber(DF_FIRMWARE_MAV_TYPE[fw])
+            mapped = ("STATUSTEXT", {"text": text, "severity": None})
         elif typ == "PARM":
             mapped = ("PARAM_VALUE", {"param_id": d.get("Name"), "param_value": d.get("Value")})
         elif typ == "MODE":
-            from pymavlink import mavutil
-            mapped = ("DF_MODE", {"mode": mavutil.mode_mapping_acm.get(d.get("ModeNum"), str(d.get("Mode"))), "mode_num": d.get("ModeNum")})
+            num = d.get("ModeNum")
+            name = mode_table.get(num) if mode_table else None
+            mapped = ("DF_MODE", {"mode": name or f"MODE_{num}", "mode_num": num})
         elif typ == "EV":
             ev_id = d.get("Id")
             if ev_id in (10, 11):

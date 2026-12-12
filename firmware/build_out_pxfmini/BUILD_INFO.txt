@@ -1,0 +1,20 @@
+SPIDERS.Mk1 Erle-Brain 3 / PXFmini (Linux, Raspberry Pi 3) image: same firmware as build_out/arducopter_fw14b.apj
+board:        pxfmini (ArduPilot Linux HAL), static build (--static) so it runs on older board OS images
+built:        2026-12-02T07:08:44Z  (UTC, WSL clock)
+tree:         /root/ardupilot-471-pxfmini  (a separate copy of /root/ardupilot-471; the original tree and its builds were not touched)
+              HEAD=dbe7921  branch=feature/gnss-integrity-physics
+toolchain:    arm-linux-gnueabihf-g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+patches:      fw13_propagator_reset_stack.patch   b1cea2f46221b475...
+              fw01_idst_timing.patch              8a7094db5ab90711...
+              fw01b_idst_packet_timing.patch      96e23a1577c5d50c...
+              fw14_param_seed.patch               6f2ea1d151e70b0f...
+              fw14b_offboard_hijack.patch         3de3e4dd8b1b9211...
+binary:       arducopter_pxfmini  ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux)
+sha256:       b0f06b93f0882db0e102185acb69a3ff6452dcfa4e7e0d5c751ba7d1c032e1e5
+size:         bin/arducopter   2641980    106680   104380               2748660  Not Applicable  Not Applicable         
+build:        0 errors, 0 warnings. Contains ParameterDetector::seed (fw14), AP_IDS::log_timing (fw01), the IDSP format (fw01b),
+              the GNSS integrity engine and the ids Lua bindings; OffboardDetector compiled from the fw14b source.
+scripts:      the 10 PUSHPAK Lua scripts are embedded (ROMFS) and match firmware/scripts. Do not also copy them to ./scripts.
+NOT TESTED:   never run on an Erle-Brain. NOT A RELEASE (FW-00). Bench use only, props off.
+Run:          see firmware/attack_lab/BENCH_ERLE_BRAIN3.md (stop Erle's own autopilot service first; start from a folder with
+              ./scripts for the test probe; --defaults with SCR_ENABLE 1, SCR_HEAP_SIZE 400000, LOG_DISARMED 1).

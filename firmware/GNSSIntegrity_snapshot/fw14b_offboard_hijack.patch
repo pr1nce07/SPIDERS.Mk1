@@ -1,0 +1,45 @@
+--- a/libraries/AP_IDS/OffboardDetector.cpp
++++ b/libraries/AP_IDS/OffboardDetector.cpp
+@@ -35,6 +35,9 @@
+ constexpr float TRACKING_CONFIRM_M = 10.0f;
+ constexpr float TRACKING_SUSPECT_MS = 2.0f;
+ constexpr float TRACKING_CONFIRM_MS = 6.0f;
++// Untrusted setpoint stream to an armed vehicle (see the end of update()).
++constexpr float UNTRUSTED_ARMED_CONFIDENCE = 0.60f;    // >= SUSPECTED (0.45)
++constexpr float UNTRUSTED_GUIDED_CONFIDENCE = 0.80f;   // >= CONFIRMED (0.75)
+ 
+ } // namespace
+ 
+@@ -211,6 +214,19 @@
+         0.10f * result.burst_score +
+         0.05f * result.context_score);
+ 
++    // A sender that is not an expected controller, actively streaming setpoints to an armed
++    // vehicle, is the offboard hijack itself, not one weak signal among six. In the weighted
++    // sum above it only adds 0.15 x source score, and with no tracking error supplied by the
++    // adapter the stream stayed below SUSPECTED for as long as it lasted (firmware attack lab
++    // FW-TC-10: 0.17-0.37 during a 15 s hijack, SUSPECTED only after it stopped). Raise it
++    // to SUSPECTED while armed, and to CONFIRMED when the vehicle is in GUIDED and so is
++    // following it. Expected senders (the configured GCS, onboard components) are unaffected.
++    if (!observation.expected_source && observation.external_control_active && observation.vehicle_armed) {
++        result.evidence |= AP_IDS::EVID_SOURCE_ANOMALY | AP_IDS::EVID_CONTEXT_ANOMALY;
++        result.confidence = fmaxf(result.confidence, observation.vehicle_in_guided_mode ?
++                                  UNTRUSTED_GUIDED_CONFIDENCE : UNTRUSTED_ARMED_CONFIDENCE);
++    }
++
+     _last_timestamp_ms = observation.timestamp_ms;
+     _last_source_sysid = observation.source_sysid;
+     _last_source_compid = observation.source_compid;
+--- a/libraries/AP_IDS/AP_IDS_Adapters.cpp
++++ b/libraries/AP_IDS/AP_IDS_Adapters.cpp
+@@ -381,7 +381,9 @@
+         oobs.source_compid = msg.compid;
+         oobs.setpoint_rate_hz = offboard_rate_hz;
+         oobs.external_control_active = true;
+-        oobs.expected_source = gcs().sysid_is_gcs(msg.sysid);
++        // Expected controllers: the configured GCS, and components of this vehicle's own
++        // system (an onboard companion computer normally shares the vehicle's SYSID).
++        oobs.expected_source = gcs().sysid_is_gcs(msg.sysid) || msg.sysid == mavlink_system.sysid;
+         oobs.vehicle_armed = AP::arming().is_armed();
+         oobs.vehicle_in_guided_mode = vehicle_guided();
+         oobs.stream_valid = true;

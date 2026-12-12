@@ -39,7 +39,7 @@ export default function Replay() {
         <button className="btn primary" onClick={start} disabled={!datasets?.length}>Load & play</button>
         {rp && <>
           <button className="btn" onClick={() => ctl(rp.paused ? "play" : "pause")}>{rp.paused ? "▶ Play" : "❚❚ Pause"}</button>
-          <button className="btn sm" onClick={() => jump(["IDS_ALERT", "GPS_EVENT", "LINK_DEGRADED", "LINK_LOSS", "IMU_EVENT"])}>First anomaly</button>
+          <button className="btn sm" onClick={() => jump(["CRASH", "IDS_ALERT", "GPS_EVENT", "LINK_DEGRADED", "LINK_LOSS", "IMU_EVENT"])}>First anomaly</button>
           <button className="btn sm" onClick={() => jump(["INCIDENT"])}>Incident</button>
           <button className="btn sm" onClick={() => jump(["COMMAND"])}>Command</button>
           <Badge v={rp.finished ? "FINISHED" : rp.paused ? "PAUSED" : "PLAYING"} tone={rp.finished ? "muted" : "info"} />

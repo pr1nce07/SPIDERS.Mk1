@@ -101,6 +101,7 @@ class MavlinkSequenceDetector(Detector):
         self.window_s = float(self.cfg.get("window_s", 10))
         self.dup_window = float(self.cfg.get("duplicate_window_s", 2.0))
         self.reorder_tol = int(self.cfg.get("reorder_tolerance", 16))
+        self.resync_s = float(self.cfg.get("resync_after_s", 5.0))
         self.st: dict[tuple, dict] = {}
         self.cool: dict[tuple, float] = {}
 
@@ -119,12 +120,18 @@ class MavlinkSequenceDetector(Detector):
         s = self.st.get(key)
         digest = hashlib.blake2b(ev.raw or b"", digest_size=8).digest() if ev.raw else None
         if s is None:
-            s = self.st[key] = {"last": ev.sequence, "recv": 1, "lost": 0, "dup": 0, "reorder": 0,
+            s = self.st[key] = {"last": ev.sequence, "recv": 1, "lost": 0, "dup": 0, "reorder": 0, "mono": ctx.mono,
                                 "win": deque(), "recent": deque(maxlen=512)}
             s["recent"].append((ctx.mono, ev.sequence, digest))
             return []
         out = []
         s["recv"] += 1
+        silent, s["mono"] = ctx.mono - s["mono"], ctx.mono
+        if silent > self.resync_s:  # the 8-bit counter may have wrapped many times: start counting again
+            s["last"] = ev.sequence
+            s["win"].clear()
+            s["recent"].append((ctx.mono, ev.sequence, digest))
+            return []
         diff = (ev.sequence - s["last"]) % 256
         lost_inc = 0
         dup_hit = digest is not None and any(d == digest and seq == ev.sequence and ctx.mono - t <= self.dup_window
@@ -289,6 +296,8 @@ class MavlinkRateDetector(Detector):
         super().__init__(cfg)
         self.factor = float(self.cfg.get("burst_factor", 4.0))
         self.min_hz = float(self.cfg.get("min_baseline_hz", 0.5))
+        # Event-driven messages arrive in groups; below this rate a group is not a burst.
+        self.burst_floor = {str(k): float(v) for k, v in (self.cfg.get("burst_floor_hz") or {}).items()}
         self.baseline_s = float(self.cfg.get("baseline_seconds", 30))
         self.counts: Counter = Counter()
         self.base: dict[str, EWMA] = defaultdict(lambda: EWMA(0.05))
@@ -317,6 +326,9 @@ class MavlinkRateDetector(Detector):
         ent = shannon_entropy(mix)
         self.last_rates = {f"{s}:{m}": c for (s, m), c in counts.items()}
         seen = set(counts) | {k for k in self.base}
+        if not any(k[0] == ctx.vehicle_sysid for k in counts):
+            # Whole vehicle silent: HEARTBEAT reports that once. Do not repeat it per message or learn zeros.
+            seen = {k for k in seen if k[0] != ctx.vehicle_sysid}
         for key in seen:
             c = counts.get(key, 0)
             b = self.base[key]
@@ -324,7 +336,7 @@ class MavlinkRateDetector(Detector):
             steady = len(pres) == pres.maxlen and sum(1 for x in pres if x > 0) >= 18
             pres.append(c)
             if not learning and b.mean is not None and b.n >= 10:
-                if c > max(5, self.factor * max(b.mean, self.min_hz)) and self._cool(("burst", key), ctx):
+                if c > max(self.burst_floor.get(key[1], 5), self.factor * max(b.mean, self.min_hz)) and self._cool(("burst", key), ctx):
                     out.append(self.result(ctx, "ANOMALOUS", "Message burst", method="per-message EWMA baseline",
                                            parameters={"burst_factor": self.factor}, score=c, threshold=round(self.factor * b.mean, 2),
                                            inputs={"sysid": key[0], "message": key[1], "rate_hz": c, "baseline_hz": round(b.mean, 2)},
@@ -342,7 +354,7 @@ class MavlinkRateDetector(Detector):
             # only learn from non-burst seconds
             if learning or b.mean is None or c <= self.factor * max(b.mean, self.min_hz):
                 b.update(c)
-        if not learning and self.total.n >= 10:
+        if not learning and self.total.n >= 10 and total:
             z = self.total.z(total) or 0.0
             self.cusum.update(abs(z))
             if self.cusum.alarm and self._cool("cusum", ctx, 20):
@@ -357,9 +369,9 @@ class MavlinkRateDetector(Detector):
                                        method="message-mix entropy", score=round(ez, 2), threshold=6,
                                        inputs={"entropy_bits": round(ent, 3), "baseline_bits": round(self.entropy_base.mean, 3)},
                                        why="The distribution of message types changed markedly versus baseline."))
-        if learning or total <= self.factor * max(self.total.mean or total, 1):
+        if total and (learning or total <= self.factor * max(self.total.mean or total, 1)):
             self.total.update(total)
-        if learning or ent:
+        if total and (learning or ent):
             self.entropy_base.update(ent)
         self.metrics = {"total_rate_hz": total, "baseline_total_hz": round(self.total.mean or 0, 1),
                         "entropy_bits": round(ent, 3), "learning": learning}

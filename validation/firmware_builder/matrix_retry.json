@@ -1,0 +1,92 @@
+{
+  "generated": "20261205-173131",
+  "rows": [
+    {
+      "board": "Pixhawk6X",
+      "vehicle": "copter",
+      "what": "",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.6,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1721064      4640   166736               1725704          240376  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.abin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-173131/Pixhawk6X-copter"
+    },
+    {
+      "board": "speedybeef4v4",
+      "vehicle": "copter",
+      "what": "",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.1,
+      "flash_kb": 1024,
+      "scripting": false,
+      "scripts": "none",
+      "embedded": 0,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true
+      },
+      "size": "bin/arducopter    918528      3060   106016                921588           77780  Not Applicable         ",
+      "warnings": [
+        "speedybeef4v4 has 1024 KB flash: ArduPilot builds it without Lua scripting, so only the native AP_IDS stage runs (no *_confirm.lua, no ids binding)."
+      ],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-173131/speedybeef4v4-copter"
+    },
+    {
+      "board": "CubeOrangePlus",
+      "vehicle": "copter",
+      "what": "",
+      "ok": true,
+      "rc": 0,
+      "minutes": 0.1,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1755804      4640   164436               1760444          205632  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.abin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-173131/CubeOrangePlus-copter"
+    }
+  ]
+}

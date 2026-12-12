@@ -719,6 +719,160 @@ static void test_disabled_is_passive()
     CHECK(s.seed_stationary() == SeedStatus::DISABLED);
 }
 
+// ------------------------------------------------------------------ InertialPropagator::reset()
+// reset() used to be `*this = InertialPropagator();`, which builds an 8.5 KB temporary (the
+// 32-entry history ring) on the caller's stack: a stack overflow on the Pixhawk 6C, whose main
+// thread has 7 KB. It now constructs in place. These tests pin the behaviour, so a reset
+// propagator must be indistinguishable from a new one. The stack size itself is guarded by
+// -Wframe-larger-than=1300 in run_tests.sh.
+static IMUSample prop_sample(uint64_t t_us, float ax, float roll)
+{
+    IMUSample s = IMUSample();
+    s.time_us = t_us;
+    s.delta_angle_dt_s = 0.0025f;
+    s.delta_velocity_dt_s = 0.0025f;
+    s.delta_velocity_mps = Vec3(ax * 0.0025f, 0.0f, -kGravityMss * 0.0025f);   // specific force, level
+    s.delta_angle_valid = true;
+    s.delta_velocity_valid = true;
+    s.gyro_healthy = true;
+    s.accel_healthy = true;
+    s.roll_rad = roll;
+    s.pitch_rad = 0.0f;
+    s.roll_pitch_valid = true;
+    return s;
+}
+
+// n samples from t0, with varying acceleration/attitude. `events` also injects gaps, overflows,
+// clipping and invalid attitude so every counter in the snapshot becomes non-zero.
+static void prop_feed(InertialPropagator &p, uint64_t t0_us, int n, const Config &cfg, bool events)
+{
+    for (int i = 0; i < n; i++) {
+        IMUSample s = prop_sample(t0_us + uint64_t(i) * 2500u, (i % 40 < 20) ? 1.5f : -0.5f, 0.02f * float(i % 7));
+        uint8_t flags = 0;
+        if (events) {
+            if (i % 97 == 50) { flags |= SAMPLE_GAP_BEFORE; }
+            if (i % 131 == 60) { flags |= SAMPLE_OVERFLOW_BEFORE; }
+            s.accel_clipping = (i % 53 == 0);
+            if (i % 211 == 100) { s.roll_pitch_valid = false; }
+        }
+        p.step(s, flags, 0.1f * float(i % 11), uint32_t(i / 100), 1e-4f, cfg);
+    }
+}
+
+static bool same_snapshot(const Snapshot &a, const Snapshot &b)
+{
+    bool ok = a.time_us == b.time_us && a.t_s == b.t_s &&
+              a.V.x == b.V.x && a.V.y == b.V.y && a.V.z == b.V.z &&
+              a.P.x == b.P.x && a.P.y == b.P.y && a.P.z == b.P.z &&
+              a.Q0 == b.Q0 && a.Q1 == b.Q1 && a.Q2 == b.Q2 &&
+              a.gap_count == b.gap_count && a.overflow_count == b.overflow_count &&
+              a.clip_count == b.clip_count && a.attitude_invalid_count == b.attitude_invalid_count &&
+              a.heading_epoch == b.heading_epoch;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            ok = ok && a.M1.m[i][j] == b.M1.m[i][j] && a.M2.m[i][j] == b.M2.m[i][j];
+        }
+    }
+    return ok;
+}
+
+static bool snapshot_is_zero(const Snapshot &s)
+{
+    return same_snapshot(s, Snapshot());
+}
+
+static void prop_compare(const InertialPropagator &a, const InertialPropagator &b, uint64_t t_from_us, uint64_t t_to_us)
+{
+    CHECK(a.started() == b.started());
+    CHECK(same_snapshot(a.current(), b.current()));
+    CHECK(a.oldest_time_us() == b.oldest_time_us());
+    CHECK(a.newest_time_us() == b.newest_time_us());
+    CHECK(a.gravity_fault() == b.gravity_fault());
+    CHECK(a.still() == b.still());
+    // Interpolated history lookups, before the data, inside it and past the end.
+    for (int k = -2; k <= 12; k++) {
+        const uint64_t t = t_from_us + uint64_t(int64_t(k) * int64_t((t_to_us - t_from_us) / 10));
+        Snapshot oa = Snapshot(), ob = Snapshot();
+        const bool ra = a.at(t, 25000, oa);
+        const bool rb = b.at(t, 25000, ob);
+        CHECK(ra == rb);
+        if (ra && rb) {
+            CHECK(same_snapshot(oa, ob));
+        }
+    }
+}
+
+static void test_propagator_reset_equals_fresh()
+{
+    // Phase 1: make EVERY member non-default. 3.5 s at 400 Hz fills and wraps the 32-entry ring
+    // (140 pushes), and kinematic-convention config with level specific-force data trips the
+    // gravity monitor after 2 s of stillness.
+    Config dirty_cfg;
+    dirty_cfg.enabled = true;
+    dirty_cfg.delta_velocity_is_specific_force = false;
+    InertialPropagator p;
+    prop_feed(p, 5000000u, 1400, dirty_cfg, true);
+    CHECK(p.started());
+    CHECK(p.gravity_fault());
+    CHECK(p.still());
+    CHECK(p.current().gap_count > 0);
+    CHECK(p.current().overflow_count > 0);
+    CHECK(p.current().clip_count > 0);
+    CHECK(p.current().attitude_invalid_count > 0);
+    CHECK(p.current().heading_epoch > 0);
+    CHECK(p.current().Q0 != 0.0);
+    CHECK(p.current().M1.m[0][0] != 0.0);
+
+    // reset() returns it to the pristine state.
+    p.reset();
+    CHECK(!p.started());
+    CHECK(!p.gravity_fault());
+    CHECK(!p.still());
+    CHECK(snapshot_is_zero(p.current()));
+    CHECK(p.oldest_time_us() == 0);
+    CHECK(p.newest_time_us() == 0);
+    Snapshot none = Snapshot();
+    CHECK(!p.at(5100000u, 25000, none));          // no stale history survives
+
+    // Phase 2: the reset propagator and a brand-new one must stay identical on the same data.
+    // The first compare is early (0.25 s): stale _still_s/_sf_mean would already show as a
+    // gravity fault in the reset one but not in the new one.
+    Config cfg;
+    cfg.enabled = true;
+    cfg.delta_velocity_is_specific_force = false;
+    const uint64_t t0 = 5100000u;                  // overlaps the pre-reset time range on purpose
+    InertialPropagator fresh;
+    prop_feed(p, t0, 100, cfg, false);
+    prop_feed(fresh, t0, 100, cfg, false);
+    prop_compare(p, fresh, t0, t0 + 100u * 2500u);
+    CHECK(!p.gravity_fault());
+    CHECK(!fresh.gravity_fault());
+    // Continue with events for 3 s more (ring wraps again, gravity monitor trips in both).
+    prop_feed(p, t0 + 100u * 2500u, 1200, cfg, true);
+    prop_feed(fresh, t0 + 100u * 2500u, 1200, cfg, true);
+    prop_compare(p, fresh, t0, t0 + 1300u * 2500u);
+    CHECK(p.gravity_fault() == fresh.gravity_fault());
+    CHECK(p.gravity_fault());
+}
+
+static void test_propagator_reset_is_repeatable()
+{
+    // Resetting an already-reset propagator, and resetting mid-run repeatedly, stays correct.
+    Config cfg;
+    cfg.enabled = true;
+    InertialPropagator p;
+    for (int round = 0; round < 5; round++) {
+        p.reset();
+        CHECK(!p.started());
+        prop_feed(p, 1000000u + uint64_t(round) * 777u, 300, cfg, true);
+        CHECK(p.started());
+        p.reset();
+        p.reset();
+        CHECK(!p.started());
+        CHECK(snapshot_is_zero(p.current()));
+    }
+}
+
 int main()
 {
     struct { const char *name; void (*fn)(); } tests[] = {
@@ -750,6 +904,8 @@ int main()
         {"stationary-ground constraint", test_ground_constraint},
         {"baro transient: warning, never alarm", test_baro_transient_warns_never_alarms},
         {"disabled is passive", test_disabled_is_passive},
+        {"propagator reset == fresh (no stack temporary)", test_propagator_reset_equals_fresh},
+        {"propagator reset is repeatable", test_propagator_reset_is_repeatable},
     };
     for (size_t i = 0; i < sizeof(tests) / sizeof(tests[0]); i++) {
         const int before = g_failures;

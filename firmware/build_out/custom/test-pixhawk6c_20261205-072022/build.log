@@ -1,0 +1,1750 @@
+
+$ /usr/bin/python3 ./waf configure --board=Pixhawk6C --default-parameters=/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/custom/test-pixhawk6c_20261205-072022/defaults.parm
+Setting top to                           : /root/spiders-fwbuild/ardupilot 
+Setting out to                           : /root/spiders-fwbuild/ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.12.3 
+Setting board to                         : Pixhawk6C 
+Using toolchain                          : arm-none-eabi 
+Checking for 'g++' (C++ compiler)        : /usr/bin/arm-none-eabi-g++ 
+Checking for 'gcc' (C compiler)          : /usr/bin/arm-none-eabi-gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+Checking for program 'arm-none-eabi-nm'  : /usr/bin/arm-none-eabi-nm 
+CXX Compiler                             : g++ 13.2.1 
+Checking for program 'make'              : /usr/bin/make 
+Checking for program 'arm-none-eabi-objcopy' : /usr/bin/arm-none-eabi-objcopy 
+Default parameters                           : /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/custom/test-pixhawk6c_20261205-072022/defaults.parm 
+Processing /root/spiders-fwbuild/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6C/hwdef.dat
+Adding environment USE_ALT_RAM_MAP 1
+Adding environment BUILD_ABIN True
+Setup for MCU STM32H743xx
+Default parameters path from command line: /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/custom/test-pixhawk6c_20261205-072022/defaults.parm
+Writing hwdef setup in /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/hwdef.h
+Using ALT_RAM_MAP
+MCU Flags: cortex-m7 ['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard']
+args=['AP_Baro_MS5611::probe', '0', '118']
+args=['AP_Baro_MS5611::probe', '0', '119']
+args=['AP_Baro_BMP388::probe', '0', '119']
+Writing DMA map
+Setting up as normal
+Using ALT_RAM_MAP
+Generating ldscript.ld
+env set USE_ALT_RAM_MAP=1
+env set BUILD_ABIN=True
+env set ENABLE_DFU_BOOT=0
+env set WITH_FATFS=1
+env set PROCESS_STACK=0x1C00
+env set MAIN_STACK=0x600
+env set IOMCU_FW=0
+env set IOMCU_FW_WITH_HEATER=0
+env set PERIPH_FW=0
+env set HAL_NUM_CAN_IFACES=2
+env set HAL_CANFD_SUPPORTED=4
+env set BOARD_FLASH_SIZE=2048
+env set EXT_FLASH_SIZE_MB=0
+env set INT_FLASH_PRIMARY=False
+env set ENABLE_CRASHDUMP=True
+env set CPU_FLAGS=['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard', '-DARM_MATH_CM7', '-u_printf_float']
+env set CORTEX=cortex-m7
+env set APJ_BOARD_ID=56
+env set APJ_BOARD_TYPE=STM32H743xx
+env set USBID=0x3162/0x0053
+env set FLASH_RESERVE_START_KB=128
+env set EXT_FLASH_RESERVE_START_KB=0
+env set FLASH_TOTAL=1966080
+env set HAS_EXTERNAL_FLASH_SECTIONS=0
+env set ROMFS_FILES=[('io_firmware.bin', 'Tools/IO_Firmware/iofirmware_f103_lowpolh.bin'), ('io_firmware_dshot.bin', 'Tools/IO_Firmware/iofirmware_f103_dshot_lowpolh.bin'), ('defaults.parm', '/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/processed_defaults.parm'), ('hwdef.dat', '/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/hw.dat'), ('bootloader.bin', '/root/spiders-fwbuild/ardupilot/Tools/bootloaders/Pixhawk6C_bl.bin')]
+env set CHIBIOS_BUILD_FLAGS=USE_FATFS=yes CHIBIOS_STARTUP_MK=os/common/startup/ARMCMx/compilers/GCC/mk/startup_stm32h7xx.mk CHIBIOS_PLATFORM_MK=os/hal/ports/STM32/STM32H7xx/platform.mk MCU=cortex-m7 ENV_UDEFS=-DCHPRINTF_USE_FLOAT=1
+Enabling ChibiOS asserts                     : no 
+Disabling Watchdog                           : no 
+Enabling malloc guard                        : no 
+Enabling ChibiOS thread statistics           : no 
+Enabling -Werror                             : no 
+Checking for intelhex module:                : disabled 
+Enabled OpenDroneID                          : no 
+Enabled firmware ID checking                 : no 
+GPS Debug Logging                            : no 
+Enabled custom controller                    : no 
+Checking for HAVE_CMATH_ISFINITE             : yes 
+Checking for HAVE_CMATH_ISINF                : yes 
+Checking for HAVE_CMATH_ISNAN                : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : not found 
+Checking for header byteswap.h                 : not found 
+Checking for HAVE_MEMRCHR                      : no 
+Configured VSCode Intellisense:                : no 
+DC_DSDL compiler in                            : /root/spiders-fwbuild/ardupilot/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : yes 
+Checking for program 'git'                     : /usr/bin/git 
+Gtest                                          : STM32 boards currently don't support compiling gtest 
+Checking for program 'arm-none-eabi-size'      : /usr/bin/arm-none-eabi-size 
+Benchmarks                                     : disabled 
+Unit tests                                     : disabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : /usr/bin/rsync 
+Removing target_list file /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/target_list
+'configure' finished successfully (3.397s)
+
+$ /usr/bin/python3 ./waf copter -j16
+Waf: Entering directory `/root/spiders-fwbuild/ardupilot/build/Pixhawk6C'
+Padded 4 bytes for bootloader.bin to 17728
+Embedding file bootloader.bin:/root/spiders-fwbuild/ardupilot/Tools/bootloaders/Pixhawk6C_bl.bin
+Embedding file defaults.parm:/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/processed_defaults.parm
+Embedding file hwdef.dat:/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/hw.dat
+Embedding file io_firmware.bin:Tools/IO_Firmware/iofirmware_f103_lowpolh.bin
+Embedding file io_firmware_dshot.bin:Tools/IO_Firmware/iofirmware_f103_dshot_lowpolh.bin
+Embedding file scripts/command_confirm.lua:ROMFS_custom/scripts/command_confirm.lua
+Embedding file scripts/gps_confirm.lua:ROMFS_custom/scripts/gps_confirm.lua
+Embedding file scripts/ids_gcs_bridge.lua:ROMFS_custom/scripts/ids_gcs_bridge.lua
+Embedding file scripts/imu_confirm.lua:ROMFS_custom/scripts/imu_confirm.lua
+Embedding file scripts/jamming_confirm.lua:ROMFS_custom/scripts/jamming_confirm.lua
+Embedding file scripts/mavlink_confirm.lua:ROMFS_custom/scripts/mavlink_confirm.lua
+Embedding file scripts/mission_confirm.lua:ROMFS_custom/scripts/mission_confirm.lua
+Embedding file scripts/modules/ids_common.lua:ROMFS_custom/scripts/modules/ids_common.lua
+Embedding file scripts/offboard_confirm.lua:ROMFS_custom/scripts/offboard_confirm.lua
+Embedding file scripts/parameter_confirm.lua:ROMFS_custom/scripts/parameter_confirm.lua
+[ 4/11] Creating build/Pixhawk6C/modules/ChibiOS/include_dirs
+[ 5/11] Compiling libraries/AP_Scripting/generator/src/main.c
+[ 6/11] Processing mavgen: modules/mavlink/message_definitions/v1.0/all.xml modules/mavlink/pymavlink/generator/C/include_v2.0/checksum.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_conversions.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_get_info.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_helpers.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_sha256.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_types.h modules/mavlink/pymavlink/generator/C/include_v2.0/protocol.h modules/mavlink/pymavlink/__init__.py modules/mavlink/pymavlink/generator/__init__.py modules/mavlink/pymavlink/generator/mavcrc.py modules/mavlink/pymavlink/generator/mavgen.py modules/mavlink/pymavlink/generator/mavgen_ada.py modules/mavlink/pymavlink/generator/mavgen_c.py modules/mavlink/pymavlink/generator/mavgen_cpp11.py modules/mavlink/pymavlink/generator/mavgen_cs.py modules/mavlink/pymavlink/generator/mavgen_java.py modules/mavlink/pymavlink/generator/mavgen_javascript.py modules/mavlink/pymavlink/generator/mavgen_javascript_stable.py modules/mavlink/pymavlink/generator/mavgen_lua.py modules/mavlink/pymavlink/generator/mavgen_objc.py modules/mavlink/pymavlink/generator/mavgen_python.py modules/mavlink/pymavlink/generator/mavgen_spin2.py modules/mavlink/pymavlink/generator/mavgen_swift.py modules/mavlink/pymavlink/generator/mavgen_typescript.py modules/mavlink/pymavlink/generator/mavgen_wlua.py modules/mavlink/pymavlink/generator/mavparse.py modules/mavlink/pymavlink/generator/mavtemplate.py
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/all.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/all.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[ 7/11] Processing dronecangen: modules/DroneCAN/DSDL/ardupilot modules/DroneCAN/DSDL/com modules/DroneCAN/DSDL/cuav modules/DroneCAN/DSDL/dronecan modules/DroneCAN/DSDL/mppt modules/DroneCAN/DSDL/tests modules/DroneCAN/DSDL/uavcan
+[ 8/11] Creating build/Pixhawk6C/ap_version.h
+[ 9/11] Creating build/Pixhawk6C/chibios_flags.h
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ASLUAV.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ASLUAV.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/common.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/common.xml
+CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/development.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/development.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/icarous.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/icarous.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/minimal.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/minimal.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/python_array_test.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/python_array_test.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/standard.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/standard.xml
+MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/test.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/test.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ualberta.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ualberta.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/uAvionix.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/uAvionix.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/loweheiser.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/loweheiser.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/storm32.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/storm32.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/AVSSUAS.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/AVSSUAS.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/cubepilot.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/cubepilot.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/csAirLink.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/csAirLink.xml
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Found 350 MAVLink message types in 17 XML files
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/all
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/ardupilotmega
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/ASLUAV
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/common
+[10/11] Linking build/Pixhawk6C/modules/ChibiOS/libch.a
+[11/11] Processing /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/AP_Scripting/lua_generated_bindings.cpp,/root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/AP_Scripting/lua_generated_bindings.h: libraries/AP_Scripting/generator/description/bindings.desc build/Pixhawk6C/gen-bindings -> build/Pixhawk6C/libraries/AP_Scripting/lua_generated_bindings.cpp build/Pixhawk6C/libraries/AP_Scripting/lua_generated_bindings.h
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/development
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/icarous
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/minimal
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/python_array_test
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/standard
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/test
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/ualberta
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/uAvionix
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/loweheiser
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/storm32
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/AVSSUAS
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/cubepilot
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0/csAirLink
+Copying fixed headers for protocol 2.0 to /root/spiders-fwbuild/ardupilot/build/Pixhawk6C/libraries/GCS_MAVLink/include/mavlink/v2.0
+expanding ardupilot.gnss.Heading
+expanding com.xacti.GimbalControlData
+expanding uavcan.tunnel.Protocol
+expanding uavcan.equipment.air_data.IndicatedAirspeed
+expanding uavcan.protocol.DataTypeKind
+expanding uavcan.protocol.file.Path
+expanding ardupilot.gnss.Status
+expanding com.hobbywing.esc.GetEscID
+expanding com.hobbywing.esc.StatusMsg3
+expanding com.xacti.GnssStatusReq
+expanding dronecan.remoteid.Location
+expanding uavcan.tunnel.SerialConfig
+expanding uavcan.equipment.air_data.Sideslip
+expanding uavcan.equipment.hardpoint.Status
+expanding uavcan.protocol.GlobalTimeSync
+expanding uavcan.protocol.file.Error
+expanding ardupilot.indication.SafetyState
+expanding com.hobbywing.esc.RawCommand
+expanding com.hobbywing.esc.SetThrottleSource
+expanding dronecan.remoteid.System
+expanding uavcan.CoarseOrientation
+expanding uavcan.equipment.gnss.RTCMStream
+expanding uavcan.equipment.air_data.RawAirData
+expanding uavcan.equipment.camera_gimbal.GEOPOICommand
+expanding uavcan.protocol.CANIfaceStats
+expanding uavcan.protocol.RestartNode
+expanding uavcan.protocol.param.GetSet
+expanding ardupilot.equipment.trafficmonitor.TrafficReport
+expanding com.tmotor.esc.PUSHSCI
+expanding com.hobbywing.esc.SetDirection
+expanding dronecan.protocol.CanStats
+expanding uavcan.equipment.ahrs.Solution
+expanding uavcan.equipment.camera_gimbal.Status
+expanding uavcan.protocol.GetTransportStats
+expanding uavcan.protocol.param.NumericValue
+expanding com.hex.equipment.flow.Measurement
+expanding com.hobbywing.esc.SetReportingFrequency
+expanding com.volz.servo.ActuatorStatus
+expanding dronecan.sensors.rpm.RPM
+expanding uavcan.tunnel.Call
+expanding uavcan.equipment.device.Temperature
+expanding uavcan.equipment.camera_gimbal.Mode
+expanding uavcan.protocol.GetNodeInfo
+expanding uavcan.protocol.file.EntryType
+expanding uavcan.protocol.param.Empty
+expanding uavcan.protocol.debug.LogLevel
+expanding uavcan.protocol.dynamic_node_id.server.Discovery
+expanding ardupilot.equipment.power.BatteryInfoAux
+expanding com.hobbywing.esc.GetMaintenanceInformation
+expanding dronecan.sensors.magnetometer.MagneticFieldStrengthHiRes
+expanding uavcan.tunnel.Targetted
+expanding uavcan.equipment.ahrs.MagneticFieldStrength2
+expanding uavcan.equipment.esc.RawCommand
+expanding uavcan.equipment.indication.LightsCommand
+expanding uavcan.protocol.enumeration.Begin
+expanding uavcan.protocol.param.ExecuteOpcode
+expanding ardupilot.gnss.RelPosHeading
+expanding com.hobbywing.esc.SelfTest
+expanding dronecan.remoteid.ArmStatus
+expanding dronecan.protocol.FlexDebug
+expanding uavcan.equipment.gnss.Fix2
+expanding uavcan.equipment.esc.RPMCommand
+expanding uavcan.equipment.range_sensor.Measurement
+expanding uavcan.protocol.NodeStatus
+expanding uavcan.protocol.debug.KeyValue
+expanding ardupilot.equipment.power.BatteryPeriodic
+expanding com.hobbywing.esc.StatusMsg2
+expanding com.xacti.CopterAttStatus
+expanding dronecan.remoteid.OperatorID
+expanding mppt.Stream
+expanding uavcan.equipment.gnss.Fix
+expanding uavcan.equipment.esc.Status
+expanding uavcan.equipment.indication.SingleLightCommand
+expanding uavcan.protocol.GetDataTypeInfo
+expanding ardupilot.gnss.MovingBaselineData
+expanding com.tmotor.esc.PUSHCAN
+expanding com.hobbywing.esc.GetMajorConfig
+expanding cuav.equipment.power.CBAT
+expanding uavcan.tunnel.Broadcast
+expanding uavcan.equipment.ice.reciprocating.CylinderStatus
+expanding uavcan.equipment.air_data.AngleOfAttack
+expanding uavcan.equipment.hardpoint.Command
+expanding uavcan.equipment.power.BatteryInfo
+expanding uavcan.protocol.file.GetInfo
+expanding ardupilot.equipment.power.BatteryCells
+expanding com.tmotor.esc.ParamGet
+expanding com.hobbywing.esc.StatusMsg1
+expanding com.xacti.GnssStatus
+expanding dronecan.remoteid.BasicID
+expanding mppt.OutputEnable
+expanding uavcan.equipment.air_data.TrueAirspeed
+expanding uavcan.equipment.actuator.Status
+expanding uavcan.equipment.indication.RGB565
+expanding uavcan.protocol.HardwareVersion
+expanding uavcan.protocol.file.Read
+expanding uavcan.protocol.debug.LogMessage
+expanding uavcan.protocol.dynamic_node_id.server.RequestVote
+expanding ardupilot.equipment.power.BatteryTag
+expanding com.hobbywing.esc.SetLED
+expanding uavcan.Timestamp
+expanding uavcan.equipment.gnss.ECEFPositionVelocity
+expanding uavcan.equipment.air_data.StaticTemperature
+expanding uavcan.equipment.camera_gimbal.AngularCommand
+expanding uavcan.protocol.Panic
+expanding uavcan.protocol.file.BeginFirmwareUpdate
+expanding uavcan.protocol.dynamic_node_id.Allocation
+expanding ardupilot.equipment.proximity_sensor.Proximity
+expanding com.hobbywing.esc.SetAngle
+expanding dronecan.sensors.hygrometer.Hygrometer
+expanding uavcan.equipment.gnss.Auxiliary
+expanding uavcan.equipment.ahrs.RawIMU
+expanding uavcan.equipment.actuator.Command
+expanding uavcan.navigation.GlobalNavigationSolution
+expanding uavcan.protocol.dynamic_node_id.server.Entry
+expanding ardupilot.indication.Button
+expanding com.himark.servo.ServoInfo
+expanding dronecan.remoteid.SecureCommand
+expanding uavcan.equipment.ice.FuelTankStatus
+expanding uavcan.equipment.esc.StatusExtended
+expanding uavcan.equipment.indication.BeepCommand
+expanding uavcan.protocol.SoftwareVersion
+expanding uavcan.protocol.file.Delete
+expanding ardupilot.indication.NotifyState
+expanding com.hobbywing.esc.SetID
+expanding dronecan.remoteid.SelfID
+expanding dronecan.protocol.GlobalTime
+expanding uavcan.equipment.air_data.StaticPressure
+expanding uavcan.equipment.power.PrimaryPowerSupplyStatus
+expanding uavcan.protocol.file.GetDirectoryEntryInfo
+expanding com.tmotor.esc.FocCtrl
+expanding com.hobbywing.esc.SetBaud
+expanding dronecan.protocol.Stats
+expanding uavcan.equipment.ice.reciprocating.Status
+expanding uavcan.equipment.power.CircuitStatus
+expanding uavcan.protocol.enumeration.Indication
+expanding uavcan.protocol.file.Write
+expanding ardupilot.equipment.power.BatteryContinuous
+expanding com.tmotor.esc.ParamCfg
+expanding com.himark.servo.ServoCmd
+expanding com.xacti.GimbalAttitudeStatus
+expanding dronecan.sensors.rc.RCInput
+expanding uavcan.equipment.ahrs.MagneticFieldStrength
+expanding uavcan.equipment.actuator.ArrayCommand
+expanding uavcan.equipment.safety.ArmingStatus
+expanding uavcan.protocol.AccessCommandShell
+expanding uavcan.protocol.param.Value
+expanding uavcan.protocol.dynamic_node_id.server.AppendEntries
+
+[1/117] ChibiOS: Compiling crt0_v7m.S
+[2/117] ChibiOS: Compiling vectors.S
+[3/117] ChibiOS: Compiling chcoreasm.S
+[4/117] ChibiOS: Compiling ff.c
+[5/117] ChibiOS: Compiling ffunicode.c
+[6/117] ChibiOS: Compiling chcore.c
+[7/117] ChibiOS: Compiling crt1.c
+[8/117] ChibiOS: Compiling bufstreams.c
+[9/117] ChibiOS: Compiling chprintf.c
+[10/117] ChibiOS: Compiling chscanf.c
+[11/117] ChibiOS: Compiling memstreams.c
+[12/117] ChibiOS: Compiling nullstreams.c
+[13/117] ChibiOS: Compiling osal.c
+[14/117] ChibiOS: Compiling hal_adc_lld.c
+[16/117] ChibiOS: Compiling hal_crypto_lld.c
+[15/117] ChibiOS: Compiling stm32_bdma.c
+[17/117] ChibiOS: Compiling hal_dac_lld.c
+[18/117] ChibiOS: Compiling stm32_dma.c
+[19/117] ChibiOS: Compiling stm32_exti.c
+[20/117] ChibiOS: Compiling hal_can_lld.c
+[21/117] ChibiOS: Compiling hal_pal_lld.c
+[22/117] ChibiOS: Compiling hal_i2c_lld.c
+[23/117] ChibiOS: Compiling hal_mac_lld.c
+[24/117] ChibiOS: Compiling stm32_mdma.c
+[25/117] ChibiOS: Compiling hal_usb_lld.c
+[26/117] ChibiOS: Compiling hal_wspi_lld.c
+[27/117] ChibiOS: Compiling hal_trng_lld.c
+[28/117] ChibiOS: Compiling hal_rtc_lld.c
+[29/117] ChibiOS: Compiling hal_sdc_lld.c
+[30/117] ChibiOS: Compiling hal_spi_lld.c
+[31/117] ChibiOS: Compiling hal_st_lld.c
+[32/117] ChibiOS: Compiling hal_eicu_lld.c
+[33/117] ChibiOS: Compiling hal_gpt_lld.c
+[34/117] ChibiOS: Compiling hal_icu_lld.c
+[35/117] ChibiOS: Compiling hal_pwm_lld.c
+[36/117] ChibiOS: Compiling hal_serial_lld.c
+[37/117] ChibiOS: Compiling hal_sio_lld.c
+[38/117] ChibiOS: Compiling hal_uart_lld.c
+[39/117] ChibiOS: Compiling hal_wdg_lld.c
+[40/117] ChibiOS: Compiling hal_lld.c
+[41/117] ChibiOS: Compiling stm32_isr.c
+[42/117] ChibiOS: Compiling nvic.c
+[43/117] ChibiOS: Compiling hal.c
+[44/117] ChibiOS: Compiling hal_adc.c
+[45/117] ChibiOS: Compiling hal_buffers.c
+[46/117] ChibiOS: Compiling hal_can.c
+[47/117] ChibiOS: Compiling hal_crypto.c
+[48/117] ChibiOS: Compiling hal_dac.c
+[49/117] ChibiOS: Compiling hal_efl.c
+[50/117] ChibiOS: Compiling hal_eicu.c
+[51/117] ChibiOS: Compiling hal_flash.c
+[52/117] ChibiOS: Compiling hal_gpt.c
+[53/117] ChibiOS: Compiling hal_i2c.c
+[54/117] ChibiOS: Compiling hal_i2s.c
+[55/117] ChibiOS: Compiling hal_icu.c
+[56/117] ChibiOS: Compiling hal_mac.c
+[57/117] ChibiOS: Compiling hal_mmc_spi.c
+[58/117] ChibiOS: Compiling hal_mmcsd.c
+[59/117] ChibiOS: Compiling hal_pal.c
+[60/117] ChibiOS: Compiling hal_pwm.c
+[61/117] ChibiOS: Compiling hal_queues.c
+[62/117] ChibiOS: Compiling hal_rtc.c
+[63/117] ChibiOS: Compiling hal_sdc.c
+[64/117] ChibiOS: Compiling hal_serial.c
+[65/117] ChibiOS: Compiling hal_serial_usb.c
+[66/117] ChibiOS: Compiling hal_sio.c
+[67/117] ChibiOS: Compiling hal_spi.c
+[68/117] ChibiOS: Compiling hal_st.c
+[69/117] ChibiOS: Compiling hal_trng.c
+[70/117] ChibiOS: Compiling hal_uart.c
+[71/117] ChibiOS: Compiling hal_usb.c
+[72/117] ChibiOS: Compiling hal_wdg.c
+[73/117] ChibiOS: Compiling hal_wspi.c
+[74/117] ChibiOS: Compiling chdelegates.c
+[75/117] ChibiOS: Compiling chfactory.c
+[76/117] ChibiOS: Compiling chmboxes.c
+[77/117] ChibiOS: Compiling chmemcore.c
+[78/117] ChibiOS: Compiling chmemheaps.c
+[79/117] ChibiOS: Compiling chmempools.c
+[80/117] ChibiOS: Compiling chobjcaches.c
+[81/117] ChibiOS: Compiling chpipes.c
+[82/117] ChibiOS: Compiling chcond.c
+[83/117] ChibiOS: Compiling chdebug.c
+[84/117] ChibiOS: Compiling chdynamic.c
+[85/117] ChibiOS: Compiling chevents.c
+[86/117] ChibiOS: Compiling chinstances.c
+[87/117] ChibiOS: Compiling chmsg.c
+[88/117] ChibiOS: Compiling chmtx.c
+[89/117] ChibiOS: Compiling chregistry.c
+[90/117] ChibiOS: Compiling chrfcu.c
+[91/117] ChibiOS: Compiling chschd.c
+[92/117] ChibiOS: Compiling chsem.c
+[93/117] ChibiOS: Compiling chstats.c
+[94/117] ChibiOS: Compiling chsys.c
+[95/117] ChibiOS: Compiling chthreads.c
+[96/117] ChibiOS: Compiling chtm.c
+[97/117] ChibiOS: Compiling chtrace.c
+[98/117] ChibiOS: Compiling chvt.c
+[99/117] ChibiOS: Compiling fatfs_diskio.c
+[100/117] ChibiOS: Compiling fatfs_syscall.c
+[101/117] ChibiOS: Compiling syscalls.c
+[102/117] ChibiOS: Compiling stubs.c
+[103/117] ChibiOS: Compiling board.c
+[104/117] ChibiOS: Compiling usbcfg.c
+[105/117] ChibiOS: Compiling usbcfg_dualcdc.c
+[106/117] ChibiOS: Compiling usbcfg_common.c
+[107/117] ChibiOS: Compiling flash.c
+[108/117] ChibiOS: Compiling malloc.c
+[109/117] ChibiOS: Compiling hrt.c
+[110/117] ChibiOS: Compiling stm32_util.c
+[111/117] ChibiOS: Compiling bouncebuffer.c
+[112/117] ChibiOS: Compiling watchdog.c
+[113/117] ChibiOS: Compiling sysperf.c
+[114/117] ChibiOS: Compiling ch.cpp
+[115/117] ChibiOS: Compiling CrashCatcher_armv7m.S
+[116/117] ChibiOS: Compiling CrashCatcher.c
+[117/117] ChibiOS: Compiling crashdump.c
+
+CrashCatcher: Done!
+
+ChibiOS: Done!
+
+arm-none-eabi-ar: creating modules/ChibiOS/libcc.a
+arm-none-eabi-ar: creating modules/ChibiOS/libch.a
+
+No target_list file found, creating
+Generating compile_commands.json
+Build commands will be stored in build/Pixhawk6C/compile_commands.json
+Generating compile_commands.json
+Build commands will be stored in build/Pixhawk6C/compile_commands.json
+[  12/1284] Compiling libraries/AC_AttitudeControl/AC_CommandModel.cpp
+[  13/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Multi.cpp
+[  14/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_TS.cpp
+[  15/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Sub.cpp
+[  16/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Multi_6DoF.cpp
+[  17/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Heli.cpp
+[  18/1284] Compiling libraries/AC_AttitudeControl/AC_PosControl_Logging.cpp
+[  19/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Logging.cpp
+[  20/1284] Compiling libraries/AC_AutoTune/AC_AutoTune_Heli.cpp
+[  21/1284] Compiling libraries/AC_AutoTune/AC_AutoTune_FreqResp.cpp
+[  22/1284] Compiling libraries/AC_Autorotation/AC_Autorotation.cpp
+[  23/1284] Compiling libraries/AC_Autorotation/RSC_Autorotation.cpp
+[  24/1284] Compiling libraries/AC_Avoidance/AC_Avoidance_Logging.cpp
+[  25/1284] Compiling libraries/AC_Avoidance/AP_OAVisGraph.cpp
+[  26/1284] Compiling libraries/AC_Avoidance/AP_OADijkstra.cpp
+[  27/1284] Compiling libraries/AC_Avoidance/AP_OAPathPlanner.cpp
+[  28/1284] Compiling libraries/AC_InputManager/AC_InputManager.cpp
+[  29/1284] Compiling libraries/AC_InputManager/AC_InputManager_Heli.cpp
+[  30/1284] Compiling libraries/AC_PID/AC_HELI_PID.cpp
+[  31/1284] Compiling libraries/AC_PID/AC_P.cpp
+[  32/1284] Compiling libraries/AC_PID/AC_PI.cpp
+[  33/1284] Compiling libraries/AC_PID/AC_PID.cpp
+[  34/1284] Compiling libraries/AC_PID/AC_PID_2D.cpp
+[  35/1284] Compiling libraries/AC_PID/AC_PID_Basic.cpp
+[  36/1284] Compiling libraries/AC_PID/AC_PI_2D.cpp
+[  37/1284] Compiling libraries/AC_PID/AC_P_1D.cpp
+[  38/1284] Compiling libraries/AC_PID/AC_P_2D.cpp
+[  39/1284] Compiling libraries/AC_PrecLand/AC_PrecLand_MAVLink.cpp
+[  40/1284] Compiling libraries/AC_PrecLand/AC_PrecLand_StateMachine.cpp
+[  41/1284] Compiling libraries/AC_PrecLand/PosVelEKF.cpp
+[  42/1284] Compiling libraries/AC_PrecLand/AC_PrecLand_SITL_Gazebo.cpp
+[  43/1284] Compiling libraries/AC_PrecLand/AC_PrecLand_IRLock.cpp
+[  44/1284] Compiling libraries/AC_PrecLand/AC_PrecLand_SITL.cpp
+[  45/1284] Compiling libraries/AC_Sprayer/AC_Sprayer.cpp
+[  46/1284] Compiling libraries/AC_WPNav/AC_WPNav_OA.cpp
+[  47/1284] Compiling libraries/AP_ADC/AP_ADC_ADS1115.cpp
+[  48/1284] Compiling libraries/AP_ADSB/AP_ADSB_uAvionix_UCP.cpp
+[  49/1284] Compiling libraries/AP_ADSB/AP_ADSB_Backend.cpp
+[  50/1284] Compiling libraries/AP_ADSB/AP_ADSB_Sagetech.cpp
+[  51/1284] Compiling libraries/AP_ADSB/AP_ADSB_uAvionix_MAVLink.cpp
+[  52/1284] Compiling libraries/AP_AHRS/AP_AHRS_External.cpp
+[  53/1284] Compiling libraries/AP_AHRS/AP_AHRS_Logging.cpp
+[  54/1284] Compiling libraries/AP_AHRS/AP_AHRS_SIM.cpp
+[  55/1284] Compiling libraries/AP_AHRS/AP_AHRS_View.cpp
+[  56/1284] Compiling libraries/AP_AccelCal/AP_AccelCal.cpp
+[  57/1284] Compiling libraries/AP_AccelCal/AccelCalibrator.cpp
+[  58/1284] Compiling libraries/AP_AdvancedFailsafe/AP_AdvancedFailsafe.cpp
+[  59/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp
+[  60/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp
+[  61/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_Backend.cpp
+[  62/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_DLVR.cpp
+[  63/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_DroneCAN.cpp
+[  64/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_External.cpp
+[  65/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_Health.cpp
+[  66/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_MS4525.cpp
+[  67/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_MS5525.cpp
+[  68/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_MSP.cpp
+[  69/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_SDP3X.cpp
+[  70/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_SITL.cpp
+[  71/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_analog.cpp
+[  72/1284] Compiling libraries/AP_Airspeed/Airspeed_Calibration.cpp
+[  73/1284] Compiling libraries/AP_Baro/AP_Baro_Logging.cpp
+[  74/1284] Compiling libraries/AP_Baro/AP_Baro_MS5611.cpp
+[  75/1284] Compiling libraries/AP_Baro/AP_Baro_MSP.cpp
+[  76/1284] Compiling libraries/AP_Baro/AP_Baro_ICP201XX.cpp
+[  77/1284] Compiling libraries/AP_Baro/AP_Baro_SPL06.cpp
+[  78/1284] Compiling libraries/AP_Baro/AP_Baro_Wind.cpp
+[  79/1284] Compiling libraries/AP_Baro/AP_Baro_BMP388.cpp
+[  80/1284] Compiling libraries/AP_Baro/AP_Baro_atmosphere.cpp
+[  81/1284] Compiling libraries/AP_Baro/AP_Baro_AUAV.cpp
+[  82/1284] Compiling libraries/AP_Baro/AP_Baro_ICM20789.cpp
+[  83/1284] Compiling libraries/AP_Baro/AP_Baro_BMP085.cpp
+[  84/1284] Compiling libraries/AP_Baro/AP_Baro_DPS280.cpp
+[  85/1284] Compiling libraries/AP_Baro/AP_Baro_KellerLD.cpp
+[  86/1284] Compiling libraries/AP_Baro/AP_Baro_HIL.cpp
+[  87/1284] Compiling libraries/AP_Baro/AP_Baro_FBM320.cpp
+[  88/1284] Compiling libraries/AP_Baro/AP_Baro_DroneCAN.cpp
+[  89/1284] Compiling libraries/AP_Baro/AP_Baro_ICP101XX.cpp
+[  90/1284] Compiling libraries/AP_Baro/AP_Baro_ExternalAHRS.cpp
+[  91/1284] Compiling libraries/AP_Baro/AP_Baro_BMP280.cpp
+[  92/1284] Compiling libraries/AP_Baro/AP_Baro_BMP581.cpp
+[  93/1284] Compiling libraries/AP_Baro/AP_Baro_Dummy.cpp
+[  94/1284] Compiling libraries/AP_Baro/AP_Baro_LPS2XH.cpp
+[  95/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_LTC2946.cpp
+[  96/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_INA239.cpp
+[  97/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_INA2xx.cpp
+[  98/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_SMBus.cpp
+[  99/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Generic.cpp
+[ 100/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Analog.cpp
+[ 101/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Rotoye.cpp
+[ 102/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Generator.cpp
+[ 103/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_SMBus_NeoDesign.cpp
+[ 104/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Bebop.cpp
+[ 105/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_AD7091R5.cpp
+[ 106/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Torqeedo.cpp
+[ 107/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_FuelLevel_Analog.cpp
+[ 108/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_TIBQ76952.cpp
+[ 109/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_SMBus_SUI.cpp
+[ 110/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Synthetic_Current.cpp
+[ 111/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp
+[ 112/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_ESC.cpp
+[ 113/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_FuelFlow.cpp
+[ 114/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp
+[ 115/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_INA3221.cpp
+[ 116/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Solo.cpp
+[ 117/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_FuelLevel_PWM.cpp
+[ 118/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Scripting.cpp
+[ 119/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Sum.cpp
+[ 120/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_EFI.cpp
+[ 121/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Logging.cpp
+[ 122/1284] Compiling libraries/AP_Beacon/AP_Beacon_SITL.cpp
+[ 123/1284] Compiling libraries/AP_Beacon/AP_Beacon_Nooploop.cpp
+[ 124/1284] Compiling libraries/AP_Beacon/AP_Beacon.cpp
+[ 125/1284] Compiling libraries/AP_Beacon/AP_Beacon_Backend.cpp
+[ 126/1284] Compiling libraries/AP_Beacon/AP_Beacon_Marvelmind.cpp
+[ 127/1284] Compiling libraries/AP_Beacon/AP_Beacon_Pozyx.cpp
+[ 128/1284] Compiling libraries/AP_BoardConfig/IMU_heater.cpp
+[ 129/1284] Compiling libraries/AP_BoardConfig/board_drivers.cpp
+[ 130/1284] Compiling libraries/AP_Button/AP_Button.cpp
+[ 131/1284] Compiling libraries/AP_CANManager/AP_CANManager.cpp
+[ 132/1284] Compiling libraries/AP_CANManager/AP_CANIfaceParams.cpp
+[ 133/1284] Compiling libraries/AP_CANManager/AP_CANManager_CANDriver_Params.cpp
+[ 134/1284] Compiling libraries/AP_CANManager/AP_SLCANIface.cpp
+[ 135/1284] Compiling libraries/AP_CANManager/AP_MAVLinkCAN.cpp
+[ 136/1284] Compiling libraries/AP_CANManager/AP_CANSensor.cpp
+[ 137/1284] Compiling libraries/AP_Camera/AP_Camera.cpp
+[ 138/1284] Compiling libraries/AP_Camera/AP_Camera_Backend.cpp
+[ 139/1284] Compiling libraries/AP_Camera/AP_Camera_SoloGimbal.cpp
+[ 140/1284] Compiling libraries/AP_Camera/AP_Camera_Params.cpp
+[ 141/1284] Compiling libraries/AP_Camera/AP_RunCam.cpp
+[ 142/1284] Compiling libraries/AP_Camera/AP_Camera_Servo.cpp
+[ 143/1284] Compiling libraries/AP_Camera/AP_Camera_Relay.cpp
+[ 144/1284] Compiling libraries/AP_Camera/AP_Camera_Scripting.cpp
+[ 145/1284] Compiling libraries/AP_Camera/AP_Camera_MAVLinkCamV2.cpp
+[ 146/1284] Compiling libraries/AP_Camera/AP_Camera_Logging.cpp
+[ 147/1284] Compiling libraries/AP_Camera/AP_Camera_Mount.cpp
+[ 148/1284] Compiling libraries/AP_Camera/AP_Camera_MAVLink.cpp
+[ 149/1284] Compiling libraries/AP_CheckFirmware/AP_CheckFirmware_secure_command.cpp
+[ 150/1284] Compiling libraries/AP_CheckFirmware/monocypher.cpp
+[ 151/1284] Compiling libraries/AP_CheckFirmware/AP_CheckFirmware.cpp
+[ 152/1284] Compiling libraries/AP_Common/AP_ExpandingArray.cpp
+[ 153/1284] Compiling libraries/AP_Common/NMEA.cpp
+[ 154/1284] Compiling libraries/AP_Common/AP_FWVersion.cpp
+[ 155/1284] Compiling libraries/AP_Common/AP_Common.cpp
+[ 156/1284] Compiling libraries/AP_Common/ExpandingString.cpp
+[ 157/1284] Compiling libraries/AP_Common/Location.cpp
+[ 158/1284] Compiling libraries/AP_Common/sorting.cpp
+[ 159/1284] Compiling libraries/AP_Common/time.cpp
+[ 160/1284] Compiling libraries/AP_Common/float16.cpp
+[ 161/1284] Compiling libraries/AP_Common/c++.cpp
+[ 162/1284] Compiling libraries/AP_Compass/AP_Compass.cpp
+[ 163/1284] Compiling libraries/AP_Compass/Compass_learn.cpp
+[ 164/1284] Compiling libraries/AP_Compass/AP_Compass_SITL.cpp
+[ 165/1284] Compiling libraries/AP_Compass/Compass_PerMotor.cpp
+[ 166/1284] Compiling libraries/AP_Compass/AP_Compass_AK09916.cpp
+[ 167/1284] Compiling libraries/AP_Compass/CompassCalibrator.cpp
+[ 168/1284] Compiling libraries/AP_Compass/AP_Compass_ExternalAHRS.cpp
+[ 169/1284] Compiling libraries/AP_Compass/AP_Compass_BMM150.cpp
+[ 170/1284] Compiling libraries/AP_Compass/AP_Compass_BMM350.cpp
+[ 171/1284] Compiling libraries/AP_Compass/AP_Compass_MMC3416.cpp
+[ 172/1284] Compiling libraries/AP_Compass/AP_Compass_QMC5883P.cpp
+[ 173/1284] Compiling libraries/AP_Compass/AP_Compass_MSP.cpp
+[ 174/1284] Compiling libraries/AP_Compass/AP_Compass_RM3100.cpp
+[ 175/1284] Compiling libraries/AP_Compass/AP_Compass_AK8963.cpp
+[ 176/1284] Compiling libraries/AP_Compass/AP_Compass_QMC5883L.cpp
+[ 177/1284] Compiling libraries/AP_Compass/AP_Compass_IST8310.cpp
+[ 178/1284] Compiling libraries/AP_Compass/AP_Compass_Backend.cpp
+[ 179/1284] Compiling libraries/AP_Compass/AP_Compass_MAG3110.cpp
+[ 180/1284] Compiling libraries/AP_Compass/AP_Compass_LSM9DS1.cpp
+[ 181/1284] Compiling libraries/AP_Compass/AP_Compass_LIS3MDL.cpp
+[ 182/1284] Compiling libraries/AP_Compass/AP_Compass_LSM303D.cpp
+[ 183/1284] Compiling libraries/AP_Compass/AP_Compass_IIS2MDC.cpp
+[ 184/1284] Compiling libraries/AP_Compass/AP_Compass_Calibration.cpp
+[ 185/1284] Compiling libraries/AP_Compass/AP_Compass_IST8308.cpp
+[ 186/1284] Compiling libraries/AP_Compass/AP_Compass_MMC5xx3.cpp
+[ 187/1284] Compiling libraries/AP_Compass/AP_Compass_DroneCAN.cpp
+[ 188/1284] Compiling libraries/AP_Compass/AP_Compass_HMC5843.cpp
+[ 189/1284] Compiling libraries/AP_CustomRotations/AP_CustomRotations_params.cpp
+[ 190/1284] Compiling libraries/AP_CustomRotations/AP_CustomRotations.cpp
+[ 191/1284] Compiling libraries/AP_DAL/AP_DAL_Airspeed.cpp
+[ 192/1284] Compiling libraries/AP_DAL/AP_DAL_GPS.cpp
+[ 193/1284] Compiling libraries/AP_DAL/AP_DAL_Baro.cpp
+[ 194/1284] Compiling libraries/AP_DAL/AP_DAL_InertialSensor.cpp
+[ 195/1284] Compiling libraries/AP_DAL/AP_DAL_Compass.cpp
+[ 196/1284] Compiling libraries/AP_DDS/AP_DDS_Client.cpp
+[ 197/1284] Compiling libraries/AP_DDS/AP_DDS_ExternalControl.cpp
+[ 198/1284] Compiling libraries/AP_DDS/AP_DDS_External_Odom.cpp
+[ 199/1284] Compiling libraries/AP_DDS/AP_DDS_Type_Conversions.cpp
+[ 200/1284] Compiling libraries/AP_DDS/AP_DDS_Serial.cpp
+[ 201/1284] Compiling libraries/AP_DDS/AP_DDS_UDP.cpp
+[ 202/1284] Compiling libraries/AP_Declination/AP_Declination.cpp
+[ 203/1284] Compiling libraries/AP_Declination/tables.cpp
+[ 204/1284] Compiling libraries/AP_Devo_Telem/AP_Devo_Telem.cpp
+[ 205/1284] Compiling libraries/AP_DroneCAN/AP_DroneCAN_DNA_Server.cpp
+[ 206/1284] Compiling libraries/AP_DroneCAN/AP_DroneCAN_serial.cpp
+[ 207/1284] Compiling libraries/AP_DroneCAN/AP_Canard_iface.cpp
+[ 208/1284] Compiling libraries/AP_DroneCAN/AP_DroneCAN.cpp
+[ 209/1284] Compiling libraries/AP_EFI/AP_EFI_Loweheiser.cpp
+[ 210/1284] Compiling libraries/AP_EFI/AP_EFI_Serial_MS.cpp
+[ 211/1284] Compiling libraries/AP_EFI/AP_EFI_Scripting.cpp
+[ 212/1284] Compiling libraries/AP_EFI/AP_EFI_MAV.cpp
+[ 213/1284] Compiling libraries/AP_EFI/AP_EFI_DroneCAN.cpp
+[ 214/1284] Compiling libraries/AP_EFI/AP_EFI_ThrottleLinearisation.cpp
+[ 215/1284] Compiling libraries/AP_EFI/AP_EFI_Serial_Hirth.cpp
+[ 216/1284] Compiling libraries/AP_EFI/AP_EFI_NWPMU.cpp
+[ 217/1284] Compiling libraries/AP_EFI/AP_EFI_Currawong_ECU.cpp
+[ 218/1284] Compiling libraries/AP_EFI/AP_EFI.cpp
+[ 219/1284] Compiling libraries/AP_EFI/AP_EFI_Serial_Lutan.cpp
+[ 220/1284] Compiling libraries/AP_EFI/AP_EFI_Backend.cpp
+[ 221/1284] Compiling libraries/AP_ESC_Telem/AP_ESC_Telem.cpp
+[ 222/1284] Compiling libraries/AP_ESC_Telem/AP_ESC_Telem_SITL.cpp
+[ 223/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_VectorNav.cpp
+[ 224/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_backend.cpp
+[ 225/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_SensAItion.cpp
+[ 226/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_GSOF.cpp
+[ 227/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_SensAItion_Parser.cpp
+[ 228/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain5.cpp
+[ 229/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain7.cpp
+[ 230/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS.cpp
+[ 231/1284] Compiling libraries/AP_ExternalAHRS/MicroStrain_common.cpp
+[ 232/1284] Compiling libraries/AP_ExternalControl/AP_ExternalControl.cpp
+[ 233/1284] Compiling libraries/AP_FETtecOneWire/AP_FETtecOneWire.cpp
+[ 234/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_Param.cpp
+[ 235/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_ROMFS.cpp
+[ 236/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_Sys.cpp
+[ 237/1284] Compiling libraries/AP_Filesystem/posix_compat.cpp
+[ 238/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_Mission.cpp
+[ 239/1284] Compiling libraries/AP_Filesystem/AP_Filesystem.cpp
+[ 240/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_FlashMemory_LittleFS.cpp
+[ 241/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_ESP32.cpp
+[ 242/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_backend.cpp
+[ 243/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_FATFS.cpp
+[ 244/1284] Compiling libraries/AP_FlashStorage/AP_FlashStorage.cpp
+[ 245/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_Backend.cpp
+[ 246/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_D.cpp
+[ 247/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_MAVlite_Message.cpp
+[ 248/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_MAVliteMsgHandler.cpp
+[ 249/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_MAVlite_MAVliteToSPort.cpp
+[ 250/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_Telem.cpp
+[ 251/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_Parameters.cpp
+[ 252/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_MAVlite_SPortToMAVlite.cpp
+[ 253/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_SPort.cpp
+[ 254/1284] Compiling libraries/AP_GPS/AP_GPS_Blended.cpp
+[ 255/1284] Compiling libraries/AP_GPS/AP_GPS_SBP2.cpp
+[ 256/1284] Compiling libraries/AP_GPS/AP_GPS_SITL.cpp
+[ 257/1284] Compiling libraries/AP_GPS/AP_GPS_UBLOX.cpp
+[ 258/1284] Compiling libraries/AP_GPS/MovingBase.cpp
+[ 259/1284] Compiling libraries/AP_GPS/AP_GPS_SBF.cpp
+[ 260/1284] Compiling libraries/AP_GPS/AP_GPS_Params.cpp
+[ 261/1284] Compiling libraries/AP_GPS/AP_GPS_SIRF.cpp
+[ 262/1284] Compiling libraries/AP_GPS/AP_GPS_GSOF.cpp
+[ 263/1284] Compiling libraries/AP_GPS/AP_GPS_MSP.cpp
+[ 264/1284] Compiling libraries/AP_GPS/AP_GPS_MAV.cpp
+[ 265/1284] Compiling libraries/AP_GPS/AP_GPS_NOVA.cpp
+[ 266/1284] Compiling libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp
+[ 267/1284] Compiling libraries/AP_GPS/RTCM3_Parser.cpp
+[ 268/1284] Compiling libraries/AP_GPS/GPS_Backend.cpp
+[ 269/1284] Compiling libraries/AP_GPS/AP_GPS_SBP.cpp
+[ 270/1284] Compiling libraries/AP_GPS/AP_GPS_ERB.cpp
+[ 271/1284] Compiling libraries/AP_GPS/AP_GPS_NMEA.cpp
+[ 272/1284] Compiling libraries/AP_GPS/AP_GPS.cpp
+[ 273/1284] Compiling libraries/AP_GPS/AP_GPS_ExternalAHRS.cpp
+[ 274/1284] Compiling libraries/AP_GPS/AP_GPS_DroneCAN.cpp
+[ 275/1284] Compiling libraries/AP_GSOF/AP_GSOF.cpp
+[ 276/1284] Compiling libraries/AP_Generator/AP_Generator_IE_FuelCell.cpp
+[ 277/1284] Compiling libraries/AP_Generator/AP_Generator_IE_2400.cpp
+[ 278/1284] Compiling libraries/AP_Generator/AP_Generator_Loweheiser.cpp
+[ 279/1284] Compiling libraries/AP_Generator/AP_Generator_RichenPower.cpp
+[ 280/1284] Compiling libraries/AP_Generator/AP_Generator_IE_650_800.cpp
+[ 281/1284] Compiling libraries/AP_Generator/AP_Generator_Backend.cpp
+[ 282/1284] Compiling libraries/AP_Generator/AP_Generator.cpp
+[ 283/1284] Compiling libraries/AP_Generator/AP_Generator_Cortex.cpp
+[ 284/1284] Compiling libraries/AP_Gripper/AP_Gripper.cpp
+[ 285/1284] Compiling libraries/AP_Gripper/AP_Gripper_Backend.cpp
+[ 286/1284] Compiling libraries/AP_Gripper/AP_Gripper_EPM.cpp
+[ 287/1284] Compiling libraries/AP_Gripper/AP_Gripper_Servo.cpp
+[ 288/1284] Compiling libraries/AP_Hott_Telem/AP_Hott_Telem.cpp
+[ 289/1284] Compiling libraries/AP_ICEngine/AP_ICEngine.cpp
+[ 290/1284] Compiling libraries/AP_ICEngine/AP_ICEngine_TCA9554.cpp
+[ 291/1284] Compiling libraries/AP_IDS/OffboardDetector.cpp
+[ 292/1284] Compiling libraries/AP_IDS/AP_IDS_GNSSIntegrity.cpp
+[ 293/1284] Compiling libraries/AP_IDS/BarometerCheck.cpp
+[ 294/1284] Compiling libraries/AP_IDS/ResidualTests.cpp
+[ 295/1284] Compiling libraries/AP_IDS/TimeAligner.cpp
+[ 296/1284] Compiling libraries/AP_IDS/CommandDetector.cpp
+[ 297/1284] Compiling libraries/AP_IDS/BiasEstimator.cpp
+[ 298/1284] Compiling libraries/AP_IDS/InertialSampleBuffer.cpp
+[ 299/1284] Compiling libraries/AP_IDS/ParameterDetector.cpp
+[ 300/1284] Compiling libraries/AP_IDS/MAVLinkDetector.cpp
+[ 301/1284] Compiling libraries/AP_IDS/MissionDetector.cpp
+[ 302/1284] Compiling libraries/AP_IDS/NoiseModel.cpp
+[ 303/1284] Compiling libraries/AP_IDS/RCDetector.cpp
+[ 304/1284] Compiling libraries/AP_IDS/IMUDetector.cpp
+[ 305/1284] Compiling libraries/AP_IDS/HeadingManager.cpp
+[ 306/1284] Compiling libraries/AP_IDS/InertialPropagator.cpp
+[ 307/1284] Compiling libraries/AP_IDS/HorizonManager.cpp
+[ 308/1284] Compiling libraries/AP_IDS/GPSDetector.cpp
+[ 309/1284] Compiling libraries/AP_IDS/AP_IDSGCS.cpp
+[ 310/1284] Compiling libraries/AP_IDS/GNSSIntegrity.cpp
+[ 311/1284] Compiling libraries/AP_IDS/AP_IDS_Adapters.cpp
+[ 312/1284] Compiling libraries/AP_IDS/AP_IDS.cpp
+[ 313/1284] Compiling libraries/AP_IOMCU/AP_IOMCU.cpp
+[ 314/1284] Compiling libraries/AP_IOMCU/fw_uploader.cpp
+[ 315/1284] Compiling libraries/AP_IRLock/AP_IRLock_I2C.cpp
+[ 316/1284] Compiling libraries/AP_IRLock/AP_IRLock.cpp
+[ 317/1284] Compiling libraries/AP_IRLock/AP_IRLock_SITL.cpp
+[ 318/1284] Compiling libraries/AP_IRLock/AP_IRLock_SITL_Gazebo.cpp
+[ 319/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_LSM9DS1.cpp
+[ 320/1284] Compiling libraries/AP_InertialSensor/AuxiliaryBus.cpp
+[ 321/1284] Compiling libraries/AP_InertialSensor/BatchSampler.cpp
+[ 322/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Logging.cpp
+[ 323/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_tempcal.cpp
+[ 324/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_SCHA63T.cpp
+[ 325/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_NONE.cpp
+[ 326/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Params.cpp
+[ 327/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Invensense.cpp
+[ 328/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Invensensev2.cpp
+[ 329/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_LSM6DSV.cpp
+[ 330/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_ADIS1647x.cpp
+[ 331/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_ASM330.cpp
+[ 332/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_L3G4200D.cpp
+[ 333/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_LSM9DS0.cpp
+[ 334/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_ExternalAHRS.cpp
+[ 335/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_BMI088.cpp
+[ 336/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_BMI055.cpp
+[ 337/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_BMI160.cpp
+[ 338/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_BMI270.cpp
+[ 339/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_SITL.cpp
+[ 340/1284] Compiling libraries/AP_InternalError/AP_InternalError.cpp
+[ 341/1284] Compiling libraries/AP_JSON/AP_JSON.cpp
+[ 342/1284] Compiling libraries/AP_KDECAN/AP_KDECAN.cpp
+[ 343/1284] Compiling libraries/AP_LTM_Telem/AP_LTM_Telem.cpp
+[ 344/1284] Compiling libraries/AP_LightWareSerial/AP_LightWareSerial.cpp
+[ 345/1284] Compiling libraries/AP_Logger/AP_Logger_Block.cpp
+[ 346/1284] Compiling libraries/AP_Logger/LogFile.cpp
+[ 347/1284] Compiling libraries/AP_Logger/AP_Logger_MAVLink.cpp
+[ 348/1284] Compiling libraries/AP_Logger/AP_Logger_Flash_JEDEC.cpp
+[ 349/1284] Compiling libraries/AP_Logger/AP_Logger_MAVLinkLogTransfer.cpp
+[ 350/1284] Compiling libraries/AP_Logger/AP_Logger_W25NXX.cpp
+[ 351/1284] Compiling libraries/AP_MSP/AP_MSP_Telem_Generic.cpp
+[ 352/1284] Compiling libraries/AP_MSP/AP_MSP_Telem_DJI.cpp
+[ 353/1284] Compiling libraries/AP_MSP/AP_MSP_Telem_DisplayPort.cpp
+[ 354/1284] Compiling libraries/AP_MSP/AP_MSP_Telem_Backend.cpp
+[ 355/1284] Compiling libraries/AP_MSP/AP_MSP.cpp
+[ 356/1284] Compiling libraries/AP_MSP/msp.cpp
+[ 357/1284] Compiling libraries/AP_MSP/msp_sbuf.cpp
+[ 358/1284] Compiling libraries/AP_Math/chirp.cpp
+[ 359/1284] Compiling libraries/AP_Math/vector3.cpp
+[ 360/1284] Compiling libraries/AP_Math/matrix_alg.cpp
+[ 361/1284] Compiling libraries/AP_Math/vector2.cpp
+[ 362/1284] Compiling libraries/AP_Math/polyfit.cpp
+[ 363/1284] Compiling libraries/AP_Math/polygon.cpp
+[ 364/1284] Compiling libraries/AP_Math/quaternion.cpp
+[ 365/1284] Compiling libraries/AP_Math/matrixN.cpp
+[ 366/1284] Compiling libraries/AP_Math/location_double.cpp
+[ 367/1284] Compiling libraries/AP_Math/spline5.cpp
+[ 368/1284] Compiling libraries/AP_Math/matrix3.cpp
+[ 369/1284] Compiling libraries/AP_Math/control.cpp
+[ 370/1284] Compiling libraries/AP_Math/AP_GeodesicGrid.cpp
+[ 371/1284] Compiling libraries/AP_Math/crc.cpp
+[ 372/1284] Compiling libraries/AP_Math/SplineCurve.cpp
+[ 373/1284] Compiling libraries/AP_Math/AP_Math.cpp
+[ 374/1284] Compiling libraries/AP_Math/location.cpp
+[ 375/1284] Compiling libraries/AP_Mission/AP_Mission_ChangeDetector.cpp
+[ 376/1284] Compiling libraries/AP_Mission/AP_Mission_Commands.cpp
+[ 377/1284] Compiling libraries/AP_Module/AP_Module.cpp
+[ 378/1284] Compiling libraries/AP_Motors/AP_MotorsHeli.cpp
+[ 379/1284] Compiling libraries/AP_Motors/AP_Motors_Class.cpp
+[ 380/1284] Compiling libraries/AP_Motors/AP_MotorsTailsitter.cpp
+[ 381/1284] Compiling libraries/AP_Motors/AP_MotorsHeli_Quad.cpp
+[ 382/1284] Compiling libraries/AP_Motors/AP_MotorsMatrix_6DoF_Scripting.cpp
+[ 383/1284] Compiling libraries/AP_Motors/AP_MotorsHeli_Single.cpp
+[ 384/1284] Compiling libraries/AP_Motors/AP_MotorsHeli_Swash.cpp
+[ 385/1284] Compiling libraries/AP_Motors/AP_MotorsHeli_RSC.cpp
+[ 386/1284] Compiling libraries/AP_Motors/AP_MotorsCoax.cpp
+[ 387/1284] Compiling libraries/AP_Motors/AP_Motors6DOF.cpp
+[ 388/1284] Compiling libraries/AP_Motors/AP_MotorsHeli_Dual.cpp
+[ 389/1284] Compiling libraries/AP_Motors/AP_MotorsMatrix_Scripting_Dynamic.cpp
+[ 390/1284] Compiling libraries/AP_Motors/AP_MotorsSingle.cpp
+[ 391/1284] Compiling libraries/AP_Mount/AP_Mount_Alexmos.cpp
+[ 392/1284] Compiling libraries/AP_Mount/SoloGimbalEKF.cpp
+[ 393/1284] Compiling libraries/AP_Mount/AP_Mount_Servo.cpp
+[ 394/1284] Compiling libraries/AP_Mount/SoloGimbal_Parameters.cpp
+[ 395/1284] Compiling libraries/AP_Mount/AP_Mount_Xacti.cpp
+[ 396/1284] Compiling libraries/AP_Mount/AP_Mount_Params.cpp
+[ 397/1284] Compiling libraries/AP_Mount/AP_Mount_Backend.cpp
+[ 398/1284] Compiling libraries/AP_Mount/AP_Mount_SToRM32.cpp
+[ 399/1284] Compiling libraries/AP_Mount/SoloGimbal.cpp
+[ 400/1284] Compiling libraries/AP_Mount/AP_Mount_CADDX.cpp
+[ 401/1284] Compiling libraries/AP_Mount/AP_Mount_XFRobot.cpp
+[ 402/1284] Compiling libraries/AP_Mount/AP_Mount_Backend_Serial.cpp
+[ 403/1284] Compiling libraries/AP_Mount/AP_Mount_Siyi.cpp
+[ 404/1284] Compiling libraries/AP_Mount/AP_Mount_Topotek.cpp
+[ 405/1284] Compiling libraries/AP_Mount/AP_Mount.cpp
+[ 406/1284] Compiling libraries/AP_Mount/AP_Mount_Viewpro.cpp
+[ 407/1284] Compiling libraries/AP_Mount/AP_Mount_SoloGimbal.cpp
+[ 408/1284] Compiling libraries/AP_Mount/AP_Mount_Scripting.cpp
+[ 409/1284] Compiling libraries/AP_Mount/AP_Mount_MAVLink.cpp
+[ 410/1284] Compiling libraries/AP_Mount/AP_Mount_SToRM32_serial.cpp
+[ 411/1284] Compiling libraries/AP_MultiHeap/MultiHeap_malloc.cpp
+[ 412/1284] Compiling libraries/AP_MultiHeap/MultiHeap_chibios.cpp
+[ 413/1284] Compiling libraries/AP_MultiHeap/AP_MultiHeap.cpp
+[ 414/1284] Compiling libraries/AP_NMEA_Output/AP_NMEA_Output.cpp
+[ 415/1284] Compiling libraries/AP_NavEKF/EKF_Buffer.cpp
+[ 416/1284] Compiling libraries/AP_NavEKF/AP_NavEKF_Source.cpp
+[ 417/1284] Compiling libraries/AP_NavEKF/EKFGSF_yaw.cpp
+[ 418/1284] Compiling libraries/AP_NavEKF/AP_NavEKF_core_common.cpp
+[ 419/1284] Compiling libraries/AP_NavEKF/EKFGSF_Logging.cpp
+[ 420/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_VehicleStatus.cpp
+[ 421/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp
+[ 422/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF_GyroBias.cpp
+[ 423/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_core.cpp
+[ 424/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_PosVelFusion.cpp
+[ 425/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_RngBcnFusion.cpp
+[ 426/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_Control.cpp
+[ 427/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_Logging.cpp
+[ 428/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_Outputs.cpp
+[ 429/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_AirDataFusion.cpp
+[ 430/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_MagFusion.cpp
+[ 431/1284] Compiling modules/lwip/src/api/api_lib.c
+[ 432/1284] Compiling modules/lwip/src/core/ipv4/igmp.c
+[ 433/1284] Compiling modules/lwip/src/core/ipv4/icmp.c
+[ 434/1284] Compiling modules/lwip/src/core/ipv4/autoip.c
+[ 435/1284] Compiling modules/lwip/src/core/ipv4/acd.c
+[ 436/1284] Compiling modules/lwip/src/core/memp.c
+[ 437/1284] Compiling modules/lwip/src/core/mem.c
+[ 438/1284] Compiling modules/lwip/src/core/ip.c
+[ 439/1284] Compiling modules/lwip/src/core/init.c
+[ 440/1284] Compiling modules/lwip/src/core/inet_chksum.c
+[ 441/1284] Compiling modules/lwip/src/core/tcp.c
+[ 442/1284] Compiling modules/lwip/src/core/def.c
+[ 443/1284] Compiling modules/lwip/src/core/dns.c
+[ 444/1284] Compiling modules/lwip/src/core/altcp_alloc.c
+[ 445/1284] Compiling modules/lwip/src/core/altcp.c
+[ 446/1284] Compiling libraries/AP_Networking/AP_Networking_tests.cpp
+[ 447/1284] Compiling libraries/AP_Networking/AP_Networking_port.cpp
+[ 448/1284] Compiling libraries/AP_Networking/AP_Networking_macaddr.cpp
+[ 449/1284] Compiling libraries/AP_Networking/AP_Networking_address.cpp
+[ 450/1284] Compiling modules/lwip/src/core/altcp_tcp.c
+[ 451/1284] Compiling libraries/AP_Networking/AP_Networking_ChibiOS.cpp
+[ 452/1284] Compiling libraries/AP_Networking/AP_Networking_PPP.cpp
+[ 453/1284] Compiling libraries/AP_Networking/AP_Networking_Backend.cpp
+[ 454/1284] Compiling libraries/AP_Networking/AP_Networking.cpp
+[ 455/1284] Compiling libraries/AP_Networking/AP_Networking_CAN.cpp
+[ 456/1284] Compiling modules/lwip/src/netif/bridgeif_fdb.c
+[ 457/1284] Compiling modules/lwip/src/netif/ppp/pppoe.c
+[ 458/1284] Compiling modules/lwip/src/api/api_msg.c
+[ 459/1284] Compiling modules/lwip/src/netif/ppp/ipcp.c
+[ 460/1284] Compiling modules/lwip/src/netif/ppp/multilink.c
+[ 461/1284] Compiling modules/lwip/src/netif/ppp/ipv6cp.c
+[ 462/1284] Compiling modules/lwip/src/netif/ppp/eap.c
+[ 463/1284] Compiling modules/lwip/src/netif/ppp/ppp.c
+[ 464/1284] Compiling modules/lwip/src/netif/ppp/mppe.c
+[ 465/1284] Compiling modules/lwip/src/netif/ppp/lcp.c
+[ 466/1284] Compiling modules/lwip/src/netif/ppp/magic.c
+[ 467/1284] Compiling modules/lwip/src/netif/ppp/eui64.c
+[ 468/1284] Compiling modules/lwip/src/netif/ppp/chap-new.c
+[ 469/1284] Compiling modules/lwip/src/core/ipv4/etharp.c
+[ 470/1284] Compiling modules/lwip/src/core/ipv4/ip4.c
+[ 471/1284] Compiling modules/lwip/src/netif/ppp/pppapi.c
+[ 472/1284] Compiling modules/lwip/src/netif/ppp/fsm.c
+[ 473/1284] Compiling modules/lwip/src/netif/lowpan6.c
+[ 474/1284] Compiling modules/lwip/src/netif/ppp/chap-md5.c
+[ 475/1284] Compiling modules/lwip/src/netif/ppp/ecp.c
+[ 476/1284] Compiling modules/lwip/src/netif/zepif.c
+[ 477/1284] Compiling modules/lwip/src/netif/lowpan6_common.c
+[ 478/1284] Compiling modules/lwip/src/netif/ppp/auth.c
+[ 479/1284] Compiling modules/lwip/src/netif/slipif.c
+[ 480/1284] Compiling modules/lwip/src/netif/lowpan6_ble.c
+[ 481/1284] Compiling modules/lwip/src/netif/ppp/ccp.c
+[ 482/1284] Compiling modules/lwip/src/netif/ppp/chap_ms.c
+[ 483/1284] Compiling modules/lwip/src/core/ipv4/ip4_frag.c
+[ 484/1284] Compiling modules/lwip/src/core/ipv4/ip4_addr.c
+[ 485/1284] Compiling modules/lwip/src/core/tcp_in.c
+[ 486/1284] Compiling modules/lwip/src/core/netif.c
+[ 487/1284] Compiling modules/lwip/src/api/netifapi.c
+[ 488/1284] Compiling modules/lwip/src/netif/ppp/pppcrypt.c
+[ 489/1284] Compiling modules/lwip/src/api/netdb.c
+[ 490/1284] Compiling modules/lwip/src/netif/ppp/pppos.c
+[ 491/1284] Compiling modules/lwip/src/api/tcpip.c
+[ 492/1284] Compiling modules/lwip/src/api/sockets.c
+[ 493/1284] Compiling modules/lwip/src/core/tcp_out.c
+[ 494/1284] Compiling modules/lwip/src/netif/bridgeif.c
+[ 495/1284] Compiling modules/lwip/src/netif/ethernet.c
+[ 496/1284] Compiling modules/lwip/src/core/timeouts.c
+[ 497/1284] Compiling modules/lwip/src/core/ipv4/dhcp.c
+[ 498/1284] Compiling modules/lwip/src/netif/ppp/utils.c
+[ 499/1284] Compiling modules/lwip/src/api/netbuf.c
+[ 500/1284] Compiling modules/lwip/src/core/sys.c
+[ 501/1284] Compiling modules/lwip/src/core/pbuf.c
+[ 502/1284] Compiling modules/lwip/src/netif/ppp/pppol2tp.c
+[ 503/1284] Compiling modules/lwip/src/netif/ppp/demand.c
+[ 504/1284] Compiling modules/lwip/src/core/udp.c
+[ 505/1284] Compiling modules/lwip/src/api/err.c
+[ 506/1284] Compiling libraries/AP_Networking/lwip_hal/arch/evtimer.c
+[ 507/1284] Compiling modules/lwip/src/api/if_api.c
+[ 508/1284] Compiling modules/lwip/src/core/raw.c
+[ 509/1284] Compiling modules/lwip/src/netif/ppp/upap.c
+[ 510/1284] Compiling libraries/AP_Networking/lwip_hal/arch/sys_arch.cpp
+[ 511/1284] Compiling modules/lwip/src/core/stats.c
+[ 512/1284] Compiling modules/lwip/src/netif/ppp/vj.c
+[ 513/1284] Compiling libraries/AP_Notify/Display_SH1106_I2C.cpp
+[ 514/1284] Compiling libraries/AP_Notify/Display_SITL.cpp
+[ 515/1284] Compiling libraries/AP_Notify/AP_BoardLED.cpp
+[ 516/1284] Compiling libraries/AP_Notify/SITL_SFML_LED.cpp
+[ 517/1284] Compiling libraries/AP_Notify/AP_BoardLED2.cpp
+[ 518/1284] Compiling libraries/AP_Notify/DiscoLED.cpp
+[ 519/1284] Compiling libraries/AP_Notify/Buzzer.cpp
+[ 520/1284] Compiling libraries/AP_Notify/DiscreteRGBLed.cpp
+[ 521/1284] Compiling libraries/AP_Notify/DShotLED.cpp
+[ 522/1284] Compiling libraries/AP_Notify/Display.cpp
+[ 523/1284] Compiling libraries/AP_Notify/ScriptingLED.cpp
+[ 524/1284] Compiling libraries/AP_Notify/AP_Notify.cpp
+[ 525/1284] Compiling libraries/AP_Notify/ToshibaLED_I2C.cpp
+[ 526/1284] Compiling libraries/AP_Notify/SerialLED.cpp
+[ 527/1284] Compiling libraries/AP_Notify/ToneAlarm.cpp
+[ 528/1284] Compiling libraries/AP_Notify/VRBoard_LED.cpp
+[ 529/1284] Compiling libraries/AP_Notify/ProfiLED.cpp
+[ 530/1284] Compiling libraries/AP_Notify/NeoPixel.cpp
+[ 531/1284] Compiling libraries/AP_Notify/ExternalLED.cpp
+[ 532/1284] Compiling libraries/AP_Notify/RGBLed.cpp
+[ 533/1284] Compiling libraries/AP_Notify/RCOutputRGBLed.cpp
+[ 534/1284] Compiling libraries/AP_Notify/PixRacerLED.cpp
+[ 535/1284] Compiling libraries/AP_Notify/PCA9685LED_I2C.cpp
+[ 536/1284] Compiling libraries/AP_Notify/NavigatorLED.cpp
+[ 537/1284] Compiling libraries/AP_Notify/MMLPlayer.cpp
+[ 538/1284] Compiling libraries/AP_Notify/GPIO_LED_1.cpp
+[ 539/1284] Compiling libraries/AP_Notify/NCP5623.cpp
+[ 540/1284] Compiling libraries/AP_Notify/Led_Sysfs.cpp
+[ 541/1284] Compiling libraries/AP_Notify/IS31FL3195.cpp
+[ 542/1284] Compiling libraries/AP_Notify/LP5562.cpp
+[ 543/1284] Compiling libraries/AP_Notify/OreoLED_I2C.cpp
+[ 544/1284] Compiling libraries/AP_Notify/Display_SSD1306_I2C.cpp
+[ 545/1284] Compiling libraries/AP_Notify/DroneCAN_RGB_LED.cpp
+[ 546/1284] Compiling libraries/AP_OLC/AP_OLC.cpp
+[ 547/1284] Compiling libraries/AP_OSD/AP_OSD_Setting.cpp
+[ 548/1284] Compiling libraries/AP_OSD/AP_OSD_MAX7456.cpp
+[ 549/1284] Compiling libraries/AP_OSD/AP_OSD_MSP.cpp
+[ 550/1284] Compiling libraries/AP_OSD/AP_OSD_MSP_DisplayPort.cpp
+[ 551/1284] Compiling libraries/AP_OSD/AP_OSD.cpp
+[ 552/1284] Compiling libraries/AP_OSD/AP_OSD_Backend.cpp
+[ 553/1284] Compiling libraries/AP_OSD/AP_OSD_SITL.cpp
+[ 554/1284] Compiling libraries/AP_OpenDroneID/AP_OpenDroneID_DroneCAN.cpp
+[ 555/1284] Compiling libraries/AP_OpenDroneID/AP_OpenDroneID.cpp
+[ 556/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_Calibrator.cpp
+[ 557/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_PX4Flow.cpp
+[ 558/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_Pixart.cpp
+[ 559/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_SITL.cpp
+[ 560/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_UPFLOW.cpp
+[ 561/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_Onboard.cpp
+[ 562/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_MSP.cpp
+[ 563/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_HereFlow.cpp
+[ 564/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_Backend.cpp
+[ 565/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_MAV.cpp
+[ 566/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow.cpp
+[ 567/1284] Compiling libraries/AP_OpticalFlow/AP_OpticalFlow_CXOF.cpp
+[ 568/1284] Compiling libraries/AP_Parachute/AP_Parachute.cpp
+[ 569/1284] Compiling libraries/AP_Param/AP_ParamT.cpp
+[ 570/1284] Compiling libraries/AP_Param/AP_Param.cpp
+[ 571/1284] Compiling libraries/AP_PiccoloCAN/AP_PiccoloCAN_ECU.cpp
+[ 572/1284] Compiling libraries/AP_PiccoloCAN/AP_PiccoloCAN_Cortex.cpp
+[ 573/1284] Compiling libraries/AP_PiccoloCAN/AP_PiccoloCAN.cpp
+[ 574/1284] Compiling libraries/AP_PiccoloCAN/AP_PiccoloCAN_ESC.cpp
+[ 575/1284] Compiling libraries/AP_PiccoloCAN/AP_PiccoloCAN_Servo.cpp
+[ 576/1284] Compiling libraries/AP_Proximity/AP_Proximity_TeraRangerTower.cpp
+[ 577/1284] Compiling libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp
+[ 578/1284] Compiling libraries/AP_Proximity/AP_Proximity_Cygbot_D1.cpp
+[ 579/1284] Compiling libraries/AP_Proximity/AP_Proximity_TeraRangerTowerEvo.cpp
+[ 580/1284] Compiling libraries/AP_Proximity/AP_Proximity_SITL.cpp
+[ 581/1284] Compiling libraries/AP_Proximity/AP_Proximity_RangeFinder.cpp
+[ 582/1284] Compiling libraries/AP_Proximity/AP_Proximity_Scripting.cpp
+[ 583/1284] Compiling libraries/AP_Proximity/AP_Proximity_Params.cpp
+[ 584/1284] Compiling libraries/AP_Proximity/AP_Proximity_MAV.cpp
+[ 585/1284] Compiling libraries/AP_Proximity/AP_Proximity_MR72_CAN.cpp
+[ 586/1284] Compiling libraries/AP_Proximity/AP_Proximity_LD06.cpp
+[ 587/1284] Compiling libraries/AP_Proximity/AP_Proximity_LightWareSF45B.cpp
+[ 588/1284] Compiling libraries/AP_Proximity/AP_Proximity_LightWareSF40C.cpp
+[ 589/1284] Compiling libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp
+[ 590/1284] Compiling libraries/AP_Proximity/AP_Proximity_Backend.cpp
+[ 591/1284] Compiling libraries/AP_Proximity/AP_Proximity_AirSimSITL.cpp
+[ 592/1284] Compiling libraries/AP_Proximity/AP_Proximity_DroneCAN.cpp
+[ 593/1284] Compiling libraries/AP_Proximity/AP_Proximity_Backend_Serial.cpp
+[ 594/1284] Compiling libraries/AP_Proximity/AP_Proximity.cpp
+[ 595/1284] Compiling libraries/AP_RAMTRON/AP_RAMTRON.cpp
+[ 596/1284] Compiling libraries/AP_RCMapper/AP_RCMapper.cpp
+[ 597/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_MAVLinkRadio.cpp
+[ 598/1284] Compiling libraries/AP_RCProtocol/SoftSerial.cpp
+[ 599/1284] Compiling libraries/AP_RCProtocol/spm_srxl.cpp
+[ 600/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_Radio.cpp
+[ 601/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_SUMD.cpp
+[ 602/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_ST24.cpp
+[ 603/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_SBUS.cpp
+[ 604/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_SRXL.cpp
+[ 605/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_IBUS.cpp
+[ 606/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_DroneCAN.cpp
+[ 607/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_Joystick_SFML.cpp
+[ 608/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_PPMSum.cpp
+[ 609/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FDM.cpp
+[ 610/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_DSM.cpp
+[ 611/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_Backend.cpp
+[ 612/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_IOMCU.cpp
+[ 613/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_Emlid_RCIO.cpp
+[ 614/1284] Compiling libraries/AP_RCTelemetry/AP_Spektrum_Telem.cpp
+[ 615/1284] Compiling libraries/AP_RCTelemetry/AP_GHST_Telem.cpp
+[ 616/1284] Compiling libraries/AP_ROMFS/AP_ROMFS.cpp
+[ 617/1284] Compiling libraries/AP_ROMFS/tinflate.cpp
+[ 618/1284] Compiling libraries/AP_RPM/RPM_Pin.cpp
+[ 619/1284] Compiling libraries/AP_RPM/RPM_ESC_Telem.cpp
+[ 620/1284] Compiling libraries/AP_RPM/RPM_Generator.cpp
+[ 621/1284] Compiling libraries/AP_RPM/RPM_HarmonicNotch.cpp
+[ 622/1284] Compiling libraries/AP_RPM/RPM_SITL.cpp
+[ 623/1284] Compiling libraries/AP_RPM/RPM_EFI.cpp
+[ 624/1284] Compiling libraries/AP_RPM/RPM_Backend.cpp
+[ 625/1284] Compiling libraries/AP_RPM/RPM_DroneCAN.cpp
+[ 626/1284] Compiling libraries/AP_RPM/AP_RPM_Params.cpp
+[ 627/1284] Compiling libraries/AP_RPM/AP_RPM.cpp
+[ 628/1284] Compiling libraries/AP_RSSI/AP_RSSI.cpp
+[ 629/1284] Compiling libraries/AP_RTC/AP_RTC.cpp
+[ 630/1284] Compiling libraries/AP_RTC/JitterCorrection.cpp
+[ 631/1284] Compiling libraries/AP_Radio/AP_Radio_cc2500.cpp
+[ 632/1284] Compiling libraries/AP_Radio/AP_Radio_cypress.cpp
+[ 633/1284] Compiling libraries/AP_Radio/driver_bk2425.cpp
+[ 634/1284] Compiling libraries/AP_Radio/AP_Radio.cpp
+[ 635/1284] Compiling libraries/AP_Radio/driver_cc2500.cpp
+[ 636/1284] Compiling libraries/AP_Radio/AP_Radio_backend.cpp
+[ 637/1284] Compiling libraries/AP_Radio/AP_Radio_bk2425.cpp
+[ 638/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF_Common.cpp
+[ 639/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Lanbao.cpp
+[ 640/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Benewake_TFMiniPlus.cpp
+[ 641/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_DTS6012M.cpp
+[ 642/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_VL53L1X.cpp
+[ 643/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_MAVLink.cpp
+[ 644/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_VL53L0X.cpp
+[ 645/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_TeraRanger_Serial.cpp
+[ 646/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_SITL.cpp
+[ 647/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_PulsedLightLRF.cpp
+[ 648/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_USD1_CAN.cpp
+[ 649/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_TeraRangerI2C.cpp
+[ 650/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_TOFSenseF_I2C.cpp
+[ 651/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_TOFSenseP_CAN.cpp
+[ 652/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_PWM.cpp
+[ 653/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarSerialLV.cpp
+[ 654/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Backend_CAN.cpp
+[ 655/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LeddarOne.cpp
+[ 656/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Params.cpp
+[ 657/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_NRA24_CAN.cpp
+[ 658/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_NMEA.cpp
+[ 659/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_USD1_Serial.cpp
+[ 660/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Ainstein_LR_D1.cpp
+[ 661/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF_I2C.cpp
+[ 662/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LeddarVu8.cpp
+[ 663/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_MSP.cpp
+[ 664/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Lua.cpp
+[ 665/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LightWareSerial.cpp
+[ 666/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Wasp.cpp
+[ 667/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_analog.cpp
+[ 668/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Backend.cpp
+[ 669/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp
+[ 670/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Bebop.cpp
+[ 671/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_GYUS42v2.cpp
+[ 672/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF.cpp
+[ 673/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_HC_SR04.cpp
+[ 674/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Benewake_TFS20L.cpp
+[ 675/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Backend_I2C.cpp
+[ 676/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_NoopLoop.cpp
+[ 677/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Benewake_CAN.cpp
+[ 678/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_DroneCAN.cpp
+[ 679/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder.cpp
+[ 680/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_BLPing.cpp
+[ 681/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_LightWareI2C.cpp
+[ 682/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_BBB_PRU.cpp
+[ 683/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Benewake.cpp
+[ 684/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_JRE_Serial.cpp
+[ 685/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_Backend_Serial.cpp
+[ 686/1284] Compiling libraries/AP_RangeFinder/AP_RangeFinder_RDS02UF.cpp
+[ 687/1284] Compiling libraries/AP_Relay/AP_Relay_Params.cpp
+[ 688/1284] Compiling libraries/AP_RobotisServo/AP_RobotisServo.cpp
+[ 689/1284] Compiling libraries/AP_SBusOut/AP_SBusOut.cpp
+[ 690/1284] Compiling libraries/AP_Scheduler/PerfInfo.cpp
+[ 691/1284] Compiling libraries/AP_SerialLED/AP_SerialLED.cpp
+[ 692/1284] Compiling libraries/AP_SerialManager/AP_SerialManager.cpp
+[ 693/1284] Compiling libraries/AP_ServoRelayEvents/AP_ServoRelayEvents.cpp
+[ 694/1284] Compiling libraries/AP_Servo_Telem/AP_Servo_Telem.cpp
+[ 695/1284] Compiling libraries/AP_SmartRTL/AP_SmartRTL.cpp
+[ 696/1284] Compiling libraries/AP_Stats/AP_Stats.cpp
+[ 697/1284] Compiling libraries/AP_SurfaceDistance/AP_SurfaceDistance.cpp
+[ 698/1284] Compiling libraries/AP_TempCalibration/AP_TempCalibration.cpp
+[ 699/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_TMP119.cpp
+[ 700/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_MAX31865.cpp
+[ 701/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_SHT3x.cpp
+[ 702/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_TSYS01.cpp
+[ 703/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_Params.cpp
+[ 704/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_DroneCAN.cpp
+[ 705/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_MCP9600.cpp
+[ 706/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_Backend.cpp
+[ 707/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_Analog.cpp
+[ 708/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_MLX90614.cpp
+[ 709/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor_TSYS03.cpp
+[ 710/1284] Compiling libraries/AP_Terrain/TerrainUtil.cpp
+[ 711/1284] Compiling libraries/AP_Terrain/TerrainMission.cpp
+[ 712/1284] Compiling libraries/AP_Terrain/TerrainGCS.cpp
+[ 713/1284] Compiling libraries/AP_Terrain/TerrainIO.cpp
+[ 714/1284] Compiling libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp
+[ 715/1284] Compiling libraries/AP_Torqeedo/AP_Torqeedo_Backend.cpp
+[ 716/1284] Compiling libraries/AP_Torqeedo/AP_Torqeedo_Params.cpp
+[ 717/1284] Compiling libraries/AP_Torqeedo/AP_Torqeedo.cpp
+[ 718/1284] Compiling libraries/AP_Tuning/AP_Tuning.cpp
+[ 719/1284] Compiling libraries/AP_Vehicle/Parameters.cpp
+[ 720/1284] Compiling libraries/AP_VideoTX/AP_Tramp.cpp
+[ 721/1284] Compiling libraries/AP_VideoTX/AP_VideoTX.cpp
+[ 722/1284] Compiling libraries/AP_VideoTX/AP_SmartAudio.cpp
+[ 723/1284] Compiling libraries/AP_VisualOdom/AP_VisualOdom_IntelT265.cpp
+[ 724/1284] Compiling libraries/AP_VisualOdom/AP_VisualOdom_Logging.cpp
+[ 725/1284] Compiling libraries/AP_VisualOdom/AP_VisualOdom_Backend.cpp
+[ 726/1284] Compiling libraries/AP_VisualOdom/AP_VisualOdom_MAV.cpp
+[ 727/1284] Compiling libraries/AP_VisualOdom/AP_VisualOdom.cpp
+[ 728/1284] Compiling libraries/AP_Volz_Protocol/AP_Volz_Protocol.cpp
+[ 729/1284] Compiling libraries/AP_WheelEncoder/WheelEncoder_SITL_Quadrature.cpp
+[ 730/1284] Compiling libraries/AP_WheelEncoder/WheelEncoder_Backend.cpp
+[ 731/1284] Compiling libraries/AP_WheelEncoder/AP_WheelEncoder.cpp
+[ 732/1284] Compiling libraries/AP_WheelEncoder/AP_WheelRateControl.cpp
+[ 733/1284] Compiling libraries/AP_WheelEncoder/WheelEncoder_Quadrature.cpp
+[ 734/1284] Compiling libraries/AP_Winch/AP_Winch_PWM.cpp
+[ 735/1284] Compiling libraries/AP_Winch/AP_Winch_Daiwa.cpp
+[ 736/1284] Compiling libraries/AP_Winch/AP_Winch.cpp
+[ 737/1284] Compiling libraries/AP_Winch/AP_Winch_Backend.cpp
+[ 738/1284] Compiling libraries/Filter/DerivativeFilter.cpp
+[ 739/1284] Compiling libraries/Filter/LowPassFilter.cpp
+[ 740/1284] Compiling libraries/Filter/ModeFilter.cpp
+[ 741/1284] Compiling libraries/Filter/SlewLimiter.cpp
+[ 742/1284] Compiling libraries/Filter/AP_NotchFilter_params.cpp
+[ 743/1284] Compiling libraries/Filter/LowPassFilter2p.cpp
+[ 744/1284] Compiling libraries/Filter/AP_Filter_params.cpp
+[ 745/1284] Compiling libraries/Filter/AP_Filter.cpp
+[ 746/1284] Compiling libraries/Filter/NotchFilter.cpp
+[ 747/1284] Compiling libraries/GCS_MAVLink/MissionItemProtocol_Rally.cpp
+[ 748/1284] Compiling libraries/GCS_MAVLink/GCS_FTP.cpp
+[ 749/1284] Compiling libraries/GCS_MAVLink/GCS_MAVLink.cpp
+[ 750/1284] Compiling libraries/GCS_MAVLink/GCS_Signing.cpp
+[ 751/1284] Compiling libraries/GCS_MAVLink/GCS_DeviceOp.cpp
+[ 752/1284] Compiling libraries/GCS_MAVLink/GCS_serial_control.cpp
+[ 753/1284] Compiling libraries/GCS_MAVLink/MissionItemProtocol_Fence.cpp
+[ 754/1284] Compiling libraries/GCS_MAVLink/MissionItemProtocol.cpp
+[ 755/1284] Compiling libraries/GCS_MAVLink/GCS_ServoRelay.cpp
+[ 756/1284] Compiling libraries/GCS_MAVLink/MissionItemProtocol_Waypoints.cpp
+[ 757/1284] Compiling libraries/GCS_MAVLink/MAVLink_routing.cpp
+[ 758/1284] Compiling libraries/GCS_MAVLink/GCS_Rally.cpp
+[ 759/1284] Compiling libraries/GCS_MAVLink/GCS_Param.cpp
+[ 760/1284] Compiling libraries/RC_Channel/RC_Channels.cpp
+[ 761/1284] Compiling libraries/SRV_Channel/SRV_Channel.cpp
+[ 762/1284] Compiling libraries/SRV_Channel/SRV_Channel_aux.cpp
+[ 763/1284] Compiling libraries/SRV_Channel/SRV_Channels.cpp
+[ 764/1284] Compiling libraries/AP_HAL/utility/st24.cpp
+[ 765/1284] Compiling libraries/AP_HAL/utility/DataRateLimit.cpp
+[ 766/1284] Compiling libraries/AP_HAL/system.cpp
+[ 767/1284] Compiling libraries/AP_HAL/DSP.cpp
+[ 768/1284] Compiling libraries/AP_HAL/CANIface.cpp
+[ 769/1284] Compiling libraries/AP_HAL/GPIO.cpp
+[ 770/1284] Compiling libraries/AP_HAL/utility/utoa_invert.cpp
+[ 771/1284] Compiling libraries/AP_HAL/utility/BetterStream.cpp
+[ 772/1284] Compiling libraries/AP_HAL/Semaphores.cpp
+[ 773/1284] Compiling libraries/AP_HAL/utility/RCOutput_Tap_Linux.cpp
+[ 774/1284] Compiling libraries/AP_HAL/utility/sumd.cpp
+[ 775/1284] Compiling libraries/AP_HAL/utility/dsm.cpp
+[ 776/1284] Compiling libraries/AP_HAL/utility/getopt_cpp.cpp
+[ 777/1284] Compiling libraries/AP_HAL/utility/RCOutput_Tap.cpp
+[ 778/1284] Compiling libraries/AP_HAL/RCOutput.cpp
+[ 779/1284] Compiling libraries/AP_HAL/HAL.cpp
+[ 780/1284] Compiling libraries/AP_HAL/utility/packetise.cpp
+[ 781/1284] Compiling libraries/AP_HAL/utility/Socket_native.cpp
+[ 782/1284] Compiling libraries/AP_HAL/utility/replace.cpp
+[ 783/1284] Compiling libraries/AP_HAL/utility/ftoa_engine.cpp
+[ 784/1284] Compiling libraries/AP_HAL/utility/Socket.cpp
+[ 785/1284] Compiling libraries/AP_HAL/utility/RingBuffer.cpp
+[ 786/1284] Compiling libraries/AP_HAL/Scheduler.cpp
+[ 787/1284] Compiling libraries/AP_HAL/utility/print_vprintf.cpp
+[ 788/1284] Compiling libraries/AP_HAL/Util.cpp
+[ 789/1284] Compiling libraries/AP_HAL/Storage.cpp
+[ 790/1284] Compiling libraries/AP_HAL/UARTDriver.cpp
+[ 791/1284] Compiling libraries/AP_HAL/Device.cpp
+[ 792/1284] Compiling libraries/AP_HAL/utility/srxl.cpp
+[ 793/1284] Compiling libraries/AP_HAL_Empty/HAL_Empty_Class.cpp
+[ 794/1284] Compiling libraries/AP_HAL_Empty/GPIO.cpp
+[ 795/1284] Compiling libraries/AP_HAL_Empty/Storage.cpp
+[ 796/1284] Compiling libraries/AP_HAL_Empty/Semaphores.cpp
+[ 797/1284] Compiling libraries/AP_HAL_Empty/RCInput.cpp
+[ 798/1284] Compiling libraries/AP_HAL_Empty/UARTDriver.cpp
+[ 799/1284] Compiling libraries/AP_HAL_Empty/RCOutput.cpp
+[ 800/1284] Compiling libraries/AP_HAL_Empty/AnalogIn.cpp
+[ 801/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ESCPackets.c
+[ 802/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ServoCommands.c
+[ 803/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/CortexDefines.c
+[ 804/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/CortexProtocol.c
+[ 805/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ESCDefines.c
+[ 806/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ServoPackets.c
+[ 807/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ECUSettings.c
+[ 808/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ESCVelocityProtocol.c
+[ 809/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ServoProtocol.c
+[ 810/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ESCCommands.c
+[ 811/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/fieldencode.c
+[ 812/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/scaleddecode.c
+[ 813/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/scaledencode.c
+[ 814/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/fielddecode.c
+[ 815/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ECUPackets.c
+[ 816/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ServoDefines.c
+[ 817/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ECUProtocol.c
+[ 818/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/CortexPackets.c
+[ 819/1284] Compiling libraries/AP_PiccoloCAN/piccolo_protocol/ECUDefines.c
+[ 820/1284] Compiling libraries/AP_HAL_ChibiOS/shared_dma.cpp
+[ 821/1284] Compiling libraries/AP_HAL_ChibiOS/UARTDriver.cpp
+[ 822/1284] Compiling libraries/AP_HAL_ChibiOS/stdio.cpp
+[ 823/1284] Compiling libraries/AP_HAL_ChibiOS/WSPIDevice.cpp
+[ 824/1284] Compiling libraries/AP_HAL_ChibiOS/RCInput.cpp
+[ 825/1284] Compiling libraries/AP_HAL_ChibiOS/ap_setjmp.c
+[ 826/1284] Compiling libraries/AP_HAL_ChibiOS/Semaphores.cpp
+[ 827/1284] Compiling libraries/AP_HAL_ChibiOS/RCOutput_bdshot.cpp
+[ 828/1284] Compiling libraries/AP_HAL_ChibiOS/Util.cpp
+[ 829/1284] Compiling libraries/AP_HAL_ChibiOS/SoftSigReader.cpp
+[ 830/1284] Compiling libraries/AP_HAL_ChibiOS/RCOutput_iofirmware.cpp
+[ 831/1284] Compiling libraries/AP_HAL_ChibiOS/Scheduler.cpp
+[ 832/1284] Compiling libraries/AP_HAL_ChibiOS/I2CDevice.cpp
+[ 833/1284] Compiling libraries/AP_HAL_ChibiOS/CanIface.cpp
+[ 834/1284] Compiling libraries/AP_HAL_ChibiOS/Device.cpp
+[ 835/1284] Compiling libraries/AP_HAL_ChibiOS/CANFDIface.cpp
+[ 836/1284] Compiling libraries/AP_HAL_ChibiOS/RCOutput_serial.cpp
+[ 837/1284] Compiling libraries/AP_HAL_ChibiOS/AnalogIn.cpp
+[ 838/1284] Compiling libraries/AP_HAL_ChibiOS/sdcard.cpp
+[ 839/1284] Compiling libraries/AP_HAL_ChibiOS/SPIDevice.cpp
+[ 840/1284] Compiling libraries/AP_HAL_ChibiOS/RCOutput.cpp
+[ 841/1284] Compiling libraries/AP_HAL_ChibiOS/DSP.cpp
+[ 842/1284] Compiling libraries/AP_HAL_ChibiOS/SoftSigReaderInt.cpp
+[ 843/1284] Compiling libraries/AP_Scripting/AP_Scripting.cpp
+[ 844/1284] Compiling libraries/AP_Scripting/AP_Scripting_SerialDevice.cpp
+[ 845/1284] Compiling libraries/AP_Scripting/AP_Scripting_CANSensor.cpp
+[ 846/1284] Compiling libraries/AP_Scripting/AP_Scripting_SerialAccess.cpp
+[ 847/1284] Compiling libraries/AP_Scripting/lua/src/lparser.c
+[ 848/1284] Compiling libraries/AP_Scripting/lua/src/lauxlib.c
+[ 849/1284] Compiling libraries/AP_Scripting/lua/src/lbaselib.c
+[ 850/1284] Compiling libraries/AP_Scripting/lua/src/lundump.c
+[ 851/1284] Compiling libraries/AP_Scripting/lua/src/lopcodes.c
+[ 852/1284] Compiling libraries/AP_Scripting/lua/src/lapi.c
+[ 853/1284] Compiling libraries/AP_Scripting/lua/src/ldebug.c
+[ 854/1284] Compiling libraries/AP_Scripting/lua/src/lcorolib.c
+[ 855/1284] Compiling libraries/AP_Scripting/lua/src/lcode.c
+[ 856/1284] Compiling libraries/AP_Scripting/lua/src/lctype.c
+[ 857/1284] Compiling libraries/AP_Scripting/lua/src/lmathlib.c
+[ 858/1284] Compiling libraries/AP_Scripting/lua/src/ltable.c
+[ 859/1284] Compiling libraries/AP_Scripting/lua/src/lobject.c
+[ 860/1284] Compiling libraries/AP_Scripting/lua/src/lstring.c
+[ 861/1284] Compiling libraries/AP_Scripting/lua/src/ltm.c
+[ 862/1284] Compiling libraries/AP_Scripting/lua/src/lvm.c
+[ 863/1284] Compiling libraries/AP_Scripting/lua/src/lzio.c
+[ 864/1284] Compiling libraries/AP_Scripting/lua/src/linit.c
+[ 865/1284] Compiling libraries/AP_Scripting/lua/src/lgc.c
+[ 866/1284] Compiling libraries/AP_Scripting/lua/src/lstate.c
+[ 867/1284] Compiling libraries/AP_Scripting/lua/src/lua.c
+[ 868/1284] Compiling libraries/AP_Scripting/lua/src/loslib.c
+[ 869/1284] Compiling libraries/AP_Scripting/lua/src/lstrlib.c
+[ 870/1284] Compiling libraries/AP_Scripting/lua/src/liolib.c
+[ 871/1284] Compiling libraries/AP_Scripting/lua/src/ltablib.c
+[ 872/1284] Compiling libraries/AP_Scripting/lua/src/lutf8lib.c
+[ 873/1284] Compiling libraries/AP_Scripting/lua/src/ldo.c
+[ 874/1284] Compiling libraries/AP_Scripting/lua/src/lfunc.c
+[ 875/1284] Compiling libraries/AP_Scripting/lua/src/llex.c
+[ 876/1284] Compiling libraries/AP_Scripting/lua/src/ldblib.c
+[ 877/1284] Compiling libraries/AP_Scripting/lua/src/loadlib.c
+[ 878/1284] Compiling libraries/AP_Scripting/lua/src/ldump.c
+[ 879/1284] Compiling libraries/AP_Scripting/lua/src/lbitlib.c
+[ 880/1284] Compiling libraries/AP_Scripting/lua/src/luac.c
+[ 881/1284] Compiling libraries/AP_Scripting/lua/src/lmem.c
+[ 882/1284] Compiling modules/DroneCAN/libcanard/canard.c
+[ 883/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgEncodeFlightId.c
+[ 884/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toUint16.c
+[ 885/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toGS.c
+[ 886/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toHeading2.c
+[ 887/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toTOA.c
+[ 888/1284] Compiling libraries/AP_ADSB/sagetech-sdk/appendChecksum.c
+[ 889/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toLatLon.c
+[ 890/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgEncodeDataReq.c
+[ 891/1284] Compiling libraries/AP_ADSB/sagetech-sdk/uint162Buf.c
+[ 892/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toInt32.c
+[ 893/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgEncodeInstall.c
+[ 894/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toUint32.c
+[ 895/1284] Compiling libraries/AP_ADSB/sagetech-sdk/uint322Buf.c
+[ 896/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgEncodeTargetReq.c
+[ 897/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toInt16.c
+[ 898/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgDecodeInstall.c
+[ 899/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toIcao.c
+[ 900/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toVel.c
+[ 901/1284] Compiling libraries/AP_ADSB/sagetech-sdk/float2Buf.c
+[ 902/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toHeading.c
+[ 903/1284] Compiling libraries/AP_ADSB/sagetech-sdk/target.c
+[ 904/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgDecodeFlightId.c
+[ 905/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgEncodeOperating.c
+[ 906/1284] Compiling libraries/AP_ADSB/sagetech-sdk/icao2Buf.c
+[ 907/1284] Compiling libraries/AP_ADSB/sagetech-sdk/charArray2Buf.c
+[ 908/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c
+[ 909/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgDecodeMSR.c
+[ 910/1284] Compiling libraries/AP_ADSB/sagetech-sdk/toAlt.c
+[ 911/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgEncodeGPS.c
+[ 912/1284] Compiling libraries/AP_ADSB/sagetech-sdk/sgDecodeAck.c
+[ 913/1284] Compiling libraries/AP_ADSB/sagetech-sdk/calcChecksum.c
+[ 914/1284] Compiling libraries/AP_AHRS/AP_AHRS_DCM.cpp
+[ 915/1284] Compiling libraries/AP_AHRS/AP_AHRS.cpp
+[ 916/1284] Compiling libraries/AP_AHRS/AP_AHRS_Backend.cpp
+[ 917/1284] Compiling libraries/AP_Airspeed/AP_Airspeed.cpp
+[ 918/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_Params.cpp
+[ 919/1284] Compiling libraries/AP_Airspeed/AP_Airspeed_NMEA.cpp
+[ 920/1284] Compiling libraries/AP_Baro/AP_Baro_SITL.cpp
+[ 921/1284] Compiling libraries/AP_Baro/AP_Baro.cpp
+[ 922/1284] Compiling libraries/AP_Baro/AP_Baro_Backend.cpp
+[ 923/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor.cpp
+[ 924/1284] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Params.cpp
+[ 925/1284] Compiling libraries/AP_BoardConfig/AP_BoardConfig.cpp
+[ 926/1284] Compiling libraries/AP_HAL/SIMState.cpp
+[ 927/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp
+[ 928/1284] Compiling libraries/AP_InertialSensor/FastRateBuffer.cpp
+[ 929/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Invensensev3.cpp
+[ 930/1284] Compiling libraries/AP_InertialSensor/AP_InertialSensor.cpp
+[ 931/1284] Compiling libraries/AP_Math/SCurve.cpp
+[ 932/1284] Compiling libraries/AP_Mission/AP_Mission.cpp
+[ 933/1284] Compiling libraries/AP_DAL/AP_DAL_VisualOdom.cpp
+[ 934/1284] Compiling libraries/AP_DAL/AP_DAL_RangeFinder.cpp
+[ 935/1284] Compiling libraries/AP_DAL/AP_DAL_Beacon.cpp
+[ 936/1284] Compiling libraries/AP_DAL/AP_DAL.cpp
+[ 937/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2_OptFlowFusion.cpp
+[ 938/1284] Compiling libraries/AP_NavEKF2/AP_NavEKF2.cpp
+[ 939/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_RngBcnFusion.cpp
+[ 940/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp
+[ 941/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_AirDataFusion.cpp
+[ 942/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp
+[ 943/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3.cpp
+[ 944/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp
+[ 945/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Logging.cpp
+[ 946/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp
+[ 947/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_OptFlowFusion.cpp
+[ 948/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_GyroBias.cpp
+[ 949/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp
+[ 950/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_core.cpp
+[ 951/1284] Compiling libraries/AP_NavEKF3/AP_NavEKF3_VehicleStatus.cpp
+[ 952/1284] Compiling libraries/AP_Rally/AP_Rally.cpp
+[ 953/1284] Compiling libraries/AP_Scheduler/AP_Scheduler.cpp
+[ 954/1284] Compiling libraries/AP_Terrain/AP_Terrain.cpp
+[ 955/1284] Compiling libraries/AP_Vehicle/AP_Vehicle.cpp
+[ 956/1284] Compiling libraries/AP_Logger/LoggerMessageWriter.cpp
+[ 957/1284] Compiling libraries/AP_Logger/AP_Logger_Backend.cpp
+[ 958/1284] Compiling libraries/AP_Logger/AP_Logger_File.cpp
+[ 959/1284] Compiling libraries/AP_Logger/AP_Logger.cpp
+[ 960/1284] Compiling libraries/Filter/HarmonicNotchFilter.cpp
+[ 961/1284] Compiling libraries/GCS_MAVLink/GCS_MAVLink_Parameters.cpp
+[ 962/1284] Compiling libraries/GCS_MAVLink/GCS.cpp
+[ 963/1284] Compiling libraries/GCS_MAVLink/GCS_Dummy.cpp
+[ 964/1284] Compiling libraries/GCS_MAVLink/GCS_Common.cpp
+[ 965/1284] Compiling libraries/GCS_MAVLink/GCS_Fence.cpp
+[ 966/1284] Compiling libraries/RC_Channel/RC_Channel.cpp
+[ 967/1284] Compiling libraries/StorageManager/StorageManager.cpp
+[ 968/1284] Compiling libraries/AP_Frsky_Telem/AP_Frsky_SPort_Passthrough.cpp
+[ 969/1284] Compiling libraries/AP_IBus_Telem/AP_IBus_Telem.cpp
+[ 970/1284] Compiling libraries/AP_Relay/AP_Relay.cpp
+[ 971/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_GHST.cpp
+[ 972/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_UDP.cpp
+[ 973/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol.cpp
+[ 974/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FPort2.cpp
+[ 975/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_CRSF.cpp
+[ 976/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_SRXL2.cpp
+[ 977/1284] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FPort.cpp
+[ 978/1284] Compiling libraries/AP_BLHeli/AP_BLHeli.cpp
+[ 979/1284] Compiling libraries/AP_Proximity/AP_Proximity_Utils.cpp
+[ 980/1284] Compiling libraries/AC_Fence/AC_PolyFence_loader.cpp
+[ 981/1284] Compiling libraries/AC_Fence/AC_Fence.cpp
+[ 982/1284] Compiling libraries/AC_Avoidance/AP_OABendyRuler.cpp
+[ 983/1284] Compiling libraries/AC_Avoidance/AC_Avoid.cpp
+[ 984/1284] Compiling libraries/AC_Avoidance/AP_OADatabase.cpp
+[ 985/1284] Compiling libraries/AP_LandingGear/AP_LandingGear.cpp
+[ 986/1284] Compiling libraries/AP_OSD/AP_OSD_ParamSetting.cpp
+[ 987/1284] Compiling libraries/AP_OSD/AP_OSD_Screen.cpp
+[ 988/1284] Compiling libraries/AP_OSD/AP_OSD_ParamScreen.cpp
+[ 989/1284] Compiling libraries/AP_Filesystem/AP_Filesystem_posix.cpp
+[ 990/1284] Compiling libraries/AP_ADSB/AP_ADSB.cpp
+[ 991/1284] Compiling libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp
+[ 992/1284] Compiling libraries/AP_ESC_Telem/AP_ESC_Telem_Backend.cpp
+[ 993/1284] Compiling libraries/AP_GyroFFT/AP_GyroFFT.cpp
+[ 994/1284] Compiling libraries/AP_RCTelemetry/AP_RCTelemetry.cpp
+[ 995/1284] Compiling libraries/AP_RCTelemetry/AP_CRSF_Telem.cpp
+[ 996/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp
+[ 997/1284] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_InertialLabs.cpp
+[ 998/1284] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp
+[ 999/1284] Compiling libraries/AP_AIS/AP_AIS.cpp
+[1000/1284] Compiling libraries/AP_Arming/AP_Arming.cpp
+[1001/1284] Compiling libraries/AP_Follow/AP_Follow.cpp
+[1002/1284] Compiling libraries/AC_AttitudeControl/AC_WeatherVane.cpp
+[1003/1284] Compiling libraries/AC_AttitudeControl/AC_PosControl.cpp
+[1004/1284] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl.cpp
+[1005/1284] Compiling libraries/AC_PrecLand/AC_PrecLand.cpp
+[1006/1284] Compiling libraries/AC_WPNav/AC_Loiter.cpp
+[1007/1284] Compiling libraries/AC_WPNav/AC_WPNav.cpp
+[1008/1284] Compiling libraries/AC_WPNav/AC_Circle.cpp
+[1009/1284] Compiling libraries/AP_Motors/AP_Motors_Thrust_Linearization.cpp
+[1010/1284] Compiling libraries/AP_Motors/AP_MotorsMulticopter.cpp
+[1011/1284] Compiling libraries/AP_Motors/AP_MotorsMatrix.cpp
+[1012/1284] Compiling libraries/AP_Motors/AP_MotorsTri.cpp
+[1013/1284] Compiling libraries/AP_Avoidance/AP_Avoidance.cpp
+[1014/1284] Compiling libraries/AC_AutoTune/AC_AutoTune.cpp
+[1015/1284] Compiling libraries/AC_AutoTune/AC_AutoTune_Multi.cpp
+[1016/1284] Compiling libraries/AP_HAL_ChibiOS/HAL_ChibiOS_Class.cpp
+[1017/1284] Compiling libraries/AP_HAL_ChibiOS/Storage.cpp
+[1018/1284] Compiling libraries/AP_HAL_ChibiOS/system.cpp
+[1019/1284] Compiling libraries/AP_HAL_ChibiOS/GPIO.cpp
+[1020/1284] Compiling libraries/AP_Scripting/lua_bindings.cpp
+[1021/1284] Compiling libraries/AP_Scripting/lua_scripts.cpp
+[1022/1284] Compiling libraries/AP_Scripting/AP_Scripting_CRSFMenu.cpp
+[1023/1284] Compiling libraries/AP_Scripting/AP_Scripting_helpers.cpp
+[1024/1284] Compiling libraries/AP_Scripting/lua_boxed_numerics.cpp
+[1025/1284] Compiling build/Pixhawk6C/libraries/AP_Scripting/lua_generated_bindings.cpp
+[1026/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.tmotor.esc.FocCtrl.c
+[1027/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.Empty.c
+[1028/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Read_req.c
+[1029/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GetDataTypeInfo_req.c
+[1030/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.tunnel.SerialConfig.c
+[1031/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.GetDirectoryEntryInfo_req.c
+[1032/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.server.Discovery.c
+[1033/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/cuav.equipment.power.CBAT.c
+[1034/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.protocol.FlexDebug.c
+[1035/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.RestartNode_req.c
+[1036/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.GetMaintenanceInformation_req.c
+[1037/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetThrottleSource_res.c
+[1038/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GetTransportStats_res.c
+[1039/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.proximity_sensor.Proximity.c
+[1040/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.SoftwareVersion.c
+[1041/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/mppt.OutputEnable_req.c
+[1042/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/mppt.Stream.c
+[1043/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.enumeration.Indication.c
+[1044/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.protocol.GlobalTime.c
+[1045/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.SecureCommand_req.c
+[1046/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.BeginFirmwareUpdate_req.c
+[1047/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.esc.RPMCommand.c
+[1048/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GetNodeInfo_res.c
+[1049/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.Panic.c
+[1050/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.server.RequestVote_res.c
+[1051/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.camera_gimbal.Mode.c
+[1052/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.server.AppendEntries_res.c
+[1053/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.RawCommand.c
+[1054/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetDirection_res.c
+[1055/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.power.BatteryInfo.c
+[1056/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.gnss.Fix.c
+[1057/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.power.BatteryCells.c
+[1058/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.sensors.hygrometer.Hygrometer.c
+[1059/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.ExecuteOpcode_req.c
+[1060/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Delete_req.c
+[1061/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.BasicID.c
+[1062/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.gnss.RTCMStream.c
+[1063/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.StaticTemperature.c
+[1064/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Error.c
+[1065/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetAngle_res.c
+[1066/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.StatusMsg3.c
+[1067/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ice.reciprocating.CylinderStatus.c
+[1068/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.OperatorID.c
+[1069/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SelfTest_req.c
+[1070/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.indication.SafetyState.c
+[1071/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.Timestamp.c
+[1072/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ahrs.Solution.c
+[1073/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/mppt.OutputEnable_res.c
+[1074/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.server.Entry.c
+[1075/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetBaud_req.c
+[1076/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.Value.c
+[1077/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.tunnel.Targetted.c
+[1078/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.RestartNode_res.c
+[1079/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.indication.SingleLightCommand.c
+[1080/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.tunnel.Call_res.c
+[1081/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.indication.RGB565.c
+[1082/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GlobalTimeSync.c
+[1083/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.GetMaintenanceInformation_res.c
+[1084/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.gnss.Fix2.c
+[1085/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.camera_gimbal.Status.c
+[1086/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ahrs.RawIMU.c
+[1087/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Delete_res.c
+[1088/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.esc.Status.c
+[1089/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.server.AppendEntries_req.c
+[1090/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.SelfID.c
+[1091/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.xacti.GnssStatusReq.c
+[1092/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.GetMajorConfig_req.c
+[1093/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetID_res.c
+[1094/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetReportingFrequency_res.c
+[1095/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetLED_req.c
+[1096/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.himark.servo.ServoInfo.c
+[1097/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.gnss.ECEFPositionVelocity.c
+[1098/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.xacti.CopterAttStatus.c
+[1099/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.power.CircuitStatus.c
+[1100/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.gnss.RelPosHeading.c
+[1101/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.BeginFirmwareUpdate_res.c
+[1102/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.server.RequestVote_req.c
+[1103/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ice.FuelTankStatus.c
+[1104/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.enumeration.Begin_res.c
+[1105/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.EntryType.c
+[1106/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.tunnel.Broadcast.c
+[1107/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.himark.servo.ServoCmd.c
+[1108/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.GetMajorConfig_res.c
+[1109/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.Sideslip.c
+[1110/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.device.Temperature.c
+[1111/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.indication.NotifyState.c
+[1112/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.indication.Button.c
+[1113/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.IndicatedAirspeed.c
+[1114/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.StaticPressure.c
+[1115/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.navigation.GlobalNavigationSolution.c
+[1116/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.dynamic_node_id.Allocation.c
+[1117/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.esc.RawCommand.c
+[1118/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.gnss.Auxiliary.c
+[1119/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.SecureCommand_res.c
+[1120/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.HardwareVersion.c
+[1121/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.actuator.Status.c
+[1122/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ahrs.MagneticFieldStrength2.c
+[1123/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ice.reciprocating.Status.c
+[1124/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.debug.LogMessage.c
+[1125/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.NumericValue.c
+[1126/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.actuator.Command.c
+[1127/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.power.PrimaryPowerSupplyStatus.c
+[1128/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.indication.LightsCommand.c
+[1129/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Read_res.c
+[1130/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.NodeStatus.c
+[1131/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.power.BatteryContinuous.c
+[1132/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetBaud_res.c
+[1133/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.hardpoint.Status.c
+[1134/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.CANIfaceStats.c
+[1135/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.tunnel.Protocol.c
+[1136/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.TrueAirspeed.c
+[1137/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.range_sensor.Measurement.c
+[1138/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.sensors.rc.RCInput.c
+[1139/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.RawAirData.c
+[1140/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.protocol.CanStats.c
+[1141/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.StatusMsg1.c
+[1142/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SelfTest_res.c
+[1143/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.StatusMsg2.c
+[1144/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.camera_gimbal.AngularCommand.c
+[1145/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.power.BatteryInfoAux.c
+[1146/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.AccessCommandShell_res.c
+[1147/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GetNodeInfo_req.c
+[1148/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.ExecuteOpcode_res.c
+[1149/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Write_req.c
+[1150/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.tmotor.esc.ParamCfg.c
+[1151/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GetDataTypeInfo_res.c
+[1152/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.GetEscID.c
+[1153/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.AccessCommandShell_req.c
+[1154/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.DataTypeKind.c
+[1155/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.tunnel.Call_req.c
+[1156/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.indication.BeepCommand.c
+[1157/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.CoarseOrientation.c
+[1158/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.tmotor.esc.ParamGet.c
+[1159/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.gnss.Status.c
+[1160/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.GetSet_req.c
+[1161/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.xacti.GnssStatus.c
+[1162/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.debug.LogLevel.c
+[1163/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.tmotor.esc.PUSHCAN.c
+[1164/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.power.BatteryTag.c
+[1165/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.enumeration.Begin_req.c
+[1166/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.esc.StatusExtended.c
+[1167/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.gnss.Heading.c
+[1168/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.tmotor.esc.PUSHSCI.c
+[1169/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetAngle_req.c
+[1170/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.gnss.MovingBaselineData.c
+[1171/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.actuator.ArrayCommand.c
+[1172/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetReportingFrequency_req.c
+[1173/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.volz.servo.ActuatorStatus.c
+[1174/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.protocol.Stats.c
+[1175/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.param.GetSet_res.c
+[1176/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.ArmStatus.c
+[1177/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetThrottleSource_req.c
+[1178/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.trafficmonitor.TrafficReport.c
+[1179/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.debug.KeyValue.c
+[1180/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.GetTransportStats_req.c
+[1181/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.GetInfo_res.c
+[1182/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hex.equipment.flow.Measurement.c
+[1183/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.air_data.AngleOfAttack.c
+[1184/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.camera_gimbal.GEOPOICommand.c
+[1185/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetDirection_req.c
+[1186/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.GetInfo_req.c
+[1187/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/ardupilot.equipment.power.BatteryPeriodic.c
+[1188/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.sensors.rpm.RPM.c
+[1189/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.sensors.magnetometer.MagneticFieldStrengthHiRes.c
+[1190/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetLED_res.c
+[1191/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.xacti.GimbalAttitudeStatus.c
+[1192/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.ahrs.MagneticFieldStrength.c
+[1193/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.hardpoint.Command.c
+[1194/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.equipment.safety.ArmingStatus.c
+[1195/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.GetDirectoryEntryInfo_res.c
+[1196/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Path.c
+[1197/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.hobbywing.esc.SetID_req.c
+[1198/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/uavcan.protocol.file.Write_res.c
+[1199/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.Location.c
+[1200/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/com.xacti.GimbalControlData.c
+[1201/1284] Compiling build/Pixhawk6C/modules/DroneCAN/libcanard/dsdlc_generated/src/dronecan.remoteid.System.c
+[1202/1284] Compiling ArduCopter/sensors.cpp
+[1203/1284] Compiling ArduCopter/motors.cpp
+[1204/1284] Compiling ArduCopter/mode_sport.cpp
+[1205/1284] Compiling ArduCopter/mode_guided.cpp
+[1206/1284] Compiling ArduCopter/mode_flip.cpp
+[1207/1284] Compiling ArduCopter/avoidance_adsb.cpp
+[1208/1284] Compiling ArduCopter/commands.cpp
+[1209/1284] Compiling ArduCopter/mode_autorotate.cpp
+[1210/1284] Compiling ArduCopter/mode_drift.cpp
+[1211/1284] Compiling ArduCopter/motor_test.cpp
+[1212/1284] Compiling ArduCopter/terrain.cpp
+[1213/1284] Compiling ArduCopter/avoidance.cpp
+[1214/1284] Compiling ArduCopter/mode_zigzag.cpp
+[1215/1284] Compiling ArduCopter/mode_althold.cpp
+[1216/1284] Compiling ArduCopter/mode_avoid_adsb.cpp
+[1217/1284] Compiling ArduCopter/mode_stabilize.cpp
+[1218/1284] Compiling ArduCopter/mode_poshold.cpp
+[1219/1284] Compiling ArduCopter/landing_gear.cpp
+[1220/1284] Compiling ArduCopter/inertia.cpp
+[1221/1284] Compiling ArduCopter/mode_circle.cpp
+[1222/1284] Compiling ArduCopter/AP_ExternalControl_Copter.cpp
+[1223/1284] Compiling ArduCopter/mode_turtle.cpp
+[1224/1284] Compiling ArduCopter/autoyaw.cpp
+[1225/1284] Compiling ArduCopter/crash_check.cpp
+[1226/1284] Compiling ArduCopter/mode_brake.cpp
+[1227/1284] Compiling ArduCopter/afs_copter.cpp
+[1228/1284] Compiling ArduCopter/fence.cpp
+[1229/1284] Compiling ArduCopter/navigation.cpp
+[1230/1284] Compiling ArduCopter/mode_systemid.cpp
+[1231/1284] Compiling ArduCopter/radio.cpp
+[1232/1284] Compiling ArduCopter/mode_auto.cpp
+[1233/1284] Compiling ArduCopter/mode_throw.cpp
+[1234/1284] Compiling ArduCopter/land_detector.cpp
+[1235/1284] Compiling ArduCopter/mode_autotune.cpp
+[1236/1284] Compiling ArduCopter/AP_Arming_Copter.cpp
+[1237/1284] Compiling ArduCopter/mode_acro_heli.cpp
+[1238/1284] Compiling ArduCopter/AP_Rally.cpp
+[1239/1284] Compiling ArduCopter/failsafe.cpp
+[1240/1284] Compiling ArduCopter/events.cpp
+[1241/1284] Compiling ArduCopter/Attitude.cpp
+[1242/1284] Compiling ArduCopter/Copter.cpp
+[1243/1284] Compiling ArduCopter/ekf_check.cpp
+[1244/1284] Compiling ArduCopter/UserParameters.cpp
+[1245/1284] Linking build/Pixhawk6C/lib/libArduCopter_libs.a
+[1246/1284] Compiling ArduCopter/mode_smart_rtl.cpp
+[1247/1284] Compiling ArduCopter/Parameters.cpp
+[1248/1284] Compiling ArduCopter/UserCode.cpp
+[1249/1284] Compiling ArduCopter/GCS_MAVLink_Copter.cpp
+[1250/1284] Compiling ArduCopter/takeoff_check.cpp
+[1251/1284] Compiling ArduCopter/mode_guided_nogps.cpp
+[1252/1284] Compiling ArduCopter/RC_Channel_Copter.cpp
+[1253/1284] Compiling ArduCopter/system.cpp
+[1254/1284] Compiling ArduCopter/compassmot.cpp
+[1255/1284] Compiling ArduCopter/GCS_Copter.cpp
+[1256/1284] Compiling ArduCopter/mode.cpp
+[1257/1284] Compiling ArduCopter/baro_ground_effect.cpp
+[1258/1284] Compiling ArduCopter/heli.cpp
+[1259/1284] Compiling ArduCopter/precision_landing.cpp
+[1260/1284] Compiling ArduCopter/mode_flowhold.cpp
+[1261/1284] Compiling ArduCopter/mode_loiter.cpp
+[1262/1284] Compiling ArduCopter/tuning.cpp
+[1263/1284] Compiling ArduCopter/takeoff.cpp
+[1264/1284] Compiling ArduCopter/mode_stabilize_heli.cpp
+[1265/1284] Compiling ArduCopter/rate_thread.cpp
+[1266/1284] Compiling ArduCopter/surface_tracking.cpp
+[1267/1284] Compiling ArduCopter/mode_land.cpp
+[1268/1284] Compiling ArduCopter/mode_acro.cpp
+[1269/1284] Compiling ArduCopter/mode_guided_custom.cpp
+[1270/1284] Compiling ArduCopter/toy_mode.cpp
+[1271/1284] Compiling ArduCopter/mode_rtl.cpp
+[1272/1284] Compiling ArduCopter/Log.cpp
+[1273/1284] Compiling ArduCopter/AP_State.cpp
+[1274/1284] Compiling ArduCopter/mode_follow.cpp
+[1275/1284] Compiling ArduCopter/esc_calibration.cpp
+[1276/1284] Compiling ArduCopter/standby.cpp
+[1277/1284] Linking build/Pixhawk6C/bin/arducopter
+[1278/1284] apj_tool build/Pixhawk6C/bin/arducopter
+[1279/1284] checking symbols build/Pixhawk6C/bin/arducopter
+Loaded binary file of length 3393668
+No param area found
+[1280/1284] Generating bin/arducopter.bin
+[1281/1284] app_descriptor set_app_descriptor: build/Pixhawk6C/bin/arducopter build/Pixhawk6C/bin/arducopter.bin
+No APP_DESCRIPTOR found
+[1282/1284] apj_gen build/Pixhawk6C/bin/arducopter.bin
+[1283/1284] Generating bin/arducopter.abin
+[1284/1284] bin cleanup build/Pixhawk6C/bin/arducopter.bin
+githash dbe792162d06cab66c3475fd5556bf7a120f119e md5 186d60b8dded297b17c0a6ba7dff313e
+Created bin/arducopter.abin
+
+Waf: Leaving directory `/root/spiders-fwbuild/ardupilot/build/Pixhawk6C'
+
+BUILD SUMMARY
+Build directory: /root/spiders-fwbuild/ardupilot/build/Pixhawk6C
+Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+----------------------------------------------------------------------------------------------------------
+bin/arducopter   1632348      4628   160660               1636976          329096  Not Applicable         
+
+'copter' finished successfully (3m13.051s)

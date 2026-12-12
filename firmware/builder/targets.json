@@ -1,0 +1,20 @@
+{
+  "_comment": "Named build presets for fwbuild.py. Any ArduPilot board works with --board <name>; these are shortcuts. 'heap' is SCR_HEAP_SIZE in bytes (null = leave the firmware default). 'scripts': auto | embed | sd | none.",
+  "targets": {
+    "pixhawk6c":      {"board": "Pixhawk6C",       "vehicle": "copter", "heap": 400000, "notes": "Reference image (build_out/arducopter_fw14b_mfix.apj)."},
+    "pixhawk6x":      {"board": "Pixhawk6X",       "vehicle": "copter", "heap": 400000},
+    "pixhawk6c-heli": {"board": "Pixhawk6C",       "vehicle": "heli",   "heap": 400000},
+    "cubeorange":     {"board": "CubeOrange",      "vehicle": "copter", "heap": 400000},
+    "cubeorangeplus": {"board": "CubeOrangePlus",  "vehicle": "copter", "heap": 400000},
+    "durandal":       {"board": "Durandal",        "vehicle": "copter", "heap": 400000},
+    "matekh743":      {"board": "MatekH743",       "vehicle": "copter", "heap": 300000},
+    "kakuteh7":       {"board": "KakuteH7",        "vehicle": "copter", "heap": 300000},
+    "speedybeef405":  {"board": "speedybeef4v4", "vehicle": "copter", "heap": null, "scripts": "none",
+                       "notes": "1 MB flash: ArduPilot disables Lua scripting, so only the native AP_IDS stage runs."},
+    "pxfmini":        {"board": "pxfmini",         "vehicle": "copter", "heap": 400000, "static": true,
+                       "notes": "Erle-Brain 3 / PXFmini (Linux). Same as build_out_pxfmini."},
+    "navigator":      {"board": "navigator",       "vehicle": "copter", "heap": 400000},
+    "sitl":           {"board": "sitl",            "vehicle": "copter", "heap": 400000, "scripts": "sd",
+                       "notes": "SITL never embeds ROMFS_custom/scripts; run them from ./scripts."}
+  }
+}

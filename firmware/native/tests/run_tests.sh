@@ -9,7 +9,9 @@ here="$(cd "$(dirname "$0")" && pwd)"
 src="$here/../AP_IDS/GNSSIntegrity"
 out="${1:-${TMPDIR:-/tmp}}"
 cxx="${CXX:-g++}"
-strict="-std=gnu++11 -O2 -Wall -Wextra -Werror -Wshadow -Wdouble-promotion -Wfloat-conversion -fno-exceptions -fno-rtti"
+# -Wframe-larger-than=1300 is ArduPilot's own per-function stack limit. It would have caught
+# InertialPropagator::reset() building an 8.5 KB temporary (the Pixhawk 6C main thread has 7 KB).
+strict="-std=gnu++11 -O2 -Wall -Wextra -Werror -Wshadow -Wdouble-promotion -Wfloat-conversion -Wframe-larger-than=1300 -fno-exceptions -fno-rtti"
 objs=()
 for f in "$src"/*.cpp; do
     o="$out/gnssint_$(basename "$f" .cpp).o"

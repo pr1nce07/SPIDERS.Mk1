@@ -69,7 +69,7 @@ vehicle = strict("vehicle", {get_mode=function() return W.mode end, get_likely_f
 arming = strict("arming", {is_armed=function() return W.armed end})
 local MI = {}
 MI.__index = {command=function(s) return 16 end, x=function(s) return s.i*1000 + W.mission_shift end, y=function(s) return s.i end,
-  z=function() return 20 end, param1=function() return 0 end, param2=function() return 0 end}
+  z=function(s) if s.i == 0 then return W.home_alt or 584 end return 20 end, param1=function() return 0 end, param2=function() return 0 end}
 mission = strict("mission", {num_commands=function() return W.mission_n end,
   get_item=function(_, i) return setmetatable({i=i}, MI) end, get_current_nav_index=function() return W.nav_index end})
 param = strict("param", {get=function(_, n) return W.params[n] end})

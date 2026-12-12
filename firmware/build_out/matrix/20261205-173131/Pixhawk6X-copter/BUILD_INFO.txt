@@ -1,0 +1,28 @@
+SPIDERS.Mk1 custom image: Pixhawk6X / copter
+built:        2026-12-05T17:31:32+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+              gcc11plus_chibios_waddress.patch
+defines:      (none)
+scripts:      embed (10 embedded in ROMFS)
+defaults:     SCR_ENABLE=1
+arducopter.apj              70a29569061b5c7b2233a0f170f36bff9f907dddc2446410c8f7d69e3028b6a6  1578415 B
+arducopter.bin              5411796cf800aa1ea7e9dca8c6fbed065689e0407ffb8bbfcff38066d72a11ab  1725704 B
+arducopter.abin             293ea67096f8955588f96c1fd30127763938dd97390c3ffc47ae886dd60c1537  1725799 B
+arducopter.elf              c5b116dd4b5110924de4a55584909fa433ec6dcbb6dd5d24c87dae3830931dd2  3529188 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter   1721064      4640   166736               1725704          240376  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

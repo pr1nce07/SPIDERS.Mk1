@@ -1,0 +1,290 @@
+
+$ /usr/bin/python3 ./waf configure --board=sitl
+Setting top to                           : /root/spiders-fwbuild/ardupilot 
+Setting out to                           : /root/spiders-fwbuild/ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.12.3 
+Setting board to                         : sitl 
+Processing /root/spiders-fwbuild/ardupilot/libraries/AP_HAL_SITL/hwdef/sitl/hwdef.dat
+Writing hwdef setup in /root/spiders-fwbuild/ardupilot/build/sitl/hwdef.h
+Using toolchain                          : native 
+Checking for 'g++' (C++ compiler)        : /usr/bin/g++ 
+Checking for 'gcc' (C compiler)          : /usr/bin/gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+CXX Compiler                             : g++ 13.3.0 
+Checking for need to link with librt     : not necessary 
+Checking for feenableexcept              : yes 
+Enabling -Werror                         : no 
+Enabled OpenDroneID                      : no 
+Enabled firmware ID checking             : no 
+GPS Debug Logging                        : no 
+Enabled custom controller                : yes 
+Checking for HAVE_CMATH_ISFINITE         : yes 
+Checking for HAVE_CMATH_ISINF            : yes 
+Checking for HAVE_CMATH_ISNAN            : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : yes 
+Checking for header byteswap.h                 : yes 
+Checking for HAVE_MEMRCHR                      : yes 
+Configured VSCode Intellisense:                : no 
+DC_DSDL compiler in                            : /root/spiders-fwbuild/ardupilot/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : yes 
+Checking for program 'git'                     : /usr/bin/git 
+Littlefs                                       : disabled 
+Checking for program 'size'                    : /usr/bin/size 
+Benchmarks                                     : disabled 
+Unit tests                                     : enabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : /usr/bin/rsync 
+Removing target_list file /root/spiders-fwbuild/ardupilot/build/sitl/target_list
+'configure' finished successfully (5.106s)
+
+$ /usr/bin/python3 ./waf copter -j16
+Waf: Entering directory `/root/spiders-fwbuild/ardupilot/build/sitl'
+Embedding file locations.txt:Tools/autotest/locations.txt
+Embedding file models/Callisto.json:Tools/autotest/models/Callisto.json
+Embedding file models/freestyle.json:Tools/autotest/models/freestyle.json
+Embedding file models/plane-3d.parm:Tools/autotest/models/plane-3d.parm
+Embedding file models/plane.parm:Tools/autotest/models/plane.parm
+Embedding file models/skywalker_2013.json:Tools/autotest/models/skywalker_2013.json
+Embedding file models/xplane_heli.json:Tools/autotest/models/xplane_heli.json
+Embedding file models/xplane_plane.json:Tools/autotest/models/xplane_plane.json
+[1/4] Compiling modules/littlefs/bd/lfs_filebd.c
+[2/4] Compiling modules/littlefs/lfs_util.c
+[3/4] Compiling modules/littlefs/lfs.c
+[4/4] Linking build/sitl/liblittlefs.a
+[ 8/12] Compiling libraries/AP_Scripting/generator/src/main.c
+[ 9/12] Processing mavgen: modules/mavlink/message_definitions/v1.0/all.xml modules/mavlink/pymavlink/generator/C/include_v2.0/checksum.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_conversions.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_get_info.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_helpers.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_sha256.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_types.h modules/mavlink/pymavlink/generator/C/include_v2.0/protocol.h modules/mavlink/pymavlink/__init__.py modules/mavlink/pymavlink/generator/__init__.py modules/mavlink/pymavlink/generator/mavcrc.py modules/mavlink/pymavlink/generator/mavgen.py modules/mavlink/pymavlink/generator/mavgen_ada.py modules/mavlink/pymavlink/generator/mavgen_c.py modules/mavlink/pymavlink/generator/mavgen_cpp11.py modules/mavlink/pymavlink/generator/mavgen_cs.py modules/mavlink/pymavlink/generator/mavgen_java.py modules/mavlink/pymavlink/generator/mavgen_javascript.py modules/mavlink/pymavlink/generator/mavgen_javascript_stable.py modules/mavlink/pymavlink/generator/mavgen_lua.py modules/mavlink/pymavlink/generator/mavgen_objc.py modules/mavlink/pymavlink/generator/mavgen_python.py modules/mavlink/pymavlink/generator/mavgen_spin2.py modules/mavlink/pymavlink/generator/mavgen_swift.py modules/mavlink/pymavlink/generator/mavgen_typescript.py modules/mavlink/pymavlink/generator/mavgen_wlua.py modules/mavlink/pymavlink/generator/mavparse.py modules/mavlink/pymavlink/generator/mavtemplate.py
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/all.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/all.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ASLUAV.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ASLUAV.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/common.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/common.xml
+CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[10/12] Processing dronecangen: modules/DroneCAN/DSDL/ardupilot modules/DroneCAN/DSDL/com modules/DroneCAN/DSDL/cuav modules/DroneCAN/DSDL/dronecan modules/DroneCAN/DSDL/mppt modules/DroneCAN/DSDL/tests modules/DroneCAN/DSDL/uavcan
+[11/12] Creating build/sitl/ap_version.h
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/development.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/development.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/icarous.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/icarous.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/minimal.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/minimal.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/python_array_test.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/python_array_test.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/standard.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/standard.xml
+MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/test.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/test.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ualberta.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ualberta.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/uAvionix.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/uAvionix.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/loweheiser.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/loweheiser.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/storm32.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/storm32.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/AVSSUAS.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/AVSSUAS.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/cubepilot.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/cubepilot.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/csAirLink.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/csAirLink.xml
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Found 350 MAVLink message types in 17 XML files
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/all
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/ardupilotmega
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/ASLUAV
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/common
+[12/12] Processing /root/spiders-fwbuild/ardupilot/build/sitl/libraries/AP_Scripting/lua_generated_bindings.cpp,/root/spiders-fwbuild/ardupilot/build/sitl/libraries/AP_Scripting/lua_generated_bindings.h: libraries/AP_Scripting/generator/description/bindings.desc build/sitl/gen-bindings -> build/sitl/libraries/AP_Scripting/lua_generated_bindings.cpp build/sitl/libraries/AP_Scripting/lua_generated_bindings.h
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/development
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/icarous
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/minimal
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/python_array_test
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/standard
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/test
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/ualberta
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/uAvionix
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/loweheiser
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/storm32
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/AVSSUAS
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/cubepilot
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0/csAirLink
+Copying fixed headers for protocol 2.0 to /root/spiders-fwbuild/ardupilot/build/sitl/libraries/GCS_MAVLink/include/mavlink/v2.0
+expanding ardupilot.equipment.power.BatteryPeriodic
+expanding com.himark.servo.ServoCmd
+expanding dronecan.remoteid.OperatorID
+expanding uavcan.Timestamp
+expanding uavcan.equipment.ice.reciprocating.Status
+expanding uavcan.equipment.esc.RPMCommand
+expanding uavcan.equipment.indication.LightsCommand
+expanding uavcan.protocol.GetTransportStats
+expanding uavcan.protocol.param.NumericValue
+expanding ardupilot.gnss.RelPosHeading
+expanding com.tmotor.esc.ParamCfg
+expanding com.hobbywing.esc.GetEscID
+expanding com.hobbywing.esc.SetThrottleSource
+expanding com.himark.servo.ServoInfo
+expanding dronecan.remoteid.System
+expanding dronecan.protocol.CanStats
+expanding uavcan.tunnel.Targetted
+expanding uavcan.equipment.air_data.StaticPressure
+expanding uavcan.equipment.esc.Status
+expanding uavcan.equipment.power.BatteryInfo
+expanding uavcan.protocol.file.Delete
+expanding ardupilot.gnss.MovingBaselineData
+expanding com.hobbywing.esc.SetBaud
+expanding uavcan.tunnel.Call
+expanding uavcan.equipment.esc.StatusExtended
+expanding uavcan.equipment.indication.BeepCommand
+expanding uavcan.protocol.SoftwareVersion
+expanding uavcan.protocol.file.EntryType
+expanding uavcan.protocol.debug.LogLevel
+expanding ardupilot.indication.SafetyState
+expanding com.hobbywing.esc.SetLED
+expanding uavcan.tunnel.SerialConfig
+expanding uavcan.equipment.actuator.Command
+expanding uavcan.protocol.NodeStatus
+expanding uavcan.protocol.file.Error
+expanding uavcan.protocol.debug.KeyValue
+expanding ardupilot.gnss.Heading
+expanding com.tmotor.esc.PUSHCAN
+expanding com.hobbywing.esc.StatusMsg2
+expanding com.hobbywing.esc.SetDirection
+expanding com.xacti.CopterAttStatus
+expanding dronecan.remoteid.ArmStatus
+expanding dronecan.protocol.Stats
+expanding uavcan.equipment.gnss.Auxiliary
+expanding uavcan.equipment.air_data.IndicatedAirspeed
+expanding uavcan.equipment.actuator.ArrayCommand
+expanding uavcan.equipment.power.CircuitStatus
+expanding uavcan.protocol.enumeration.Indication
+expanding uavcan.protocol.file.Write
+expanding com.tmotor.esc.FocCtrl
+expanding dronecan.sensors.hygrometer.Hygrometer
+expanding uavcan.equipment.gnss.ECEFPositionVelocity
+expanding uavcan.equipment.camera_gimbal.GEOPOICommand
+expanding uavcan.protocol.AccessCommandShell
+expanding uavcan.protocol.dynamic_node_id.Allocation
+expanding ardupilot.equipment.proximity_sensor.Proximity
+expanding dronecan.sensors.rpm.RPM
+expanding uavcan.equipment.ice.FuelTankStatus
+expanding uavcan.equipment.esc.RawCommand
+expanding uavcan.navigation.GlobalNavigationSolution
+expanding uavcan.protocol.file.GetDirectoryEntryInfo
+expanding ardupilot.gnss.Status
+expanding com.hobbywing.esc.GetMaintenanceInformation
+expanding dronecan.sensors.magnetometer.MagneticFieldStrengthHiRes
+expanding uavcan.CoarseOrientation
+expanding uavcan.equipment.ice.reciprocating.CylinderStatus
+expanding uavcan.equipment.air_data.RawAirData
+expanding uavcan.equipment.hardpoint.Command
+expanding uavcan.equipment.power.PrimaryPowerSupplyStatus
+expanding uavcan.protocol.enumeration.Begin
+expanding ardupilot.indication.NotifyState
+expanding com.volz.servo.ActuatorStatus
+expanding dronecan.protocol.FlexDebug
+expanding uavcan.equipment.ahrs.MagneticFieldStrength2
+expanding uavcan.equipment.safety.ArmingStatus
+expanding uavcan.protocol.GlobalTimeSync
+expanding uavcan.protocol.file.BeginFirmwareUpdate
+expanding ardupilot.equipment.trafficmonitor.TrafficReport
+expanding com.xacti.GnssStatusReq
+expanding dronecan.remoteid.Location
+expanding uavcan.equipment.ahrs.RawIMU
+expanding uavcan.equipment.indication.RGB565
+expanding uavcan.protocol.file.Read
+expanding uavcan.protocol.dynamic_node_id.server.Entry
+expanding ardupilot.equipment.power.BatteryInfoAux
+expanding com.hobbywing.esc.GetMajorConfig
+expanding mppt.OutputEnable
+expanding uavcan.equipment.air_data.StaticTemperature
+expanding uavcan.equipment.camera_gimbal.AngularCommand
+expanding uavcan.protocol.GetNodeInfo
+expanding uavcan.protocol.param.Empty
+expanding uavcan.protocol.dynamic_node_id.server.Discovery
+expanding ardupilot.equipment.power.BatteryTag
+expanding com.hobbywing.esc.SetAngle
+expanding dronecan.sensors.rc.RCInput
+expanding uavcan.tunnel.Broadcast
+expanding uavcan.equipment.ahrs.MagneticFieldStrength
+expanding uavcan.equipment.air_data.AngleOfAttack
+expanding uavcan.equipment.hardpoint.Status
+expanding uavcan.protocol.DataTypeKind
+expanding uavcan.protocol.RestartNode
+expanding uavcan.protocol.debug.LogMessage
+expanding ardupilot.indication.Button
+expanding cuav.equipment.power.CBAT
+expanding uavcan.tunnel.Protocol
+expanding uavcan.equipment.ahrs.Solution
+expanding uavcan.equipment.device.Temperature
+expanding uavcan.equipment.camera_gimbal.Status
+expanding uavcan.protocol.CANIfaceStats
+expanding uavcan.protocol.file.GetInfo
+expanding uavcan.protocol.dynamic_node_id.server.RequestVote
+expanding ardupilot.equipment.power.BatteryCells
+expanding com.tmotor.esc.ParamGet
+expanding com.hobbywing.esc.SetReportingFrequency
+expanding com.xacti.GimbalControlData
+expanding dronecan.remoteid.SecureCommand
+expanding uavcan.equipment.gnss.RTCMStream
+expanding uavcan.equipment.air_data.TrueAirspeed
+expanding uavcan.equipment.actuator.Status
+expanding uavcan.equipment.indication.SingleLightCommand
+expanding uavcan.protocol.GetDataTypeInfo
+expanding uavcan.protocol.param.ExecuteOpcode
+expanding com.hex.equipment.flow.Measurement
+expanding com.hobbywing.esc.RawCommand
+expanding com.hobbywing.esc.SelfTest
+expanding com.hobbywing.esc.StatusMsg3
+expanding com.xacti.GnssStatus
+expanding dronecan.remoteid.SelfID
+expanding dronecan.protocol.GlobalTime
+expanding uavcan.equipment.gnss.Fix2
+expanding uavcan.equipment.camera_gimbal.Mode
+expanding uavcan.protocol.Panic
+expanding uavcan.protocol.param.GetSet
+expanding ardupilot.equipment.power.BatteryContinuous
+expanding com.tmotor.esc.PUSHSCI
+expanding com.hobbywing.esc.SetID
+expanding com.hobbywing.esc.StatusMsg1
+expanding com.xacti.GimbalAttitudeStatus
+expanding dronecan.remoteid.BasicID
+expanding mppt.Stream
+expanding uavcan.equipment.gnss.Fix
+expanding uavcan.equipment.air_data.Sideslip
+expanding uavcan.equipment.range_sensor.Measurement
+expanding uavcan.protocol.HardwareVersion
+expanding uavcan.protocol.file.Path
+expanding uavcan.protocol.param.Value
+expanding uavcan.protocol.dynamic_node_id.server.AppendEntries
+
+No target_list file found, creating
+Generating compile_commands.json
+Build commands will be stored in build/sitl/compile_commands.json
+Generating compile_commands.json
+Build commands will be stored in build/sitl/compile_commands.json
+[  13/1438] Compiling libraries/AC_AttitudeControl/AC_CommandModel.cpp
+[  14/1438] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Heli.cpp
+[  15/1438] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_TS.cpp
+[  16/1438] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Logging.cpp
+[  17/1438] Compiling libraries/AC_AttitudeControl/AC_PosControl_Logging.cpp
+[  18/1438] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl_Sub.cpp

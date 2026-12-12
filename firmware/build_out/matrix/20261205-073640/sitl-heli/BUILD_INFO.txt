@@ -1,0 +1,24 @@
+SPIDERS.Mk1 custom image: sitl / heli
+built:        2026-12-05T07:42:23+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+defines:      (none)
+scripts:      sd
+defaults:     SCR_ENABLE=1
+arducopter-heli             132042869a6fec90210640a45afbcc4cfe99cf3281113fd618d14c5a4b7fe39c  5700208 B
+size:
+  Target               Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter-heli   4415133    210045   247168               4625178  Not Applicable  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

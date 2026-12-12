@@ -9,13 +9,27 @@ from pymavlink import mavutil
 
 from ..models.events import TelemetryEvent, iso_from_epoch
 
-MODE_NAMES = dict(mavutil.mode_mapping_acm)
+MAV_AUTOPILOT_PX4 = 12
 MAV_STATE = {0: "UNINIT", 1: "BOOT", 2: "CALIBRATING", 3: "STANDBY", 4: "ACTIVE", 5: "CRITICAL", 6: "EMERGENCY",
              7: "POWEROFF", 8: "FLIGHT_TERMINATION"}
 GPS_FIX = {0: "NO_GPS", 1: "NO_FIX", 2: "2D", 3: "3D", 4: "DGPS", 5: "RTK_FLOAT", 6: "RTK_FIXED", 7: "STATIC", 8: "PPP"}
 MAV_TYPE_GCS = 6
 MAV_AUTOPILOT_INVALID = 8
 STALE_S = {"default": 3.0, "battery": 5.0, "rc": 5.0, "home": 1e9, "mission": 30.0, "gps": 3.0}
+
+
+def mode_name(autopilot, mav_type, base_mode, custom_mode) -> str:
+    """Flight-mode name for a HEARTBEAT. custom_mode numbers differ per vehicle (10 is AUTO on
+    Plane/Rover but OF_LOITER on Copter), so the table follows the vehicle type. PX4 packs main
+    and sub mode into custom_mode. An unknown vehicle type is shown as MODE_<n>, not guessed."""
+    if custom_mode is None:
+        return "MODE_None"
+    if autopilot == MAV_AUTOPILOT_PX4:
+        return mavutil.interpret_px4_mode(base_mode or 0, custom_mode)
+    table = mavutil.mode_mapping_bynumber(mav_type)
+    if table is None:
+        return f"MODE_{custom_mode}"
+    return table.get(custom_mode, f"MODE_{custom_mode}")
 
 
 class Field:
@@ -55,7 +69,7 @@ class VehicleState:
             if ev.sysid != ctx.vehicle_sysid or ev.compid != (ctx.vehicle_compid or 1):
                 return False
             armed = bool((f.get("base_mode") or 0) & 128)
-            mode = MODE_NAMES.get(f.get("custom_mode"), f"MODE_{f.get('custom_mode')}")
+            mode = mode_name(f.get("autopilot"), f.get("type"), f.get("base_mode"), f.get("custom_mode"))
             ctx.armed, ctx.mode = armed, mode
             self._set("armed", armed, ev)
             self._set("mode", mode, ev)

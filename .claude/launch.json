@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "spiders",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/start.ps1"],
+      "port": 8600
+    },
+    {
       "name": "backend",
       "runtimeExecutable": ".venv/Scripts/python.exe",
       "runtimeArgs": ["backend/run.py"],

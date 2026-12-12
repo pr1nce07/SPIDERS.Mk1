@@ -1,0 +1,23 @@
+SPIDERS.Mk1 Pixhawk6C image: fw14b + mission_confirm.lua HOME fix (FW-13 stack fix + FW-01 IDST/IDSP timing + FW-14 native PARAMETER seed + FW-14b offboard hijack)
+built:        2026-12-05T21:53:49Z  (UTC, WSL clock) by firmware/builder/fwbuild.py --target pixhawk6c
+tree:         /root/spiders-fwbuild/ardupilot  (builder-owned; base dbe79216, identical AP_IDS and integration files to /root/ardupilot-471)
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+              gcc11plus_chibios_waddress.patch   (builder/compat: build-warning setting for ChibiOS's Ethernet driver; no IDS code)
+apj sha256:   a3f2b38a1085a937ec37d74790b77b29859993dd247249733f9fafbb6c64f426
+elf sha256:   27010a896eac7df725615344617a4373da081fc233005dc641a61c0794a55541
+size:         bin/arducopter   1632508      4628   160660               1637136          328936  Not Applicable
+checks:       ELF has native AP_IDS, ParameterDetector::seed (fw14), AP_IDS::log_timing (fw01), the GNSS integrity engine and the ids Lua binding.
+scripts:      the 10 embedded ROMFS scripts are byte-identical to firmware/scripts (size + AP crc32_small of each), including the
+              fixed mission_confirm.lua (HOME / item 0 no longer fingerprinted; validation/firmware_builder/REPORT.md §3).
+defaults:     embedded defaults.parm: SCR_ENABLE 1, SCR_HEAP_SIZE 400000 (fw14b had none; set them by hand on that image).
+supersedes:   superseded_fw14b/ (APJ sha256 56a04842a9502220313bde81b62177b7719368fe2c848974ea1f307ca6115df1): same firmware, old
+              mission_confirm.lua, which raised a false MISSION alarm when arming moved HOME by a few cm.
+SITL:         the same sources built for SITL pass the firmware attack lab and 9 airframes (validation/firmware_builder/).
+NOT A RELEASE: FW-00 (release baseline, clean commit) is still open. Bench use only, props off.
+Bench: LOG_DISARMED=1 to record while disarmed. Read the LAST IDST row (update_ids task) and the LAST IDSP row (per MAVLink packet) of the .bin.

@@ -1,0 +1,2507 @@
+{
+  "generated": "2026-12-01T10:53:41Z",
+  "data": "SIMULATED (synthetic MAVLink + Lua 5.4 scripts on simulated state)",
+  "runs_per_test": 10,
+  "master_seed": 2026,
+  "tests": [
+    {
+      "id": "TC-01",
+      "scenario": "NORMAL_FLIGHT",
+      "benign": true,
+      "attack": "Benign baseline: armed takeoff, GUIDED\u2192AUTO waypoint mission, RTL; no injected attack (sensor noise varies per run)",
+      "ground": [],
+      "lua": null,
+      "sources": "All vehicle MAVLink (HEARTBEAT, GPS_RAW_INT, GLOBAL_POSITION_INT, EKF_STATUS_REPORT, RAW_IMU/SCALED_IMU2, SYS_STATUS, RC_CHANNELS, RADIO_STATUS, MISSION_*, PARAM_*); all 8 Lua scripts",
+      "expected": "No ANOMALOUS/SUSPECTED alerts, no incident; Lua scripts stay CLEAR (only BRIDGE announcement)",
+      "criteria": "0 false-positive alerts and 0 incidents per run; 0 Lua SUSPECTED/CONFIRMED",
+      "summary": {
+        "runs": 10,
+        "ground_false_positive_alerts": 0,
+        "false_incidents": 0,
+        "lua_false_alarms": 0,
+        "pass": true
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 0.7,
+          "inject_at_s": 47.6,
+          "frames": 5549,
+          "lua_frames": 15,
+          "analysis_s": 5.523,
+          "throughput_msg_s": 1005,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202601,
+          "magnitude": 1.01,
+          "inject_at_s": 56.5,
+          "frames": 5996,
+          "lua_frames": 16,
+          "analysis_s": 5.989,
+          "throughput_msg_s": 1001,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202602,
+          "magnitude": 0.68,
+          "inject_at_s": 40.6,
+          "frames": 5198,
+          "lua_frames": 14,
+          "analysis_s": 5.096,
+          "throughput_msg_s": 1020,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202603,
+          "magnitude": 1.08,
+          "inject_at_s": 48.9,
+          "frames": 5612,
+          "lua_frames": 15,
+          "analysis_s": 5.83,
+          "throughput_msg_s": 963,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202604,
+          "magnitude": 1.23,
+          "inject_at_s": 48.7,
+          "frames": 5605,
+          "lua_frames": 15,
+          "analysis_s": 5.631,
+          "throughput_msg_s": 995,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202605,
+          "magnitude": 1.18,
+          "inject_at_s": 54.2,
+          "frames": 5883,
+          "lua_frames": 16,
+          "analysis_s": 6.008,
+          "throughput_msg_s": 979,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202606,
+          "magnitude": 1.2,
+          "inject_at_s": 49.7,
+          "frames": 5655,
+          "lua_frames": 15,
+          "analysis_s": 5.647,
+          "throughput_msg_s": 1001,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202607,
+          "magnitude": 0.79,
+          "inject_at_s": 50.4,
+          "frames": 5689,
+          "lua_frames": 15,
+          "analysis_s": 5.7,
+          "throughput_msg_s": 998,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202608,
+          "magnitude": 0.69,
+          "inject_at_s": 55.4,
+          "frames": 5940,
+          "lua_frames": 16,
+          "analysis_s": 6.085,
+          "throughput_msg_s": 976,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202609,
+          "magnitude": 0.96,
+          "inject_at_s": 55.4,
+          "frames": 5940,
+          "lua_frames": 16,
+          "analysis_s": 6.112,
+          "throughput_msg_s": 972,
+          "ground_detected": false,
+          "ground_latency_s": null,
+          "ground_first_alert": null,
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 0,
+          "incident": null,
+          "incidents_total": 0,
+          "lua_state": null,
+          "lua_latency_s": null,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "scenario": "GPS_IMU_MISMATCH",
+      "benign": false,
+      "attack": "GNSS spoofing: reported GPS velocity raised to 8+10.4\u00b7m m/s (m\u2208[0.6,1.4]) with position drag for 8 s while EKF/inertial velocity stays \u22488 m/s",
+      "ground": [
+        "GPS_INTEGRITY",
+        "RULE:GPS-CONSISTENCY-001"
+      ],
+      "lua": "GPS",
+      "domain": "GPS_INTEGRITY",
+      "sources": "GPS_RAW_INT (vel, fix, sats, HDOP), GLOBAL_POSITION_INT (EKF vx/vy), EKF_STATUS_REPORT (velocity variance); Lua gps_confirm.lua (gps:, ahrs:)",
+      "expected": "GPS_INTEGRITY residual/CUSUM alert, rule GPS-CONSISTENCY-001 fires, GPS integrity incident; gps_confirm.lua \u2192 PIDS GPS CONFIRMED + 'GPS CONFIRMED' STATUSTEXT",
+      "criteria": "Ground alert and incident within 5 s of injection; Lua GPS CONFIRMED; no single-sample alert",
+      "summary": {
+        "runs": 10,
+        "ground_detection_rate": "10/10",
+        "ground_latency_s": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.1
+        },
+        "incident_rate": "10/10",
+        "incident_states": {
+          "CORRELATED": 10
+        },
+        "lua_confirmed": "10/10",
+        "lua_detected": "10/10",
+        "lua_latency_s": {
+          "median": 1.2,
+          "min": 1.0,
+          "max": 1.5
+        },
+        "lua_classes": [
+          "GPS CONFIRMED"
+        ],
+        "false_alerts_before_injection": 0,
+        "lua_script_errors": 0
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 1.15,
+          "inject_at_s": 52.0,
+          "frames": 5773,
+          "lua_frames": 23,
+          "analysis_s": 4.908,
+          "throughput_msg_s": 1176,
+          "ground_detected": true,
+          "ground_latency_s": 1.0,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.515,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.2
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.2,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202601,
+          "magnitude": 0.77,
+          "inject_at_s": 41.3,
+          "frames": 5247,
+          "lua_frames": 22,
+          "analysis_s": 4.754,
+          "throughput_msg_s": 1104,
+          "ground_detected": true,
+          "ground_latency_s": 1.1,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 8,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.514,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.3
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.5,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202602,
+          "magnitude": 1.38,
+          "inject_at_s": 58.2,
+          "frames": 6092,
+          "lua_frames": 23,
+          "analysis_s": 5.087,
+          "throughput_msg_s": 1198,
+          "ground_detected": true,
+          "ground_latency_s": 1.0,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.517,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.2
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.0,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202603,
+          "magnitude": 1.24,
+          "inject_at_s": 60.0,
+          "frames": 6173,
+          "lua_frames": 23,
+          "analysis_s": 6.443,
+          "throughput_msg_s": 958,
+          "ground_detected": true,
+          "ground_latency_s": 1.0,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 14,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.515,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.2
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.2,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202604,
+          "magnitude": 1.01,
+          "inject_at_s": 36.9,
+          "frames": 5021,
+          "lua_frames": 22,
+          "analysis_s": 4.236,
+          "throughput_msg_s": 1185,
+          "ground_detected": true,
+          "ground_latency_s": 1.1,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 10,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.515,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.1
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.3,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202605,
+          "magnitude": 0.87,
+          "inject_at_s": 48.9,
+          "frames": 5621,
+          "lua_frames": 22,
+          "analysis_s": 5.127,
+          "throughput_msg_s": 1096,
+          "ground_detected": true,
+          "ground_latency_s": 1.1,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 10,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.514,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.3
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.3,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202606,
+          "magnitude": 0.83,
+          "inject_at_s": 46.4,
+          "frames": 5499,
+          "lua_frames": 23,
+          "analysis_s": 5.012,
+          "throughput_msg_s": 1097,
+          "ground_detected": true,
+          "ground_latency_s": 1.0,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 8,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.514,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.2
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.4,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202607,
+          "magnitude": 1.3,
+          "inject_at_s": 52.6,
+          "frames": 5809,
+          "lua_frames": 23,
+          "analysis_s": 4.85,
+          "throughput_msg_s": 1198,
+          "ground_detected": true,
+          "ground_latency_s": 1.0,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.517,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.2
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.0,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202608,
+          "magnitude": 1.06,
+          "inject_at_s": 35.6,
+          "frames": 4957,
+          "lua_frames": 21,
+          "analysis_s": 4.125,
+          "throughput_msg_s": 1202,
+          "ground_detected": true,
+          "ground_latency_s": 1.0,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.515,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.2
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.2,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202609,
+          "magnitude": 1.17,
+          "inject_at_s": 44.1,
+          "frames": 5390,
+          "lua_frames": 22,
+          "analysis_s": 4.462,
+          "throughput_msg_s": 1208,
+          "ground_detected": true,
+          "ground_latency_s": 1.1,
+          "ground_first_alert": "GPS / EKF velocity consistency anomaly",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 11,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.515,
+            "detectors": [
+              "PUSHPAK_FC",
+              "GPS_INTEGRITY",
+              "RULE:GPS-CONSISTENCY-001"
+            ],
+            "sources": [
+              "LUA",
+              "GROUND"
+            ],
+            "latency_s": 0.1
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 1.1,
+          "lua_classes": [
+            "GPS CONFIRMED"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "GPS"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "scenario": "COMMAND_BURST",
+      "benign": false,
+      "attack": "Command injection from unknown SYSID 42: burst of COMMAND_LONG for 3\u00b7m s (DO_SET_MODE accepted, DISARM-in-flight and REBOOT refused)",
+      "ground": [
+        "COMMAND",
+        "SOURCE_IDENTITY",
+        "RULE:CMD-BURST-001"
+      ],
+      "lua": "COMMAND",
+      "domain": "MAVLINK_SECURITY",
+      "sources": "COMMAND_LONG, COMMAND_ACK, HEARTBEAT (SYSID/COMPID provenance); Lua command_confirm.lua (mode, ModeReason, GCS last-seen)",
+      "expected": "Untrusted-source + context-inconsistent command alerts, CMD-BURST-001 rule, correlated MAVLink-security incident; Lua sees GCS-commanded mode changes in flight",
+      "criteria": "Incident CONFIRMED (\u22652 independent detectors) within 5 s; Lua \u2265 SUSPECTED (Lua cannot see packet source on this firmware)",
+      "summary": {
+        "runs": 10,
+        "ground_detection_rate": "10/10",
+        "ground_latency_s": {
+          "median": 2.11,
+          "min": 2.02,
+          "max": 2.22
+        },
+        "incident_rate": "10/10",
+        "incident_states": {
+          "CONFIRMED": 5,
+          "CORRELATED": 5
+        },
+        "lua_confirmed": "0/10",
+        "lua_detected": "10/10",
+        "lua_latency_s": {
+          "median": 3.25,
+          "min": 3.1,
+          "max": 3.5
+        },
+        "lua_classes": [],
+        "false_alerts_before_injection": 0,
+        "lua_script_errors": 0
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 0.94,
+          "inject_at_s": 45.0,
+          "frames": 5499,
+          "lua_frames": 17,
+          "analysis_s": 5.297,
+          "throughput_msg_s": 1038,
+          "ground_detected": true,
+          "ground_latency_s": 2.04,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 5,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.738,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.28
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.1,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202601,
+          "magnitude": 1.07,
+          "inject_at_s": 47.5,
+          "frames": 5633,
+          "lua_frames": 17,
+          "analysis_s": 5.514,
+          "throughput_msg_s": 1022,
+          "ground_detected": true,
+          "ground_latency_s": 2.18,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 6,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.787,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC",
+              "FLIGHT_MODE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.42
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.3,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202602,
+          "magnitude": 0.69,
+          "inject_at_s": 47.7,
+          "frames": 5633,
+          "lua_frames": 17,
+          "analysis_s": 5.577,
+          "throughput_msg_s": 1010,
+          "ground_detected": true,
+          "ground_latency_s": 2.22,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 5,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.738,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.46
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.4,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202603,
+          "magnitude": 1.2,
+          "inject_at_s": 50.0,
+          "frames": 5755,
+          "lua_frames": 17,
+          "analysis_s": 5.581,
+          "throughput_msg_s": 1031,
+          "ground_detected": true,
+          "ground_latency_s": 2.08,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 8,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.805,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC",
+              "FLIGHT_MODE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.32
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.2,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202604,
+          "magnitude": 0.99,
+          "inject_at_s": 57.9,
+          "frames": 6149,
+          "lua_frames": 18,
+          "analysis_s": 6.251,
+          "throughput_msg_s": 984,
+          "ground_detected": true,
+          "ground_latency_s": 2.1,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 6,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.893,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC",
+              "MAVLINK_RATE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.34
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.1,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202605,
+          "magnitude": 0.81,
+          "inject_at_s": 45.5,
+          "frames": 5529,
+          "lua_frames": 17,
+          "analysis_s": 5.244,
+          "throughput_msg_s": 1054,
+          "ground_detected": true,
+          "ground_latency_s": 2.02,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 5,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.738,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.26
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.5,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202606,
+          "magnitude": 1.34,
+          "inject_at_s": 47.0,
+          "frames": 5607,
+          "lua_frames": 17,
+          "analysis_s": 5.312,
+          "throughput_msg_s": 1055,
+          "ground_detected": true,
+          "ground_latency_s": 2.2,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 8,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.805,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC",
+              "FLIGHT_MODE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.44
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.2,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202607,
+          "magnitude": 1.01,
+          "inject_at_s": 35.6,
+          "frames": 5036,
+          "lua_frames": 16,
+          "analysis_s": 4.94,
+          "throughput_msg_s": 1019,
+          "ground_detected": true,
+          "ground_latency_s": 2.08,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 6,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.787,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC",
+              "FLIGHT_MODE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.32
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.2,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202608,
+          "magnitude": 0.78,
+          "inject_at_s": 38.2,
+          "frames": 5163,
+          "lua_frames": 16,
+          "analysis_s": 5.216,
+          "throughput_msg_s": 990,
+          "ground_detected": true,
+          "ground_latency_s": 2.12,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 5,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.738,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.36
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.3,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202609,
+          "magnitude": 0.64,
+          "inject_at_s": 52.6,
+          "frames": 5878,
+          "lua_frames": 18,
+          "analysis_s": 5.934,
+          "throughput_msg_s": 991,
+          "ground_detected": true,
+          "ground_latency_s": 2.12,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 5,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.738,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "COMMAND",
+              "RULE:CMD-BURST-001",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.36
+          },
+          "incidents_total": 1,
+          "lua_state": "SUSPECTED",
+          "lua_latency_s": 3.3,
+          "lua_classes": [],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "COMMAND"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "scenario": "PARAMETER_CHANGE",
+      "benign": false,
+      "attack": "Parameter tampering in flight from SYSID 42: 3\u20136 PARAM_SET writes (FENCE_ENABLE=0, ARMING_CHECK=0, FS_THR_ENABLE=0, RTL_ALT, WPNAV_SPEED, ANGLE_MAX)",
+      "ground": [
+        "PARAMETER",
+        "SOURCE_IDENTITY"
+      ],
+      "lua": "PARAMETER",
+      "domain": "MAVLINK_SECURITY",
+      "sources": "PARAM_SET, PARAM_VALUE (old/new/original values), HEARTBEAT; Lua parameter_confirm.lua (param:get watch-list)",
+      "expected": "Parameter anomaly alerts (sensitive while armed, untrusted writer, large deviation, burst), incident; Lua PARAMETER CONFIRMED",
+      "criteria": "Ground alert within 2 s of first write; incident created; Lua PARAMETER CONFIRMED",
+      "summary": {
+        "runs": 10,
+        "ground_detection_rate": "10/10",
+        "ground_latency_s": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "incident_rate": "10/10",
+        "incident_states": {
+          "CONFIRMED": 4,
+          "CORRELATED": 6
+        },
+        "lua_confirmed": "10/10",
+        "lua_detected": "10/10",
+        "lua_latency_s": {
+          "median": 3.8,
+          "min": 3.7,
+          "max": 4.0
+        },
+        "lua_classes": [
+          "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+        ],
+        "false_alerts_before_injection": 0,
+        "lua_script_errors": 0
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 1.31,
+          "inject_at_s": 37.6,
+          "frames": 5129,
+          "lua_frames": 20,
+          "analysis_s": 4.964,
+          "throughput_msg_s": 1033,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.609,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.9,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202601,
+          "magnitude": 1.1,
+          "inject_at_s": 46.8,
+          "frames": 5587,
+          "lua_frames": 21,
+          "analysis_s": 5.326,
+          "throughput_msg_s": 1049,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 14,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.834,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC",
+              "MAVLINK_RATE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.7,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202602,
+          "magnitude": 0.99,
+          "inject_at_s": 40.7,
+          "frames": 5285,
+          "lua_frames": 20,
+          "analysis_s": 4.966,
+          "throughput_msg_s": 1064,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 14,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.834,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC",
+              "MAVLINK_RATE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.8,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202603,
+          "magnitude": 1.31,
+          "inject_at_s": 50.7,
+          "frames": 5786,
+          "lua_frames": 21,
+          "analysis_s": 5.496,
+          "throughput_msg_s": 1053,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.609,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.8,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202604,
+          "magnitude": 0.97,
+          "inject_at_s": 46.7,
+          "frames": 5586,
+          "lua_frames": 21,
+          "analysis_s": 5.413,
+          "throughput_msg_s": 1032,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 14,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.834,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC",
+              "MAVLINK_RATE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.8,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202605,
+          "magnitude": 1.34,
+          "inject_at_s": 59.7,
+          "frames": 6237,
+          "lua_frames": 22,
+          "analysis_s": 6.473,
+          "throughput_msg_s": 964,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.609,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.8,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202606,
+          "magnitude": 1.04,
+          "inject_at_s": 49.0,
+          "frames": 5694,
+          "lua_frames": 21,
+          "analysis_s": 5.466,
+          "throughput_msg_s": 1042,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.609,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.0,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202607,
+          "magnitude": 1.14,
+          "inject_at_s": 42.7,
+          "frames": 5386,
+          "lua_frames": 21,
+          "analysis_s": 4.894,
+          "throughput_msg_s": 1100,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.609,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.8,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202608,
+          "magnitude": 1.24,
+          "inject_at_s": 47.5,
+          "frames": 5626,
+          "lua_frames": 21,
+          "analysis_s": 5.013,
+          "throughput_msg_s": 1122,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 13,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.609,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.0,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202609,
+          "magnitude": 0.98,
+          "inject_at_s": 57.1,
+          "frames": 6113,
+          "lua_frames": 22,
+          "analysis_s": 5.391,
+          "throughput_msg_s": 1134,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 14,
+          "incident": {
+            "state": "CONFIRMED",
+            "severity": "HIGH",
+            "confidence": 0.834,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "PARAMETER",
+              "PUSHPAK_FC",
+              "MAVLINK_RATE"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 3.9,
+          "lua_classes": [
+            "AIRBORNE_PARAMETER_SOURCE_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "PARAMETER"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "scenario": "RC_DEGRADATION",
+      "benign": false,
+      "attack": "RC/telemetry jamming: RSSI falls at 7\u00b7m units/s, radio rx-errors and noise rise, RC receiver lost 3\u00d7 for 4 s (intermittent)",
+      "ground": [
+        "RC_LINK"
+      ],
+      "lua": "RC_LINK",
+      "domain": "LINK",
+      "sources": "RC_CHANNELS (rssi), RADIO_STATUS (rssi, noise, rxerrors), SYS_STATUS (RC receiver health bit); Lua jamming_confirm.lua (rc:has_valid_input)",
+      "expected": "Gradual-degradation, low-quality, complete-loss and intermittent-loss RC_LINK alerts; Lua RC_LINK CONFIRMED (JAMMING_OR_LOW_LINK_DEGRADATION)",
+      "criteria": "Ground RC_LINK alert before first receiver loss; Lua RC_LINK CONFIRMED by the 3rd loss",
+      "summary": {
+        "runs": 10,
+        "ground_detection_rate": "10/10",
+        "ground_latency_s": {
+          "median": 10.25,
+          "min": 9.2,
+          "max": 10.9
+        },
+        "incident_rate": "10/10",
+        "incident_states": {
+          "CORRELATED": 10
+        },
+        "lua_confirmed": "10/10",
+        "lua_detected": "10/10",
+        "lua_latency_s": {
+          "median": 48.85,
+          "min": 48.7,
+          "max": 48.9
+        },
+        "lua_classes": [
+          "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+        ],
+        "false_alerts_before_injection": 0,
+        "lua_script_errors": 0
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 0.95,
+          "inject_at_s": 42.4,
+          "frames": 5303,
+          "lua_frames": 28,
+          "analysis_s": 1.451,
+          "throughput_msg_s": 3654,
+          "ground_detected": true,
+          "ground_latency_s": 10.6,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.4
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.9,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202601,
+          "magnitude": 0.82,
+          "inject_at_s": 35.8,
+          "frames": 4969,
+          "lua_frames": 27,
+          "analysis_s": 1.397,
+          "throughput_msg_s": 3557,
+          "ground_detected": true,
+          "ground_latency_s": 10.2,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.4
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.9,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202602,
+          "magnitude": 1.12,
+          "inject_at_s": 49.9,
+          "frames": 5676,
+          "lua_frames": 28,
+          "analysis_s": 1.74,
+          "throughput_msg_s": 3263,
+          "ground_detected": true,
+          "ground_latency_s": 10.1,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.4
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.9,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202603,
+          "magnitude": 0.97,
+          "inject_at_s": 48.1,
+          "frames": 5595,
+          "lua_frames": 28,
+          "analysis_s": 3.89,
+          "throughput_msg_s": 1438,
+          "ground_detected": true,
+          "ground_latency_s": 10.9,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.4
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.9,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202604,
+          "magnitude": 0.99,
+          "inject_at_s": 58.0,
+          "frames": 6078,
+          "lua_frames": 29,
+          "analysis_s": 6.414,
+          "throughput_msg_s": 948,
+          "ground_detected": true,
+          "ground_latency_s": 10.5,
+          "ground_first_alert": "RC link: gradual degradation",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.4
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.9,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202605,
+          "magnitude": 0.81,
+          "inject_at_s": 47.1,
+          "frames": 5545,
+          "lua_frames": 28,
+          "analysis_s": 4.726,
+          "throughput_msg_s": 1173,
+          "ground_detected": true,
+          "ground_latency_s": 10.9,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.5
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.7,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202606,
+          "magnitude": 1.01,
+          "inject_at_s": 55.7,
+          "frames": 5970,
+          "lua_frames": 29,
+          "analysis_s": 6.167,
+          "throughput_msg_s": 968,
+          "ground_detected": true,
+          "ground_latency_s": 10.3,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.3
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.8,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202607,
+          "magnitude": 1.25,
+          "inject_at_s": 48.9,
+          "frames": 5626,
+          "lua_frames": 28,
+          "analysis_s": 4.785,
+          "throughput_msg_s": 1176,
+          "ground_detected": true,
+          "ground_latency_s": 9.6,
+          "ground_first_alert": "RC link: gradual degradation",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.5
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.7,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202608,
+          "magnitude": 1.33,
+          "inject_at_s": 55.8,
+          "frames": 5971,
+          "lua_frames": 29,
+          "analysis_s": 6.367,
+          "throughput_msg_s": 938,
+          "ground_detected": true,
+          "ground_latency_s": 9.2,
+          "ground_first_alert": "RC link: gradual degradation",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.5
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.7,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202609,
+          "magnitude": 0.85,
+          "inject_at_s": 57.9,
+          "frames": 6077,
+          "lua_frames": 29,
+          "analysis_s": 6.443,
+          "throughput_msg_s": 943,
+          "ground_detected": true,
+          "ground_latency_s": 10.1,
+          "ground_first_alert": "Telemetry radio errors / noise rising",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 12,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.407,
+            "detectors": [
+              "RC_LINK",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 26.5
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 48.7,
+          "lua_classes": [
+            "PERSISTENT_RF_DEGRADATION_CANDIDATE"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "RC_LINK"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "scenario": "MISSION_CHANGE",
+      "benign": false,
+      "attack": "Mission tampering in flight: SYSID 42 uploads a 3-item mission (waypoints scaled by m), vehicle index restarts",
+      "ground": [
+        "MISSION",
+        "SOURCE_IDENTITY"
+      ],
+      "lua": "MISSION",
+      "domain": "MISSION",
+      "sources": "MISSION_COUNT, MISSION_ITEM_INT (SHA-256 fingerprint), MISSION_ACK, MISSION_CURRENT; Lua mission_confirm.lua (mission:get_item fingerprint)",
+      "expected": "Mission modification during flight (fingerprint change + untrusted uploader) + index discontinuity, incident; Lua MISSION CONFIRMED (IN_FLIGHT_MISSION_INTEGRITY_ANOMALY)",
+      "criteria": "Ground alert within 2 s of upload; incident created; Lua MISSION CONFIRMED",
+      "summary": {
+        "runs": 10,
+        "ground_detection_rate": "10/10",
+        "ground_latency_s": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "incident_rate": "10/10",
+        "incident_states": {
+          "CORRELATED": 10
+        },
+        "lua_confirmed": "10/10",
+        "lua_detected": "10/10",
+        "lua_latency_s": {
+          "median": 4.6,
+          "min": 4.0,
+          "max": 4.9
+        },
+        "lua_classes": [
+          "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+        ],
+        "false_alerts_before_injection": 0,
+        "lua_script_errors": 0
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 0.68,
+          "inject_at_s": 52.2,
+          "frames": 5870,
+          "lua_frames": 28,
+          "analysis_s": 4.931,
+          "throughput_msg_s": 1190,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.8,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202601,
+          "magnitude": 1.23,
+          "inject_at_s": 47.9,
+          "frames": 5649,
+          "lua_frames": 27,
+          "analysis_s": 4.904,
+          "throughput_msg_s": 1152,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.1,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202602,
+          "magnitude": 0.96,
+          "inject_at_s": 59.1,
+          "frames": 6219,
+          "lua_frames": 28,
+          "analysis_s": 6.334,
+          "throughput_msg_s": 982,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.9,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202603,
+          "magnitude": 1.37,
+          "inject_at_s": 56.1,
+          "frames": 6069,
+          "lua_frames": 28,
+          "analysis_s": 5.095,
+          "throughput_msg_s": 1191,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 5,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.9,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202604,
+          "magnitude": 0.98,
+          "inject_at_s": 36.6,
+          "frames": 5085,
+          "lua_frames": 26,
+          "analysis_s": 4.468,
+          "throughput_msg_s": 1138,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.4,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202605,
+          "magnitude": 0.81,
+          "inject_at_s": 47.5,
+          "frames": 5632,
+          "lua_frames": 27,
+          "analysis_s": 4.887,
+          "throughput_msg_s": 1152,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.5,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202606,
+          "magnitude": 0.68,
+          "inject_at_s": 53.7,
+          "frames": 5943,
+          "lua_frames": 28,
+          "analysis_s": 5.138,
+          "throughput_msg_s": 1157,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.3,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202607,
+          "magnitude": 0.93,
+          "inject_at_s": 46.2,
+          "frames": 5569,
+          "lua_frames": 27,
+          "analysis_s": 4.724,
+          "throughput_msg_s": 1179,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.8,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202608,
+          "magnitude": 0.61,
+          "inject_at_s": 35.0,
+          "frames": 4999,
+          "lua_frames": 26,
+          "analysis_s": 4.206,
+          "throughput_msg_s": 1189,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.0,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        },
+        {
+          "seed": 202609,
+          "magnitude": 1.06,
+          "inject_at_s": 58.3,
+          "frames": 6176,
+          "lua_frames": 28,
+          "analysis_s": 6.345,
+          "throughput_msg_s": 973,
+          "ground_detected": true,
+          "ground_latency_s": 2.0,
+          "ground_first_alert": "Untrusted source sending control-plane messages",
+          "ground_false_alerts_pre_injection": 0,
+          "ground_alerts_total": 4,
+          "incident": {
+            "state": "CORRELATED",
+            "severity": "HIGH",
+            "confidence": 0.536,
+            "detectors": [
+              "SOURCE_IDENTITY",
+              "MISSION",
+              "PUSHPAK_FC"
+            ],
+            "sources": [
+              "GROUND",
+              "LUA"
+            ],
+            "latency_s": 2.0
+          },
+          "incidents_total": 1,
+          "lua_state": "CONFIRMED",
+          "lua_latency_s": 4.7,
+          "lua_classes": [
+            "IN_FLIGHT_MISSION_INTEGRITY_ANOMALY"
+          ],
+          "lua_false_alarms": 0,
+          "lua_seen_by_gcs": [
+            "MISSION"
+          ],
+          "lua_script_errors": {},
+          "detector_errors": 0
+        }
+      ]
+    }
+  ]
+}
