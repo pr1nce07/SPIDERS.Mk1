@@ -47,19 +47,21 @@ ids:
     MAVLINK_SEQUENCE:
       enabled: true
       severity: MEDIUM
-      loss_ratio_threshold: 0.10
+      loss_ratio_threshold: 0.20   # 57600-baud telemetry radio: 11-13 % loss in a normal flight (LIVE-20261212-045245-656f)
       min_window_packets: 50
       window_s: 10
       duplicate_window_s: 2.0
       reorder_tolerance: 16
+      resync_after_s: 5            # a source silent this long restarts sequence tracking (8-bit counter)
     SOURCE_IDENTITY: {enabled: true, severity: MEDIUM, baseline_seconds: 20}
     MAVLINK_RATE:
       enabled: true
       severity: LOW
       burst_factor: 4.0
       min_baseline_hz: 0.5
+      burst_floor_hz: {STATUSTEXT: 12}   # ids_gcs_bridge.lua re-announces itself with 6-8 lines every 60 s
       baseline_seconds: 30
-      cusum_k: 0.5
+      cusum_k: 1.5                 # input is |z| (mean 0.8 for pure noise), so k must be above that
       cusum_h: 8.0
     MAVLINK_SIGNING: {enabled: true, severity: HIGH}
     COMMAND:
@@ -75,6 +77,7 @@ ids:
       burst_count: 5
       burst_window_s: 10
       large_deviation_ratio: 0.5
+      counter_prefixes: ["STAT_"]   # firmware counters (STAT_RUNTIME etc.) that change on their own; not treated as changes
       sensitive_prefixes: ["ARMING_", "FENCE_", "FS_", "BATT_FS", "GPS_TYPE", "SYSID_", "SERIAL", "BRD_SAFETY", "EK3_SRC", "SCR_", "MAV_", "RC_OPTIONS", "DISARM_DELAY", "RTL_", "WPNAV_", "ANGLE_MAX", "LOG_"]
     RC_LINK:
       enabled: true
@@ -89,7 +92,9 @@ ids:
       accel_residual_mg: 350
       gyro_residual_mrads: 150
       baro_gps_alt_residual_m: 25
-      persistence_s: 2.0
+      persistence_s: 3.0
+      max_pair_skew_ms: 50         # only compare IMU samples taken at the same time
+      ground_settle_s: 15
     MISSION: {enabled: true, severity: HIGH, index_jump: 3}
     OFFBOARD:
       enabled: true
@@ -104,6 +109,7 @@ ids:
       voltage_step_v: 1.2
       current_step_a: 15
       remaining_jump_pct: 15
+      min_pack_voltage_v: 3.0      # never reached in a session = no battery monitor fitted, detector idle
     FLIGHT_MODE: {enabled: true, severity: LOW, flap_count: 4, flap_window_s: 10}
     SENSOR_HEALTH: {enabled: true, severity: MEDIUM, persistence_s: 2.0}
     GPS_INTEGRITY:
@@ -122,7 +128,13 @@ ids:
       min_sats: 6
       max_hdop: 2.5
       persistence_s: 3.0
-    PUSHPAK_FC: {enabled: true, severity: HIGH}
+      ground_settle_s: 15          # disarmed: ignore jumps/residuals until the fix has met min_sats/max_hdop this long
+    PUSHPAK_FC:
+      enabled: true
+      severity: HIGH
+      gcs_silence_expected: true   # this GCS never transmits; set false if another GCS should be heard by the vehicle
+      event_gap_min_missing: 5     # FC_EVENT lines missed per 10 s SYNC before it is reported
+      ground_settle_s: 15
     ML_BASELINE:
       enabled: true
       severity: LOW
@@ -173,3 +185,9 @@ simulation:
   home_lon: 77.5946
   home_alt_m: 920
   rate_scale: 1.0
+
+firmware_builder:
+  # Builds ArduPilot + PUSHPAK IDS images (firmware/builder/fwbuild.py). It never flashes or contacts a vehicle.
+  wsl_distro: "Ubuntu-24.04"     # Windows only: the WSL distro that has the ArduPilot toolchain
+  tree: "~/spiders-fwbuild/ardupilot"
+  mirror: null                   # local ArduPilot checkout for an offline first clone, e.g. /root/ardupilot-471

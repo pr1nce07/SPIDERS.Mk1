@@ -1,0 +1,75 @@
+--- a/libraries/AP_IDS/ParameterDetector.h
++++ b/libraries/AP_IDS/ParameterDetector.h
+@@ -46,6 +46,12 @@
+     void reset();
+     Result observe(const Observation &observation);
+ 
++    // Start a track from a value known by other means (the parameter's current value),
++    // so the next observe() of this parameter is compared against it. Does nothing if
++    // the parameter is already tracked. Returns true if a track was created.
++    bool seed(uint32_t parameter_id, float value, uint8_t source_sysid, uint8_t source_compid,
++              uint32_t timestamp_ms);
++
+     const Result &result() const { return _result; }
+ 
+ private:
+--- a/libraries/AP_IDS/ParameterDetector.cpp
++++ b/libraries/AP_IDS/ParameterDetector.cpp
+@@ -101,6 +101,24 @@
+     return oldest;
+ }
+ 
++bool ParameterDetector::seed(uint32_t parameter_id, float value, uint8_t source_sysid,
++                             uint8_t source_compid, uint32_t timestamp_ms)
++{
++    if (find_track(parameter_id) != nullptr) {
++        return false;
++    }
++    Track *track = allocate_track(parameter_id);
++    track->mean = value;
++    track->variance = 0.0f;
++    track->ewma = value;
++    track->cusum = 0.0f;
++    track->count = 1U;
++    track->last_timestamp_ms = timestamp_ms;
++    track->last_source_sysid = source_sysid;
++    track->last_source_compid = source_compid;
++    return true;
++}
++
+ ParameterDetector::Result ParameterDetector::observe(const Observation &observation)
+ {
+     Result result = _result;
+--- a/libraries/AP_IDS/AP_IDS_Adapters.cpp
++++ b/libraries/AP_IDS/AP_IDS_Adapters.cpp
+@@ -27,6 +27,7 @@
+     * A setpoint sender is "expected" only if it is the configured GCS
+       (MAV_GCS_SYSID); a companion computer on another SYSID is reported.
+ */
++#include <AP_Param/AP_Param.h>
+ #include "AP_IDS.h"
+ 
+ #if AP_IDS_ENABLED
+@@ -332,6 +333,22 @@
+         if (trusted && !sensitive) {
+             break;
+         }
++        // The detector only learns values from PARAM_SET, and the first observation of a
++        // parameter just opens its track, so before this an untrusted sender could write every
++        // sensitive parameter once and never be scored (firmware attack lab FW-TC-06). This
++        // hook runs before the write is applied, so AP_Param still holds the current value:
++        // seed the track from it, with no known writer, so this write is compared against it.
++        // Writes from the configured GCS keep their previous behaviour.
++        if (!trusted) {
++            char name[AP_MAX_NAME_SIZE + 1] {};
++            memcpy(name, ps.param_id, MIN(n, static_cast<size_t>(AP_MAX_NAME_SIZE)));
++            enum ap_var_type ptype;
++            AP_Param *vp = AP_Param::find(name, &ptype);
++            if (vp != nullptr) {
++                parameter_detector.seed(name_hash(ps.param_id, n), vp->cast_to_float(ptype), 0, 0, now_ms);
++            }
++        }
++
+         ParameterDetector::Observation pobs {};
+         pobs.parameter_id = name_hash(ps.param_id, n);
+         pobs.value = ps.param_value;

@@ -272,6 +272,8 @@ class Pipeline:
 
     def _timeline_type(self, r: DetectorResult) -> Optional[str]:
         if r.detector == "FLIGHT_MODE":
+            if r.title.startswith("CRASH"):
+                return "CRASH"
             return "ARM" if r.title == "Armed" else "DISARM" if r.title.startswith("Disarm") or "DISARM" in r.title else "MODE_CHANGE"
         if r.detector == "HEARTBEAT":
             return "LINK_LOSS" if "loss" in r.title.lower() else "LINK_RECOVERY" if r.kind == "recovery" else "LINK_DEGRADED"

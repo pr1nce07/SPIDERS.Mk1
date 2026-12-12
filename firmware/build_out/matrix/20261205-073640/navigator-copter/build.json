@@ -1,0 +1,57 @@
+{
+  "board": "navigator",
+  "vehicle": "copter",
+  "target": null,
+  "scripts": "embed",
+  "params": {
+    "SCR_ENABLE": "1"
+  },
+  "defines": [],
+  "flash_kb": null,
+  "scripting": true,
+  "warnings": [],
+  "extra_patches": [],
+  "overlays": [],
+  "built": "2026-12-05T08:29:18+00:00",
+  "embedded_scripts": [
+    "scripts/command_confirm.lua",
+    "scripts/gps_confirm.lua",
+    "scripts/ids_gcs_bridge.lua",
+    "scripts/imu_confirm.lua",
+    "scripts/jamming_confirm.lua",
+    "scripts/mavlink_confirm.lua",
+    "scripts/mission_confirm.lua",
+    "scripts/modules/ids_common.lua",
+    "scripts/offboard_confirm.lua",
+    "scripts/parameter_confirm.lua"
+  ],
+  "artifacts": [
+    {
+      "file": "arducopter",
+      "sha256": "6227457ab5b1ebd2dc55c45328540366b133cb81c0f7c51bd4e1affd2c588eab",
+      "bytes": 3045400
+    }
+  ],
+  "symbol_checks": {
+    "native AP_IDS": true,
+    "fw14 parameter seed": true,
+    "fw01 IDST timing": true,
+    "GNSS integrity engine": true,
+    "ids Lua binding": true
+  },
+  "size_summary": [
+    "Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)",
+    "bin/arducopter   1957174     83452    87136               2040626  Not Applicable  Not Applicable         "
+  ],
+  "base_commit": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+  "patches": [
+    "ardupilot_tracked_changes.patch",
+    "fw13_propagator_reset_stack.patch",
+    "fw01_idst_timing.patch",
+    "fw01b_idst_packet_timing.patch",
+    "fw14_param_seed.patch",
+    "fw14b_offboard_hijack.patch",
+    "gcc11plus_chibios_waddress.patch"
+  ],
+  "toolchain": "(selected by waf for this board)"
+}

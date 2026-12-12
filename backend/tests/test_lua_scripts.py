@@ -139,6 +139,20 @@ def test_mission_change_in_flight():
     assert s.confirmed("MISSION")
 
 
+def test_home_reset_at_arming_is_not_tampering():
+    # Regression (heli SITL, 2026-12-05): ArduPilot re-sets HOME (mission item 0) when it arms,
+    # and its altitude moved 584.09 -> 584.01 m. Hashing item 0 raised MISSION on a benign flight.
+    s = Script("mission_confirm.lua")
+    s.W.armed, s.W.flying = False, False
+    s.run(5)
+    s.W.armed, s.W.home_alt = True, 583.92     # arm: home re-set a few cm lower
+    s.run(5)
+    s.W.flying, s.W.home_alt = True, 583.5     # take off; home could also be re-set in flight
+    s.run(20)
+    assert not any(r["kind"] in ("LUA_CONFIRMATION", "PIDS") and r.get("detector") == "MISSION" and r.get("state") != "CLEAR"
+                   for r in s.parsed()), s.texts()
+
+
 def test_parameter_change_while_armed():
     s = Script("parameter_confirm.lua")
     s.run(3)
@@ -172,6 +186,34 @@ def test_offboard_divergence():
     s.run(3)
     s.run(12, lambda W: setattr(W, "target_off", W.target_off + 1))
     assert s.confirmed("OFFBOARD")
+
+
+def _offboard_lua_states(s):
+    return [r["state"] for r in s.parsed() if r["kind"] == "PIDS" and r["origin"] == "LUA" and r["detector"] == "OFFBOARD"]
+
+
+def test_offboard_hijack_gcs_silent_after_guided():
+    # Hijacker switches to GUIDED at once; the configured GCS is still "recent" at that moment
+    # and only goes silent afterwards (firmware attack lab FW-TC-10). Must reach SUSPECTED.
+    # The vehicle follows the hijacker's target (no kinematic divergence), as it did in SITL,
+    # so only the GCS-silence path can flag it.
+    s = Script("offboard_confirm.lua")
+    s.W.target_n, s.W.target_e = 0.0, 0.0
+    s.run(3, lambda W: setattr(W, "gcs_last", W.now))
+    s.W.reason, s.W.mode = 2, 4      # GUIDED by a GCS command, GCS heard < 1 s ago
+    s.run(8)                         # configured GCS now silent
+    assert "SUSPECTED" in _offboard_lua_states(s) or "CONFIRMED" in _offboard_lua_states(s)
+
+
+def test_offboard_trusted_guided_with_gcs_present_is_quiet():
+    # Operator flies GUIDED with the configured GCS connected; the vehicle holds its target
+    # (a vehicle that does not converge on its target is flagged by the KINEMATIC check).
+    s = Script("offboard_confirm.lua")
+    s.W.target_n, s.W.target_e = 0.0, 0.0
+    s.run(3, lambda W: setattr(W, "gcs_last", W.now))
+    s.W.reason, s.W.mode = 2, 4
+    s.run(20, lambda W: setattr(W, "gcs_last", W.now))
+    assert not any(st in ("SUSPECTED", "CONFIRMED") for st in _offboard_lua_states(s)), s.texts()
 
 
 def test_bridge_reports_native_events():

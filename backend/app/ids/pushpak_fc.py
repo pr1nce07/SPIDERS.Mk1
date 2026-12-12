@@ -34,6 +34,11 @@ class PushpakFCDetector(Detector):
 
     def __init__(self, cfg):
         super().__init__(cfg)
+        # This GCS never transmits, so the autopilot always sees its GCS go silent (set false if another GCS is expected).
+        self.gcs_silence_expected = bool(self.cfg.get("gcs_silence_expected", True))
+        self.settle_s = float(self.cfg.get("ground_settle_s", 15.0))
+        self.min_gap = int(self.cfg.get("event_gap_min_missing", 5))
+        self.crash_disarm_mono: Optional[float] = None
         self.fc: dict[str, dict] = {}
         self.lua: dict[str, dict] = {}
         self.lua_health: dict[str, dict] = {}
@@ -60,6 +65,8 @@ class PushpakFCDetector(Detector):
         if text is None:
             return []  # waiting for remaining chunks
         refs = self.chunk_idx.pop(key, [ev.idx])
+        if text.startswith("Crash: Disarming"):
+            self.crash_disarm_mono = ctx.mono
         rec = parse_statustext(text)
         if rec is None:
             return []
@@ -86,17 +93,25 @@ class PushpakFCDetector(Detector):
             if script:
                 self.lua_health[script] = {"status": "RUNNING", "last": ctx.t, "message": None}
             prev = self.lua.get(det)
-            lua_rec = dict(rec, **{"class": f"PIDS {rec['state']}", "script": script})
+            benign = self._benign_context(det, rec, ctx)
+            lua_rec = dict(rec, **{"class": f"PIDS {rec['state']}", "script": script, "benign_context": benign})
             if rec["state"] == "CLEAR":
                 if prev is not None and prev.get("state") not in (None, "CLEAR"):
                     self.lua[det] = lua_rec
                     ctx.lua_states[det] = lua_rec
                 return []
-            if prev is not None and prev.get("class", "").startswith("PUSHPAK") is False and prev.get("state") == rec["state"]:
+            if prev is not None and prev.get("class", "").startswith("PUSHPAK") is False and prev.get("state") == rec["state"] \
+                    and (benign or not prev.get("benign_context")):
                 self.lua[det] = dict(prev, confidence=rec["confidence"], t=ctx.t)
                 return []
             self.lua[det] = lua_rec
             ctx.lua_states[det] = lua_rec
+            if benign:
+                return [self.result(ctx, "OBSERVED", f"Lua {det} {rec['state']}: {benign[0]}", kind=benign[1], severity=benign[2],
+                                    ev=ev, refs=refs, source="LUA", domain=PUSHPAK_DOMAIN.get(det, "PUSHPAK"),
+                                    confidence=rec["confidence"], inputs=self._inputs(rec), method=f"Lua confirmation ({script})",
+                                    why=f"{script} reported {det} {rec['state']}, explained by: {benign[0]}.",
+                                    evidence=[f"original STATUSTEXT: {rec['original']}"])]
             return [self.result(ctx, "SUSPECTED" if rec["state"] == "SUSPECTED" else rec["state"] if rec["state"] == "CONFIRMED" else "ANOMALOUS",
                                 f"Lua {det} {rec['state']}", ev=ev, refs=refs, source="LUA", domain=PUSHPAK_DOMAIN.get(det, "PUSHPAK"),
                                 confidence=rec["confidence"], inputs=self._inputs(rec), method=f"Lua confirmation ({script})",
@@ -157,6 +172,20 @@ class PushpakFCDetector(Detector):
             return []
         self.unparsed += 1
         return []
+
+    def _benign_context(self, det: str, rec: dict, ctx) -> Optional[tuple[str, str, str]]:
+        """(reason, result kind, severity) when a Lua SUSPECTED has a known non-attack cause; CONFIRMED never has."""
+        if rec["state"] != "SUSPECTED":
+            return None
+        bits = set(rec["evidence"].get("bits", []))
+        if det == "MAVLINK" and self.gcs_silence_expected and bits <= {"RATE", "CONTEXT"}:
+            return "no GCS is transmitting to the vehicle (this GCS is receive-only)", "observation", "INFO"
+        if det == "GPS" and ctx.gnss_unusable_on_ground(self.settle_s):
+            return "disarmed with a poor GNSS fix", "observation", "INFO"
+        if det == "COMMAND" and bits == {"CONTEXT", "INTEGRITY"} and self.crash_disarm_mono is not None \
+                and ctx.mono - self.crash_disarm_mono < 3:
+            return "the autopilot's own crash check disarmed the vehicle", "observation", "INFO"  # FLIGHT_MODE raises the crash alert
+        return None
 
     def _dataflash(self, ev, ctx) -> list:
         """Onboard AP_IDS DataFlash records (firmware FW-03): same meaning as the PIDS STATUSTEXT, but durable."""
@@ -317,7 +346,7 @@ class PushpakFCDetector(Detector):
                                        severity="HIGH" if ctx.airborne else "MEDIUM", ev=ev, refs=refs, source="LUA",
                                        domain="PUSHPAK", method="bridge SYNC uptime", inputs={"uptime_s": rec["uptime_s"],
                                        "boot_epoch": d.boot_epoch}, why="SYNC uptime went backwards; event sequence numbering restarted."))
-            if r["new_missing"]:
+            if r["new_missing"] >= self.min_gap:  # fewer is ordinary radio loss; the total stays in the delivery status
                 out.append(self.result(ctx, "OBSERVED", f"PUSHPAK event delivery gap: {r['new_missing']} FC_EVENT line(s) missed",
                                        kind="health", severity="MEDIUM", ev=ev, refs=refs, source="LUA", domain="PUSHPAK",
                                        method="bridge SYNC count vs received", inputs=d.status(),

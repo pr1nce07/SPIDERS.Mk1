@@ -1,0 +1,18 @@
+pytest result, 17 Nov 2026 (host: Windows 11, Python 3.14.0 venv, pytest 9.1.1)
+Command: cd backend && PYTHONPATH=. python -m pytest -q -p no:cacheprovider -W ignore --tb=short -rfs
+Run in a scratch copy of the repository (backend, configs, firmware, scripts, release, validation, docs/validation).
+
+First full run (402 s): 181 passed, 2 failed, 2 skipped (185 collected).
+  Failed: tests/test_release.py::test_manifest_flags_missing_firmware_and_romfs_drift_then_signs_and_verifies
+          tests/test_release.py::test_sbom_lists_python_and_npm_components
+  Cause: the scratch copy did not contain frontend/package-lock.json, which test_release.py copies.
+         This is a test-environment omission, not a code failure.
+Re-run after copying frontend/package-lock.json and frontend/package.json into the scratch copy:
+  tests/test_release.py: 2 passed.
+
+Combined result: 183 passed, 2 skipped, 0 failed (185 collected).
+Skipped:
+  tests/test_lua_scripts.py:72           original ROMFS not present
+  tests/test_native_gnss_integrity.py:28 no C++ compiler found (set CXX)
+
+Note: README.md states "164 backend tests pass (1 skipped)"; the suite now collects 185 tests.

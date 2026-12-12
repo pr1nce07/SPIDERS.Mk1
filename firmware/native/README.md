@@ -8,7 +8,7 @@ It is **detect-only**. It never changes mode, arming, navigation, EKF or GNSS in
 
 | Path | What it is | Status |
 |---|---|---|
-| `AP_IDS/GNSSIntegrity/` | Portable numerical core: no ArduPilot includes, fixed memory, no heap | Host-tested (25 tests, 149 checks). Cross-compiles with `arm-none-eabi-g++ 10.2 -mcpu=cortex-m7 -mfpu=fpv5-d16 -Werror -Wdouble-promotion -fsingle-precision-constant` to about 15 KB of code. No `malloc`/`new`/`printf` references. |
+| `AP_IDS/GNSSIntegrity/` | Portable numerical core: no ArduPilot includes, fixed memory, no heap | Host-tested (30 tests, 250 checks), built with `-Wframe-larger-than=1300` (ArduPilot's own stack limit). Cross-compiles with `arm-none-eabi-g++ 10.2 -mcpu=cortex-m7 -mfpu=fpv5-d16 -Werror -Wdouble-promotion -fsingle-precision-constant` to about 15 KB of code. No `malloc`/`new`/`printf` references. |
 | `AP_IDS/AP_IDS_GNSSIntegrity.{h,cpp}` | ArduPilot adapter: sensor capture, seed policy, parameters, `IDSG`/`IDSR` logging | Compiles and runs in ArduCopter 4.7.1 (`dbe79216`) SITL; the full AP_IDS tree is in `../GNSSIntegrity_snapshot/`. That tree uses a flat include layout and builds the engine in (`AP_IDS_GNSSINT_ENABLED 1`, `EN` default 1) for development; this copy keeps the opt-in defaults. Behavioural `VERIFY` items below are still open. |
 | `tests/test_gnss_integrity.cpp` | Unit tests plus a kinematic simulator (IMU, GNSS with latency and spoofing, baro, magnetometer) | `tests/run_tests.sh`, or `pytest backend/tests/test_native_gnss_integrity.py` with `CXX` set |
 

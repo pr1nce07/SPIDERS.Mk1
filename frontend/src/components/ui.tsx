@@ -215,7 +215,7 @@ export function TraceView({ rows }: { rows: TraceRow[] | null | undefined }) {
 }
 
 const TL_TONE: Record<string, string> = {
-  INCIDENT: "crit", IDS_ALERT: "high", GPS_EVENT: "high", IMU_EVENT: "warn", LINK_LOSS: "crit", LINK_DEGRADED: "warn",
+  INCIDENT: "crit", CRASH: "crit", IDS_ALERT: "high", GPS_EVENT: "high", IMU_EVENT: "warn", LINK_LOSS: "crit", LINK_DEGRADED: "warn",
   SNAPSHOT: "info", ARM: "ok", DISARM: "ok", TAKEOFF: "ok", LAND: "ok", MODE_CHANGE: "info", COMMAND: "info",
   PARAMETER_CHANGE: "warn", MISSION_CHANGE: "warn", SESSION_START: "ok", SESSION_END: "ok", STATUSTEXT: "info", HEARTBEAT: "ok",
 };

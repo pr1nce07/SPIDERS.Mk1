@@ -1,0 +1,18 @@
+{
+  "id": "20261205-072829-c241",
+  "spec": {
+    "target": "cubeorange",
+    "vehicle": "copter",
+    "scripts": "auto",
+    "heap": 400000,
+    "params": {
+      "FRAME_CLASS": "2"
+    }
+  },
+  "user": "local-operator",
+  "started": "2026-12-05T07:28:29+00:00",
+  "finished": "2026-12-05T07:31:56+00:00",
+  "status": "succeeded",
+  "error": null,
+  "elapsed_s": 206.6
+}

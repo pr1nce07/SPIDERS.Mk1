@@ -25,7 +25,10 @@ end
 local function fingerprint()
     local n = mission:num_commands() or 0
     local h = mix(7, n)
-    for i = 0, math.min(n, MAX_ITEMS) - 1 do
+    -- Item 0 is HOME, which ArduPilot itself re-sets at every arming (its altitude can move by
+    -- a few cm), so hashing it raised a false INTEGRITY alarm on benign flights. A mission upload
+    -- cannot change home; a rogue SET_HOME is the COMMAND detector's job.
+    for i = 1, math.min(n, MAX_ITEMS) - 1 do
         local it = mission:get_item(i)
         if it then
             h = mix(h, it:command())

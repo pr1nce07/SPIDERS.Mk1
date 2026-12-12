@@ -1,0 +1,25 @@
+SPIDERS.Mk1 custom image: navigator / copter
+built:        2026-12-05T08:29:18+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    (selected by waf for this board)
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+              gcc11plus_chibios_waddress.patch
+defines:      (none)
+scripts:      embed (10 embedded in ROMFS)
+defaults:     SCR_ENABLE=1
+arducopter                  6227457ab5b1ebd2dc55c45328540366b133cb81c0f7c51bd4e1affd2c588eab  3045400 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter   1957174     83452    87136               2040626  Not Applicable  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

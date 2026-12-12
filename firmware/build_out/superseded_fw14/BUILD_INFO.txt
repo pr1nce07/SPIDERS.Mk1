@@ -1,0 +1,17 @@
+SPIDERS.Mk1 Pixhawk6C image: FW-13 stack fix + FW-01 IDST/IDSP timing + FW-14 native PARAMETER seed
+built:        2026-12-02T06:21:04Z  (UTC, WSL clock)
+tree:         /root/ardupilot-471  HEAD=dbe7921  branch=feature/gnss-integrity-physics
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      fw13_propagator_reset_stack.patch   b1cea2f46221b475...
+              fw01_idst_timing.patch              8a7094db5ab90711...
+              fw01b_idst_packet_timing.patch      96e23a1577c5d50c...  (needs fw01)
+              fw14_param_seed.patch               6f2ea1d151e70b0f...  (applies after fw13)
+apj sha256:   a422470199b416c9fb3678814878a1e35a3109f45ef44f0d3f597f64ae7dd1c5
+elf sha256:   8ee803d7bc52ae54cb98964972dd05f6fb1841cbf460d67e3ddebc7f64894b73
+size:         bin/arducopter   1632188      4628   160660               1636816          329256  Not Applicable         
+build:        0 errors, 0 warnings. ELF contains ParameterDetector::seed (fw14), AP_IDS::log_timing (fw01) and the IDSP format (fw01b).
+scripts:      the 10 embedded ROMFS scripts have the same sizes as firmware/scripts (DISC-005 closed for this image).
+supersedes:   superseded_fw13_fw01_fw01b/ (APJ sha256 77bed71d8203ad1be066530ac431c6f457c503cb38490a132bdcb61197c69220): same image without fw14
+NOT A RELEASE: FW-00 (release baseline, clean commit) is still open. Bench use only, props off.
+Bench: LOG_DISARMED=1 to record while disarmed; SCR_ENABLE=1, SCR_HEAP_SIZE=400000 for the Lua scripts.
+Read the LAST IDST row (update_ids task) and the LAST IDSP row (per MAVLink packet) of the .bin.

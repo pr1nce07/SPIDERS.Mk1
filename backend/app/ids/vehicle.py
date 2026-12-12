@@ -34,6 +34,8 @@ class BatteryDetector(Detector):
         self.v_step = float(self.cfg.get("voltage_step_v", 1.2))
         self.i_step = float(self.cfg.get("current_step_a", 15))
         self.rem_jump = float(self.cfg.get("remaining_jump_pct", 15))
+        self.min_pack_v = float(self.cfg.get("min_pack_voltage_v", 3.0))
+        self.monitor_seen = False   # a plausible pack voltage was reported at least once this session
         self.prev: Optional[dict] = None
         self.cool: dict = {}
 
@@ -58,6 +60,11 @@ class BatteryDetector(Detector):
         cur = {"v": v, "i": i, "r": r, "mono": ctx.mono}
         prev, self.prev = self.prev, cur
         self.metrics = {"voltage_v": round(v, 2), "current_a": i, "remaining_pct": r}
+        if v >= self.min_pack_v:
+            self.monitor_seen = True
+        elif not self.monitor_seen:
+            self.metrics["status"] = "no battery monitor: no plausible pack voltage this session"
+            return []
         if not prev or ctx.mono - prev["mono"] > 5:
             return []
         out = []
@@ -74,9 +81,9 @@ class BatteryDetector(Detector):
             out.append(self.result(ctx, "ANOMALOUS", "Battery remaining jump", ev=ev, severity="LOW",
                                    method="remaining-percentage jump", inputs={"before_pct": prev["r"], "after_pct": r},
                                    why=f"Remaining capacity jumped {r - prev['r']:+.0f} %."))
-        if ctx.armed and v < 3.0 and self._cool("impl", ctx):
+        if ctx.armed and v < self.min_pack_v and self._cool("impl", ctx):
             out.append(self.result(ctx, "ANOMALOUS", "Implausible battery voltage while armed", ev=ev,
-                                   method="plausibility", inputs={"voltage_v": v}, why="Armed vehicle reports < 3 V pack voltage."))
+                                   method="plausibility", inputs={"voltage_v": v}, why=f"Armed vehicle reports < {self.min_pack_v:g} V pack voltage after a plausible reading."))
         return out
 
     def _cool(self, key, ctx, s=15):
@@ -91,8 +98,9 @@ class FlightModeDetector(Detector):
     name = "Flight Mode Transition"
     domain = "MAVLINK_SECURITY"
     data_sources = ("HEARTBEAT", "COMMAND_LONG", "COMMAND_INT", "SET_MODE", "STATUSTEXT")
-    methods = ("transition log", "mode flapping window", "command attribution", "disarm-in-flight check")
-    description = "Arm/disarm and mode transitions, mode flapping, and mode changes with no observed command."
+    methods = ("transition log", "mode flapping window", "command attribution", "disarm-in-flight check",
+               "autopilot crash check")
+    description = "Crashes, arm/disarm and mode transitions, mode flapping, and mode changes with no observed command."
     limitations = ("RC mode switches and failsafes change modes without any MAVLink command.",)
 
     def __init__(self, cfg):
@@ -104,6 +112,7 @@ class FlightModeDetector(Detector):
         self.changes: deque = deque()
         self.last_cmd: Optional[float] = None
         self.last_failsafe: Optional[float] = None
+        self.last_crash = -1e9
         self.transitions: deque = deque(maxlen=500)
 
     def process(self, ev: TelemetryEvent, ctx: AnalysisContext):
@@ -113,6 +122,14 @@ class FlightModeDetector(Detector):
             return []
         if n == "STATUSTEXT" and ev.sysid == ctx.vehicle_sysid:
             txt = str(f.get("text") or "").lower()
+            # ArduPilot: "Crash: Disarming: AngErr=..." (copter), "Crash detected" (plane), "Crash: Going to HOLD" (rover)
+            if txt.startswith(("crash:", "crash detected")) and ctx.mono - self.last_crash > 5:
+                self.last_crash = ctx.mono
+                return [self.result(ctx, "ANOMALOUS", "CRASH detected by the autopilot", severity="CRITICAL", domain="VEHICLE", ev=ev,
+                                    method="autopilot crash check (STATUSTEXT)",
+                                    inputs={"message": f.get("text"), "armed": ctx.armed, "mode": ctx.mode},
+                                    why=f"The autopilot's crash check triggered: {f.get('text')}",
+                                    limitations=["A hard tip-over on landing triggers the same check as a crash in flight."])]
             if "failsafe" in txt or "fence" in txt or "ekf" in txt:
                 self.last_failsafe = ctx.mono
             return []
@@ -189,6 +206,10 @@ class SensorHealthDetector(Detector):
             self.mark_data(ctx)
             unhealthy = []
             for bit, name in self.bits.items():
+                if name == "PREARM_CHECK" and not ctx.armed:
+                    self.bad_since.pop(bit, None)
+                    self.reported.discard(bit)
+                    continue  # "not ready to arm" is the normal state on the bench, not a sensor fault
                 if present & bit and (enabled or 0) & bit and not health & bit:
                     unhealthy.append(name)
                     since = self.bad_since.setdefault(bit, ctx.mono)

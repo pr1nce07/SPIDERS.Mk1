@@ -29,8 +29,11 @@ def _compiler():
 def test_native_gnss_integrity_engine(tmp_path):
     cxx = _compiler()
     src = NATIVE / "AP_IDS" / "GNSSIntegrity"
+    # -Wframe-larger-than=1300 is ArduPilot's own per-function stack limit; it catches a function
+    # that needs a big stack temporary (InertialPropagator::reset() once needed 8.5 KB, on a board
+    # whose main thread has 7 KB).
     strict = ["-std=gnu++11", "-O2", "-Wall", "-Wextra", "-Werror", "-Wshadow", "-Wdouble-promotion",
-              "-Wfloat-conversion", "-fno-exceptions", "-fno-rtti"]
+              "-Wfloat-conversion", "-Wframe-larger-than=1300", "-fno-exceptions", "-fno-rtti"]
     env = dict(os.environ)
     env["PATH"] = str(Path(cxx).parent) + os.pathsep + env.get("PATH", "")   # runtime DLLs live next to the compiler
 

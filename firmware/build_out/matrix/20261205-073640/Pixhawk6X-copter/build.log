@@ -1,0 +1,397 @@
+
+$ /usr/bin/python3 ./waf configure --board=Pixhawk6X --default-parameters=/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6X-copter/defaults.parm
+Setting top to                           : /root/spiders-fwbuild/ardupilot 
+Setting out to                           : /root/spiders-fwbuild/ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.12.3 
+Setting board to                         : Pixhawk6X 
+Using toolchain                          : arm-none-eabi 
+Checking for 'g++' (C++ compiler)        : /usr/bin/arm-none-eabi-g++ 
+Checking for 'gcc' (C compiler)          : /usr/bin/arm-none-eabi-gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+Checking for program 'arm-none-eabi-nm'  : /usr/bin/arm-none-eabi-nm 
+CXX Compiler                             : g++ 13.2.1 
+Checking for program 'make'              : /usr/bin/make 
+Checking for program 'arm-none-eabi-objcopy' : /usr/bin/arm-none-eabi-objcopy 
+Default parameters                           : /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6X-copter/defaults.parm 
+Processing /root/spiders-fwbuild/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6X/hwdef.dat
+Adding environment USE_ALT_RAM_MAP 1
+Adding environment BUILD_ABIN True
+Setup for MCU STM32H743xx
+Default parameters path from command line: /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6X-copter/defaults.parm
+Writing hwdef setup in /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/hwdef.h
+Using ALT_RAM_MAP
+MCU Flags: cortex-m7 ['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard']
+args=['AP_Baro_BMP388::probe', '2', '118']
+args=['AP_Baro_BMP388::probe', '0', '119']
+args=['AP_Baro_BMP581::probe', '2', '70']
+args=['AP_Baro_BMP581::probe', '0', '70']
+args=['AP_Baro_ICP201XX::probe', '0', '100']
+args=['AP_Baro_ICP201XX::probe', '2', '99']
+Writing DMA map
+Setting up as normal
+Using ALT_RAM_MAP
+Generating ldscript.ld
+env set USE_ALT_RAM_MAP=1
+env set BUILD_ABIN=True
+env set ENABLE_DFU_BOOT=1
+env set WITH_FATFS=1
+env set PROCESS_STACK=0x1C00
+env set MAIN_STACK=0x600
+env set IOMCU_FW=0
+env set IOMCU_FW_WITH_HEATER=0
+env set PERIPH_FW=0
+env set HAL_NUM_CAN_IFACES=2
+env set HAL_CANFD_SUPPORTED=4
+env set BOARD_FLASH_SIZE=2048
+env set EXT_FLASH_SIZE_MB=0
+env set INT_FLASH_PRIMARY=False
+env set ENABLE_CRASHDUMP=True
+env set CPU_FLAGS=['-mcpu=cortex-m7', '-mfpu=fpv5-d16', '-mfloat-abi=hard', '-DARM_MATH_CM7', '-u_printf_float']
+env set CORTEX=cortex-m7
+env set APJ_BOARD_ID=53
+env set APJ_BOARD_TYPE=STM32H743xx
+env set USBID=0x1209/0x5740
+env set FLASH_RESERVE_START_KB=128
+env set EXT_FLASH_RESERVE_START_KB=0
+env set FLASH_TOTAL=1966080
+env set HAS_EXTERNAL_FLASH_SECTIONS=0
+env set ROMFS_FILES=[('io_firmware.bin', 'Tools/IO_Firmware/iofirmware_f103_lowpolh.bin'), ('io_firmware_dshot.bin', 'Tools/IO_Firmware/iofirmware_f103_dshot_lowpolh.bin'), ('defaults.parm', '/root/spiders-fwbuild/ardupilot/build/Pixhawk6X/processed_defaults.parm'), ('hwdef.dat', '/root/spiders-fwbuild/ardupilot/build/Pixhawk6X/hw.dat'), ('param/CUAV_V6X_defaults.parm', '/root/spiders-fwbuild/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6X/param/CUAV_V6X_defaults.parm'), ('bootloader.bin', '/root/spiders-fwbuild/ardupilot/Tools/bootloaders/Pixhawk6X_bl.bin')]
+env set CHIBIOS_BUILD_FLAGS=USE_FATFS=yes CHIBIOS_STARTUP_MK=os/common/startup/ARMCMx/compilers/GCC/mk/startup_stm32h7xx.mk CHIBIOS_PLATFORM_MK=os/hal/ports/STM32/STM32H7xx/platform.mk MCU=cortex-m7 ENV_UDEFS=-DCHPRINTF_USE_FLOAT=1
+Enabling ChibiOS asserts                     : no 
+Disabling Watchdog                           : no 
+Enabling malloc guard                        : no 
+Enabling ChibiOS thread statistics           : no 
+Enabling -Werror                             : no 
+Checking for intelhex module:                : disabled 
+Enabled OpenDroneID                          : no 
+Enabled firmware ID checking                 : no 
+GPS Debug Logging                            : no 
+Enabled custom controller                    : no 
+Checking for HAVE_CMATH_ISFINITE             : yes 
+Checking for HAVE_CMATH_ISINF                : yes 
+Checking for HAVE_CMATH_ISNAN                : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : not found 
+Checking for header byteswap.h                 : not found 
+Checking for HAVE_MEMRCHR                      : no 
+Configured VSCode Intellisense:                : no 
+DC_DSDL compiler in                            : /root/spiders-fwbuild/ardupilot/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : yes 
+Checking for program 'git'                     : /usr/bin/git 
+Gtest                                          : STM32 boards currently don't support compiling gtest 
+Checking for program 'arm-none-eabi-size'      : /usr/bin/arm-none-eabi-size 
+Benchmarks                                     : disabled 
+Unit tests                                     : disabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : /usr/bin/rsync 
+Removing target_list file /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/target_list
+'configure' finished successfully (4.709s)
+
+$ /usr/bin/python3 ./waf copter -j10
+Waf: Entering directory `/root/spiders-fwbuild/ardupilot/build/Pixhawk6X'
+Embedding file bootloader.bin:/root/spiders-fwbuild/ardupilot/Tools/bootloaders/Pixhawk6X_bl.bin
+Embedding file defaults.parm:/root/spiders-fwbuild/ardupilot/build/Pixhawk6X/processed_defaults.parm
+Embedding file hwdef.dat:/root/spiders-fwbuild/ardupilot/build/Pixhawk6X/hw.dat
+Embedding file io_firmware.bin:Tools/IO_Firmware/iofirmware_f103_lowpolh.bin
+Embedding file io_firmware_dshot.bin:Tools/IO_Firmware/iofirmware_f103_dshot_lowpolh.bin
+Embedding file param/CUAV_V6X_defaults.parm:/root/spiders-fwbuild/ardupilot/libraries/AP_HAL_ChibiOS/hwdef/Pixhawk6X/param/CUAV_V6X_defaults.parm
+Embedding file scripts/command_confirm.lua:ROMFS_custom/scripts/command_confirm.lua
+Embedding file scripts/gps_confirm.lua:ROMFS_custom/scripts/gps_confirm.lua
+Embedding file scripts/ids_gcs_bridge.lua:ROMFS_custom/scripts/ids_gcs_bridge.lua
+Embedding file scripts/imu_confirm.lua:ROMFS_custom/scripts/imu_confirm.lua
+Embedding file scripts/jamming_confirm.lua:ROMFS_custom/scripts/jamming_confirm.lua
+Embedding file scripts/mavlink_confirm.lua:ROMFS_custom/scripts/mavlink_confirm.lua
+Embedding file scripts/mission_confirm.lua:ROMFS_custom/scripts/mission_confirm.lua
+Embedding file scripts/modules/ids_common.lua:ROMFS_custom/scripts/modules/ids_common.lua
+Embedding file scripts/offboard_confirm.lua:ROMFS_custom/scripts/offboard_confirm.lua
+Embedding file scripts/parameter_confirm.lua:ROMFS_custom/scripts/parameter_confirm.lua
+[ 4/11] Creating build/Pixhawk6X/modules/ChibiOS/include_dirs
+[ 5/11] Compiling libraries/AP_Scripting/generator/src/main.c
+[ 6/11] Processing mavgen: modules/mavlink/message_definitions/v1.0/all.xml modules/mavlink/pymavlink/generator/C/include_v2.0/checksum.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_conversions.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_get_info.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_helpers.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_sha256.h modules/mavlink/pymavlink/generator/C/include_v2.0/mavlink_types.h modules/mavlink/pymavlink/generator/C/include_v2.0/protocol.h modules/mavlink/pymavlink/__init__.py modules/mavlink/pymavlink/generator/__init__.py modules/mavlink/pymavlink/generator/mavcrc.py modules/mavlink/pymavlink/generator/mavgen.py modules/mavlink/pymavlink/generator/mavgen_ada.py modules/mavlink/pymavlink/generator/mavgen_c.py modules/mavlink/pymavlink/generator/mavgen_cpp11.py modules/mavlink/pymavlink/generator/mavgen_cs.py modules/mavlink/pymavlink/generator/mavgen_java.py modules/mavlink/pymavlink/generator/mavgen_javascript.py modules/mavlink/pymavlink/generator/mavgen_javascript_stable.py modules/mavlink/pymavlink/generator/mavgen_lua.py modules/mavlink/pymavlink/generator/mavgen_objc.py modules/mavlink/pymavlink/generator/mavgen_python.py modules/mavlink/pymavlink/generator/mavgen_spin2.py modules/mavlink/pymavlink/generator/mavgen_swift.py modules/mavlink/pymavlink/generator/mavgen_typescript.py modules/mavlink/pymavlink/generator/mavgen_wlua.py modules/mavlink/pymavlink/generator/mavparse.py modules/mavlink/pymavlink/generator/mavtemplate.py
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/all.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/all.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ASLUAV.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ASLUAV.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/common.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/common.xml
+CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/development.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/development.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/icarous.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/icarous.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/minimal.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/minimal.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/python_array_test.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/python_array_test.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/standard.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/standard.xml
+MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/test.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/test.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ualberta.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/ualberta.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/uAvionix.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/uAvionix.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/loweheiser.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/loweheiser.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/storm32.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/storm32.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/AVSSUAS.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/AVSSUAS.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/cubepilot.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/cubepilot.xml
+Validation skipped for /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/csAirLink.xml.
+Parsing /root/spiders-fwbuild/ardupilot/modules/mavlink/message_definitions/v1.0/csAirLink.xml
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Merged enum MAV_CMD
+Found 350 MAVLink message types in 17 XML files
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/all
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/ardupilotmega
+[ 7/11] Processing dronecangen: modules/DroneCAN/DSDL/ardupilot modules/DroneCAN/DSDL/com modules/DroneCAN/DSDL/cuav modules/DroneCAN/DSDL/dronecan modules/DroneCAN/DSDL/mppt modules/DroneCAN/DSDL/tests modules/DroneCAN/DSDL/uavcan
+[ 8/11] Creating build/Pixhawk6X/ap_version.h
+[ 9/11] Creating build/Pixhawk6X/chibios_flags.h
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/ASLUAV
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/common
+[10/11] Linking build/Pixhawk6X/modules/ChibiOS/libch.a
+[11/11] Processing /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/AP_Scripting/lua_generated_bindings.cpp,/root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/AP_Scripting/lua_generated_bindings.h: libraries/AP_Scripting/generator/description/bindings.desc build/Pixhawk6X/gen-bindings -> build/Pixhawk6X/libraries/AP_Scripting/lua_generated_bindings.cpp build/Pixhawk6X/libraries/AP_Scripting/lua_generated_bindings.h
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/development
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/icarous
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/minimal
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/python_array_test
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/standard
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/test
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/ualberta
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/uAvionix
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/loweheiser
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/storm32
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/AVSSUAS
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/cubepilot
+Generating C implementation in directory /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0/csAirLink
+Copying fixed headers for protocol 2.0 to /root/spiders-fwbuild/ardupilot/build/Pixhawk6X/libraries/GCS_MAVLink/include/mavlink/v2.0
+expanding ardupilot.gnss.RelPosHeading
+expanding com.tmotor.esc.PUSHCAN
+expanding com.hobbywing.esc.SelfTest
+expanding dronecan.remoteid.SecureCommand
+expanding uavcan.equipment.device.Temperature
+expanding uavcan.equipment.camera_gimbal.Status
+expanding uavcan.equipment.power.PrimaryPowerSupplyStatus
+expanding uavcan.protocol.enumeration.Indication
+expanding uavcan.protocol.file.Delete
+expanding ardupilot.equipment.trafficmonitor.TrafficReport
+expanding com.xacti.GimbalControlData
+expanding dronecan.sensors.rc.RCInput
+expanding uavcan.equipment.gnss.RTCMStream
+expanding uavcan.equipment.air_data.TrueAirspeed
+expanding uavcan.equipment.actuator.Command
+expanding uavcan.protocol.DataTypeKind
+expanding uavcan.protocol.enumeration.Begin
+expanding uavcan.protocol.debug.LogLevel
+expanding ardupilot.equipment.proximity_sensor.Proximity
+expanding com.xacti.CopterAttStatus
+expanding dronecan.remoteid.Location
+expanding uavcan.tunnel.SerialConfig
+expanding uavcan.equipment.ahrs.MagneticFieldStrength2
+expanding uavcan.equipment.esc.StatusExtended
+expanding uavcan.equipment.range_sensor.Measurement
+expanding uavcan.protocol.GetTransportStats
+expanding uavcan.protocol.param.NumericValue
+expanding com.hex.equipment.flow.Measurement
+expanding com.tmotor.esc.ParamGet
+expanding com.hobbywing.esc.SetLED
+expanding dronecan.remoteid.SelfID
+expanding uavcan.tunnel.Targetted
+expanding uavcan.equipment.air_data.StaticPressure
+expanding uavcan.equipment.camera_gimbal.AngularCommand
+expanding uavcan.protocol.CANIfaceStats
+expanding uavcan.protocol.file.GetInfo
+expanding uavcan.protocol.debug.LogMessage
+expanding ardupilot.gnss.Status
+expanding com.hobbywing.esc.RawCommand
+expanding com.hobbywing.esc.StatusMsg1
+expanding com.xacti.GnssStatus
+expanding dronecan.protocol.Stats
+expanding uavcan.equipment.ice.FuelTankStatus
+expanding uavcan.equipment.air_data.Sideslip
+expanding uavcan.equipment.camera_gimbal.Mode
+expanding uavcan.protocol.Panic
+expanding uavcan.protocol.file.GetDirectoryEntryInfo
+expanding ardupilot.equipment.power.BatteryContinuous
+expanding com.himark.servo.ServoCmd
+expanding com.xacti.GnssStatusReq
+expanding dronecan.sensors.rpm.RPM
+expanding uavcan.Timestamp
+expanding uavcan.equipment.gnss.ECEFPositionVelocity
+expanding uavcan.equipment.air_data.StaticTemperature
+expanding uavcan.equipment.indication.LightsCommand
+expanding uavcan.protocol.GetDataTypeInfo
+expanding ardupilot.indication.SafetyState
+expanding com.hobbywing.esc.SetBaud
+expanding com.xacti.GimbalAttitudeStatus
+expanding dronecan.protocol.FlexDebug
+expanding uavcan.equipment.gnss.Fix
+expanding uavcan.equipment.actuator.Status
+expanding uavcan.protocol.GlobalTimeSync
+expanding uavcan.protocol.file.BeginFirmwareUpdate
+expanding uavcan.protocol.dynamic_node_id.Allocation
+expanding com.tmotor.esc.FocCtrl
+expanding com.hobbywing.esc.SetAngle
+expanding dronecan.sensors.magnetometer.MagneticFieldStrengthHiRes
+expanding uavcan.CoarseOrientation
+expanding uavcan.equipment.ice.reciprocating.Status
+expanding uavcan.equipment.hardpoint.Status
+expanding uavcan.protocol.SoftwareVersion
+expanding uavcan.protocol.file.Error
+expanding uavcan.protocol.dynamic_node_id.server.Entry
+expanding ardupilot.equipment.power.BatteryInfoAux
+expanding com.hobbywing.esc.SetDirection
+expanding dronecan.remoteid.BasicID
+expanding mppt.OutputEnable
+expanding uavcan.equipment.air_data.RawAirData
+expanding uavcan.equipment.indication.BeepCommand
+expanding uavcan.protocol.NodeStatus
+expanding uavcan.protocol.file.EntryType
+expanding uavcan.protocol.debug.KeyValue
+expanding ardupilot.indication.Button
+expanding com.hobbywing.esc.GetEscID
+expanding com.himark.servo.ServoInfo
+expanding dronecan.protocol.GlobalTime
+expanding uavcan.equipment.ahrs.RawIMU
+expanding uavcan.equipment.indication.SingleLightCommand
+expanding uavcan.protocol.AccessCommandShell
+expanding uavcan.protocol.param.Empty
+expanding uavcan.protocol.dynamic_node_id.server.Discovery
+expanding ardupilot.equipment.power.BatteryTag
+expanding com.tmotor.esc.PUSHSCI
+expanding com.hobbywing.esc.GetMajorConfig
+expanding dronecan.remoteid.OperatorID
+expanding uavcan.tunnel.Protocol
+expanding uavcan.equipment.ahrs.Solution
+expanding uavcan.equipment.esc.Status
+expanding uavcan.equipment.safety.ArmingStatus
+expanding uavcan.protocol.HardwareVersion
+expanding uavcan.protocol.file.Write
+expanding ardupilot.equipment.power.BatteryPeriodic
+expanding com.hobbywing.esc.StatusMsg2
+expanding com.hobbywing.esc.SetThrottleSource
+expanding dronecan.remoteid.ArmStatus
+expanding mppt.Stream
+expanding uavcan.equipment.ice.reciprocating.CylinderStatus
+expanding uavcan.equipment.air_data.AngleOfAttack
+expanding uavcan.equipment.camera_gimbal.GEOPOICommand
+expanding uavcan.equipment.power.CircuitStatus
+expanding uavcan.protocol.RestartNode
+expanding uavcan.protocol.param.GetSet
+expanding ardupilot.gnss.MovingBaselineData
+expanding com.hobbywing.esc.SetID
+expanding com.volz.servo.ActuatorStatus
+expanding dronecan.protocol.CanStats
+expanding uavcan.equipment.gnss.Fix2
+expanding uavcan.equipment.hardpoint.Command
+expanding uavcan.navigation.GlobalNavigationSolution
+expanding uavcan.protocol.file.Path
+expanding uavcan.protocol.param.Value
+expanding ardupilot.indication.NotifyState
+expanding com.hobbywing.esc.GetMaintenanceInformation
+expanding dronecan.sensors.hygrometer.Hygrometer
+expanding uavcan.tunnel.Broadcast
+expanding uavcan.equipment.ahrs.MagneticFieldStrength
+expanding uavcan.equipment.esc.RPMCommand
+expanding uavcan.equipment.power.BatteryInfo
+expanding uavcan.protocol.param.ExecuteOpcode
+expanding ardupilot.gnss.Heading
+expanding com.hobbywing.esc.SetReportingFrequency
+expanding dronecan.remoteid.System
+expanding uavcan.tunnel.Call
+expanding uavcan.equipment.actuator.ArrayCommand
+expanding uavcan.protocol.GetNodeInfo
+expanding uavcan.protocol.dynamic_node_id.server.RequestVote
+expanding ardupilot.equipment.power.BatteryCells
+expanding com.tmotor.esc.ParamCfg
+expanding com.hobbywing.esc.StatusMsg3
+expanding cuav.equipment.power.CBAT
+expanding uavcan.equipment.gnss.Auxiliary
+expanding uavcan.equipment.air_data.IndicatedAirspeed
+expanding uavcan.equipment.esc.RawCommand
+expanding uavcan.equipment.indication.RGB565
+expanding uavcan.protocol.file.Read
+expanding uavcan.protocol.dynamic_node_id.server.AppendEntries
+
+[1/117] ChibiOS: Compiling crt0_v7m.S
+[2/117] ChibiOS: Compiling vectors.S
+[3/117] ChibiOS: Compiling chcoreasm.S
+[4/117] ChibiOS: Compiling ff.c
+[5/117] ChibiOS: Compiling ffunicode.c
+[6/117] ChibiOS: Compiling chcore.c
+[7/117] ChibiOS: Compiling crt1.c
+[8/117] ChibiOS: Compiling bufstreams.c
+[9/117] ChibiOS: Compiling chprintf.c
+[10/117] ChibiOS: Compiling chscanf.c
+[11/117] ChibiOS: Compiling memstreams.c
+[12/117] ChibiOS: Compiling nullstreams.c
+[13/117] ChibiOS: Compiling osal.c
+[14/117] ChibiOS: Compiling hal_adc_lld.c
+[15/117] ChibiOS: Compiling stm32_bdma.c
+[16/117] ChibiOS: Compiling hal_crypto_lld.c
+[17/117] ChibiOS: Compiling hal_dac_lld.c
+[18/117] ChibiOS: Compiling stm32_dma.c
+[19/117] ChibiOS: Compiling stm32_exti.c
+[20/117] ChibiOS: Compiling hal_can_lld.c
+[21/117] ChibiOS: Compiling hal_pal_lld.c
+[22/117] ChibiOS: Compiling hal_i2c_lld.c
+[23/117] ChibiOS: Compiling hal_mac_lld.c
+[24/117] ChibiOS: Compiling stm32_mdma.c
+[25/117] ChibiOS: Compiling hal_usb_lld.c
+[26/117] ChibiOS: Compiling hal_wspi_lld.c
+[27/117] ChibiOS: Compiling hal_trng_lld.c
+[28/117] ChibiOS: Compiling hal_rtc_lld.c
+[29/117] ChibiOS: Compiling hal_sdc_lld.c
+[30/117] ChibiOS: Compiling hal_spi_lld.c
+[31/117] ChibiOS: Compiling hal_st_lld.c
+[32/117] ChibiOS: Compiling hal_eicu_lld.c
+[33/117] ChibiOS: Compiling hal_gpt_lld.c
+[34/117] ChibiOS: Compiling hal_icu_lld.c
+
+../../modules/ChibiOS/os/hal/ports/STM32/LLD/MACv2/hal_mac_lld.c: In function 'mac_lld_init':
+../../modules/ChibiOS/os/hal/ports/STM32/LLD/MACv2/hal_mac_lld.c:282:16: error: the comparison will always evaluate as 'false' for the address of '__eth_rb' will never be NULL [-Werror=address]
+  282 |   if (__eth_rb == NULL || __eth_tb == NULL || __eth_rd == NULL || __eth_td == NULL) {
+      |                ^~
+../../modules/ChibiOS/os/hal/ports/STM32/LLD/MACv2/hal_mac_lld.c:130:18: note: '__eth_rb' declared here
+  130 | extern uint32_t *__eth_rb[STM32_MAC_RECEIVE_BUFFERS];
+      |                  ^~~~~~~~
+../../modules/ChibiOS/os/hal/ports/STM32/LLD/MACv2/hal_mac_lld.c:282:36: error: the comparison will always evaluate as 'false' for the address of '__eth_tb' will never be NULL [-Werror=address]
+  282 |   if (__eth_rb == NULL || __eth_tb == NULL || __eth_rd == NULL || __eth_td == NULL) {
+      |                                    ^~
+../../modules/ChibiOS/os/hal/ports/STM32/LLD/MACv2/hal_mac_lld.c:131:18: note: '__eth_tb' declared here
+  131 | extern uint32_t *__eth_tb[STM32_MAC_TRANSMIT_BUFFERS];
+      |                  ^~~~~~~~
+cc1: all warnings being treated as errors
+make: *** [../../libraries/AP_HAL_ChibiOS/hwdef/common/chibios_common.mk:244: modules/ChibiOS/obj/hal_mac_lld.o] Error 1
+make: *** Waiting for unfinished jobs....
+
+No target_list file found, creating
+Generating compile_commands.json
+Build commands will be stored in build/Pixhawk6X/compile_commands.json
+Generating compile_commands.json
+Build commands will be stored in build/Pixhawk6X/compile_commands.json
+Waf: Leaving directory `/root/spiders-fwbuild/ardupilot/build/Pixhawk6X'
+Build failed
+ -> task in 'ChibiOS_lib' failed (exit status 2): 
+	{task 134405931387376: ChibiOS_lib hwdef.h,hw.dat,ldscript.ld,common.ld,include_dirs,board.c,board.h,bouncebuffer.c,bouncebuffer.h,chconf.h,crashdump.c,ffconf.h,flash.c,flash.h,halconf.h,hrt.c,hrt.h,malloc.c,mcuconf.h,poll.h,ppm.h,spi_hook.h,stdio.h,stm32_util.c,stm32_util.h,stm32f1_mcuconf.h,stm32f3_mcuconf.h,stm32f47_mcuconf.h,stm32g4_mcuconf.h,stm32h7_A3_mcuconf.h,stm32h7_mcuconf.h,stm32h7_type2_mcuconf.h,stm32l4+_mcuconf.h,stm32l4_mcuconf.h,stubs.c,sysperf.c,sysperf.h,usbcfg.c,usbcfg.h,usbcfg_common.c,usbcfg_dualcdc.c,watchdog.c,watchdog.h,chibios_board.mk,chibios_common.mk,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,buzzer.c,buzzer.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,board.c,board.h,hal.h,hal_adc.h,hal_buffered_serial.h,hal_buffers.h,hal_can.h,hal_channels.h,hal_crypto.h,hal_dac.h,hal_efl.h,hal_eicu.h,hal_files.h,hal_flash.h,hal_gpt.h,hal_i2c.h,hal_i2s.h,hal_icu.h,hal_ioblock.h,hal_mac.h,hal_mii.h,hal_mmc_spi.h,hal_mmcsd.h,hal_objects.h,hal_pal.h,hal_persistent.h,hal_pwm.h,hal_queues.h,hal_rtc.h,hal_sdc.h,hal_serial.h,hal_serial_usb.h,hal_sio.h,hal_spi.h,hal_spi_v1.h,hal_spi_v2.h,hal_st.h,hal_streams.h,hal_trng.h,hal_uart.h,hal_usb.h,hal_usb_cdc.h,hal_usb_msd.h,hal_wdg.h,hal_wspi.h,hal_buffered_sio.c,hal_buffered_sio.h,hal_mfs.c,hal_mfs.h,hal_flash_device.c,hal_flash_device.h,hal_flash_device.c,hal_flash_device.h,hal_serial_nor.c,hal_serial_nor.h,hal_i2c_lld.c,hal_i2c_lld.h,bufstreams.c,bufstreams.h,chprintf.c,chprintf.h,chscanf.c,chscanf.h,memstreams.c,memstreams.h,nullstreams.c,nullstreams.h,osal_vt.c,osal_vt.h,osal.c,osal.h,osal.c,osal.h,chcore_timer.h,osal.c,osal.h,osal.c,osal.h,aducm_cc.h,aducm_gp.h,aducm_isr.c,aducm_isr.h,aducm_registry.h,hal_lld.c,hal_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_st_lld.c,hal_st_lld.h,aducm_uart.h,hal_serial_lld.c,hal_serial_lld.h,aducm_wut.h,hal_st_lld.c,hal_st_lld.h,avr_pins.h,avr_timers.h,hal_lld.c,hal_lld.h,hal_adc_lld.c,hal_adc_lld.h,hal_ext_lld.c,hal_ext_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_i2c_lld.c,hal_i2c_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_st_lld.c,hal_st_lld.h,hal_gpt_lld.c,hal_gpt_lld.h,hal_icu_lld.c,hal_icu_lld.h,hal_pwm_lld.c,hal_pwm_lld.h,hal_st_lld.c,hal_st_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal_usb_lld.c,hal_usb_lld.h,hal_lld.c,hal_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_st_lld.c,hal_st_lld.h,hal_st_lld.c,hal_st_lld.h,hal_uart_lld.c,hal_uart_lld.h,avr_pins.h,avr_timers.h,hal_lld.c,hal_lld.h,hal_crc.c,hal_crc.h,hal_crc_lld.c,hal_crc_lld.h,xmega_crc.h,hal_crypto_lld.c,hal_crypto_lld.h,hal_dac_lld.c,hal_dac_lld.h,xmega_dma_lld.c,xmega_dma_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_st_lld.c,hal_st_lld.h,hal_st_lld.c,hal_st_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal_uart_lld.c,hal_uart_lld.h,hal_wdg_lld.c,hal_wdg_lld.h,hal_lld.c,hal_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_st_lld.c,hal_st_lld.h,vic.c,vic.h,rp_dma.c,rp_dma.h,hal_pal_lld.c,hal_pal_lld.h,hal_i2c_lld.c,hal_i2c_lld.h,hal_rtc_lld.c,hal_rtc_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_st_lld.c,hal_st_lld.h,hal_sio_lld.c,hal_sio_lld.h,hal_wdg_lld.c,hal_wdg_lld.h,hal_lld.c,hal_lld.h,rp_fifo.h,rp_isr.c,rp_isr.h,rp_registry.h,hal_spi_lld.c,hal_spi_lld.h,spc5_dspi.h,spc5_edma.c,spc5_edma.h,hal_serial_lld.c,hal_serial_lld.h,hal_serial_lld.c,hal_serial_lld.h,spc5_linflex.h,hal_pal_lld.c,hal_pal_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_st_lld.c,hal_st_lld.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc560bc.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc560b.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc560d.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc560p.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc563m.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc564a.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc56ec.h,hal_lld.c,hal_lld.h,registers.h,spc5_registry.h,typedefs.h,xpc56el.h,hal_adc_lld.c,hal_adc_lld.h,hal_adc_lld.c,hal_adc_lld.h,hal_adc_lld.c,hal_adc_lld.h,hal_adc_lld.c,hal_adc_lld.h,hal_adc_lld.c,hal_adc_lld.h,stm32_bdma.c,stm32_bdma.h,hal_can_lld.c,hal_can_lld.h,hal_crypto_lld.c,hal_crypto_lld.h,hal_dac_lld.c,hal_dac_lld.h,stm32_dma.c,stm32_dma.h,stm32_dma.c,stm32_dma.h,stm32_exti.c,stm32_exti.h,hal_can_lld.c,hal_can_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_pal_lld.c,hal_pal_lld.h,stm32_gpio.h,hal_pal_lld.c,hal_pal_lld.h,stm32_gpio.h,hal_i2c_lld.c,hal_i2c_lld.h,hal_i2c_lld.c,hal_i2c_lld.h,hal_i2c_lld.c,hal_i2c_lld.h,hal_mac_lld.c,hal_mac_lld.h,hal_mac_lld.c,hal_mac_lld.h,stm32_mdma.c,stm32_mdma.h,hal_wspi_lld.c,hal_wspi_lld.h,hal_wspi_lld.c,hal_wspi_lld.h,hal_usb_lld.c,hal_usb_lld.h,stm32_otg.h,hal_wspi_lld.c,hal_wspi_lld.h,hal_wspi_lld.c,hal_wspi_lld.h,hal_trng_lld.c,hal_trng_lld.h,hal_rtc_lld.c,hal_rtc_lld.h,hal_rtc_lld.c,hal_rtc_lld.h,hal_rtc_lld.c,hal_rtc_lld.h,hal_sdc_lld.c,hal_sdc_lld.h,hal_sdc_lld.c,hal_sdc_lld.h,hal_sdc_lld.c,hal_sdc_lld.h,hal_i2s_lld.c,hal_i2s_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_spi_v2_lld.c,hal_spi_v2_lld.h,hal_i2s_lld.c,hal_i2s_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_spi_v2_lld.c,hal_spi_v2_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_spi_v2_lld.c,hal_spi_v2_lld.h,hal_st_lld.c,hal_st_lld.h,hal_st_lld.c,hal_st_lld.h,hal_eicu_lld.c,hal_eicu_lld.h,hal_gpt_lld.c,hal_gpt_lld.h,hal_icu_lld.c,hal_icu_lld.h,hal_pwm_lld.c,hal_pwm_lld.h,stm32_tim.h,hal_serial_lld.c,hal_serial_lld.h,hal_uart_lld.c,hal_uart_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal_sio_lld.c,hal_sio_lld.h,hal_uart_lld.c,hal_uart_lld.h,stm32_usart.h,hal_serial_lld.c,hal_serial_lld.h,hal_sio_lld.c,hal_sio_lld.h,hal_uart_lld.c,hal_uart_lld.h,stm32_usart.h,hal_usb_lld.c,hal_usb_lld.h,stm32_usb.h,hal_usb_lld.c,hal_usb_lld.h,hal_wdg_lld.c,hal_wdg_lld.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_adc_lld.c,hal_adc_lld.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,hal_lld_f100.h,hal_lld_f103.h,hal_lld_f105_f107.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_adc_lld.c,hal_adc_lld.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,hal_lld_type1.h,hal_lld_type2.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_lld.c,hal_lld.h,hal_lld_type1.h,hal_lld_type2.h,hal_lld_type3.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_adc_lld.c,hal_adc_lld.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,hal_efl_lld.c,hal_efl_lld.h,hal_lld.c,hal_lld.h,stm32_dmamux.h,stm32_isr.c,stm32_isr.h,stm32_rcc.h,stm32_registry.h,cache.h,mpu_v7m.h,nvic.c,nvic.h,sau.c,sau.h,hal_lld.c,hal_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_sio_lld.c,hal_sio_lld.h,hal_st_lld.c,hal_st_lld.h,console.c,console.h,hal_pal_lld.c,hal_pal_lld.h,hal_st_lld.c,hal_st_lld.h,hal_lld.c,hal_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal_lld.c,hal_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal.c,hal_adc.c,hal_buffered_serial.c,hal_buffers.c,hal_can.c,hal_crypto.c,hal_dac.c,hal_efl.c,hal_eicu.c,hal_flash.c,hal_gpt.c,hal_i2c.c,hal_i2s.c,hal_icu.c,hal_mac.c,hal_mmc_spi.c,hal_mmcsd.c,hal_pal.c,hal_pwm.c,hal_queues.c,hal_rtc.c,hal_sdc.c,hal_serial.c,hal_serial_usb.c,hal_sio.c,hal_spi.c,hal_st.c,hal_trng.c,hal_uart.c,hal_usb.c,hal_usb_msd.c,hal_wdg.c,hal_wspi.c,board.c,board.h,hal_adc_lld.c,hal_adc_lld.h,hal_can_lld.c,hal_can_lld.h,hal_crypto_lld.c,hal_crypto_lld.h,hal_dac_lld.c,hal_dac_lld.h,hal_efl_lld.c,hal_efl_lld.h,hal_gpt_lld.c,hal_gpt_lld.h,hal_i2c_lld.c,hal_i2c_lld.h,hal_i2s_lld.c,hal_i2s_lld.h,hal_icu_lld.c,hal_icu_lld.h,hal_lld.c,hal_lld.h,hal_mac_lld.c,hal_mac_lld.h,hal_pal_lld.c,hal_pal_lld.h,hal_pwm_lld.c,hal_pwm_lld.h,hal_rtc_lld.c,hal_rtc_lld.h,hal_sdc_lld.c,hal_sdc_lld.h,hal_serial_lld.c,hal_serial_lld.h,hal_sio_lld.c,hal_sio_lld.h,hal_spi_lld.c,hal_spi_lld.h,hal_spi_v2_lld.c,hal_spi_v2_lld.h,hal_st_lld.c,hal_st_lld.h,hal_trng_lld.c,hal_trng_lld.h,hal_uart_lld.c,hal_uart_lld.h,hal_usb_lld.c,hal_usb_lld.h,hal_wdg_lld.c,hal_wdg_lld.h,hal_wspi_lld.c,hal_wspi_lld.h,halconf.h,mcuconf.h,osal.c,osal.h,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,board.mk,hal.mk,hal_buffered_sio.mk,hal_mfs.mk,hal_flash_device.mk,hal_flash_device.mk,streams.mk,osal.mk,osal.mk,osal.mk,osal.mk,platform.mk,driver.mk,driver.mk,platform.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,platform.mk,driver.mk,driver.mk,driver.mk,driver.mk,platform.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,platform.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver_v2.mk,driver.mk,driver_v2.mk,driver.mk,driver_v2.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,driver.mk,platform.mk,platform.mk,platform_f105_f107.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform_type2.mk,platform.mk,platform.mk,platform.mk,platform_l412_l422.mk,platform_l432.mk,platform.mk,platform_l4p5_l4q5.mk,platform.mk,platform.mk,platform.mk,platform.mk,platform_v2.mk,platform.mk,platform.mk,platform.mk,board.mk,osal.mk,platform.mk,ap_romfs_embedded.h -> libch.a,libcc.a}
+ (run with -v to display more information)

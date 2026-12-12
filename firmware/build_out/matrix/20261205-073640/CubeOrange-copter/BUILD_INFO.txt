@@ -1,0 +1,27 @@
+SPIDERS.Mk1 custom image: CubeOrange / copter
+built:        2026-12-05T07:46:45+00:00
+base:         ArduPilot dbe79216 + AP_IDS
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      ardupilot_tracked_changes.patch
+              fw13_propagator_reset_stack.patch
+              fw01_idst_timing.patch
+              fw01b_idst_packet_timing.patch
+              fw14_param_seed.patch
+              fw14b_offboard_hijack.patch
+defines:      (none)
+scripts:      embed (10 embedded in ROMFS)
+defaults:     SCR_ENABLE=1
+arducopter.apj              53be9f17e784b15bab8fe2f66c4f4f52638900885b6431d5ed219f2f2e705a1f  1539837 B
+arducopter.bin              0fe3d428092f23f72413d9d25d8d8cebfb88d239739cd457f20670380dfebe04  1691088 B
+arducopter.abin             cdb6fd75daeba6ce3a5c23d1c8ab3477ac16a417a4335a4a275385198a14bcbb  1691183 B
+arducopter.elf              51bcb5ab933934bda19909e723dc2c1eab0a061e25df2579b39c2ee362029998  3470988 B
+size:
+  Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+  bin/arducopter   1686456      4628   158808               1691084          274992  Not Applicable         
+checks:
+  OK   native AP_IDS
+  OK   fw14 parameter seed
+  OK   fw01 IDST timing
+  OK   GNSS integrity engine
+  OK   ids Lua binding
+NOT A RELEASE (FW-00 open). Bench use only, props off, until it passes the bench checklist.

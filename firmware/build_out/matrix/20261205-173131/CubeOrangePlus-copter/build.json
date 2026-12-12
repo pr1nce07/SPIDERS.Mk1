@@ -1,0 +1,72 @@
+{
+  "board": "CubeOrangePlus",
+  "vehicle": "copter",
+  "target": null,
+  "scripts": "embed",
+  "params": {
+    "SCR_ENABLE": "1"
+  },
+  "defines": [],
+  "flash_kb": 2048,
+  "scripting": true,
+  "warnings": [],
+  "extra_patches": [],
+  "overlays": [],
+  "built": "2026-12-05T17:34:13+00:00",
+  "embedded_scripts": [
+    "scripts/command_confirm.lua",
+    "scripts/gps_confirm.lua",
+    "scripts/ids_gcs_bridge.lua",
+    "scripts/imu_confirm.lua",
+    "scripts/jamming_confirm.lua",
+    "scripts/mavlink_confirm.lua",
+    "scripts/mission_confirm.lua",
+    "scripts/modules/ids_common.lua",
+    "scripts/offboard_confirm.lua",
+    "scripts/parameter_confirm.lua"
+  ],
+  "artifacts": [
+    {
+      "file": "arducopter.apj",
+      "sha256": "01512d762f8725dfcc58be02934c41a9d235bfc4a64d30b03a8cb631f4abd49d",
+      "bytes": 1609582
+    },
+    {
+      "file": "arducopter.bin",
+      "sha256": "362c1d8425373274ee9cf2622e34667f8cfa344ee7580a8c95f1c5a470e63308",
+      "bytes": 1760448
+    },
+    {
+      "file": "arducopter.abin",
+      "sha256": "5a83f7098982db33c8408a98b1b238fd84cdb752bd8f3398e2228838225965c1",
+      "bytes": 1760543
+    },
+    {
+      "file": "arducopter.elf",
+      "sha256": "35643dc0b971608f363b8d2124ad1244b78d4aee82b884f88a23c3fc888073d5",
+      "bytes": 3580348
+    }
+  ],
+  "symbol_checks": {
+    "native AP_IDS": true,
+    "fw14 parameter seed": true,
+    "fw01 IDST timing": true,
+    "GNSS integrity engine": true,
+    "ids Lua binding": true
+  },
+  "size_summary": [
+    "Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)",
+    "bin/arducopter   1755804      4640   164436               1760444          205632  Not Applicable         "
+  ],
+  "base_commit": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+  "patches": [
+    "ardupilot_tracked_changes.patch",
+    "fw13_propagator_reset_stack.patch",
+    "fw01_idst_timing.patch",
+    "fw01b_idst_packet_timing.patch",
+    "fw14_param_seed.patch",
+    "fw14b_offboard_hijack.patch",
+    "gcc11plus_chibios_waddress.patch"
+  ],
+  "toolchain": "arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009"
+}

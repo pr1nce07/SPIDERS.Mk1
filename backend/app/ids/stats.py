@@ -39,14 +39,17 @@ class EWMA:
 
 
 class CUSUM:
-    """One-sided (upper) CUSUM on standardized input."""
+    """One-sided (upper) CUSUM on standardized input. `cap` bounds the sum, so one
+    huge sample cannot keep the alarm on long after the input is normal again."""
 
-    def __init__(self, k: float = 0.5, h: float = 5.0):
-        self.k, self.h = k, h
+    def __init__(self, k: float = 0.5, h: float = 5.0, cap: Optional[float] = None):
+        self.k, self.h, self.cap = k, h, cap
         self.s = 0.0
 
     def update(self, z: float) -> float:
         self.s = max(0.0, self.s + z - self.k)
+        if self.cap is not None:
+            self.s = min(self.s, self.cap)
         return self.s
 
     @property

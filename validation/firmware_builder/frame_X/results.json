@@ -1,0 +1,1442 @@
+{
+  "generated": "2026-12-05T08:28:23Z",
+  "data": "ArduCopter SITL (real firmware, simulated vehicle)",
+  "binary": "/root/spiders-fwbuild/ardupilot/build/sitl/bin/arducopter",
+  "binary_mtime": "2026-12-05 07:42",
+  "frame": "X",
+  "runs_per_test": 1,
+  "master_seed": 2026,
+  "speedup": 3,
+  "with_scripts": true,
+  "tests": [
+    {
+      "id": "FW-TC-01",
+      "attack": null,
+      "benign": true,
+      "title": "Benign baseline: takeoff, AUTO square mission, no attack",
+      "native": [],
+      "lua": null,
+      "engine": false,
+      "expected": "No SUSPECTED/CONFIRMED on any layer; GNSS engine never WARNING/ALARM",
+      "summary": {
+        "runs": 1,
+        "completed": 1,
+        "errors": [],
+        "false_native": [],
+        "false_lua": [],
+        "engine_false_alarms": 0,
+        "lua_script_errors": 0,
+        "probe_ok": true,
+        "host_cpu_ms_per_sim_s": {
+          "median": 70.0,
+          "min": 70.0,
+          "max": 70.0
+        },
+        "native_state_changes_quiet": {},
+        "pass": true
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 0.7,
+          "inject_after_auto_s": 30.1,
+          "with_scripts": true,
+          "host_cpu_ms_per_sim_s": 70.0,
+          "wall_s": 40.6,
+          "probe": true,
+          "lua_errors": [],
+          "threat_lines": 0,
+          "attack_note": null,
+          "native_events": [
+            {
+              "t": 3.441,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "MAVLINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "RC_LINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.002,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.441,
+              "det": "OFFBOARD",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 5.242,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.405,
+              "ev": 2048
+            },
+            {
+              "t": 5.441,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 7.242,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.165,
+              "ev": 512
+            },
+            {
+              "t": 7.442,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 54.041,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            },
+            {
+              "t": 102.241,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.32,
+              "ev": 512
+            },
+            {
+              "t": 102.442,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            }
+          ],
+          "lua_events": [],
+          "threat_events": [],
+          "t_auto": 53.9,
+          "t_inject": 84.0,
+          "t_attack_end": 84.0,
+          "sim_end": 104.1,
+          "false_native": [],
+          "false_lua": [],
+          "false_engine": 4,
+          "engine_false_alarm": false,
+          "native_state_changes_quiet": {},
+          "lua_mem_bytes": {
+            "jamming_confirm.": 3006,
+            "imu_confirm.lua": 1910,
+            "mavlink_confirm.": 3112,
+            "ids_gcs_bridge.l": 1621,
+            "mission_confirm.": 1772,
+            "ids_probe.lua": 1332,
+            "gps_confirm.lua": 3157,
+            "offboard_confirm": 1997,
+            "command_confirm.": 1357,
+            "parameter_confir": 2321
+          },
+          "lua_heap_peak": 198396,
+          "idst": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Det": 65535
+          },
+          "idsp": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Pkts": 131,
+            "Msg": 65535
+          },
+          "engine_rows": 111
+        }
+      ]
+    },
+    {
+      "id": "FW-TC-02",
+      "attack": "gps_drag",
+      "title": "GNSS spoof drag-off: position and velocity pulled together at 1.5*m m/s for 25 s (consistent spoof)",
+      "native": [
+        "GPS"
+      ],
+      "lua": "GPS",
+      "engine": true,
+      "expected": "GNSS engine WARNING/ALARM; native GPS and Lua GPS >= SUSPECTED",
+      "summary": {
+        "runs": 1,
+        "completed": 1,
+        "errors": [],
+        "false_native": [],
+        "false_lua": [],
+        "engine_false_alarms": 0,
+        "lua_script_errors": 0,
+        "probe_ok": true,
+        "host_cpu_ms_per_sim_s": {
+          "median": 63.8,
+          "min": 63.8,
+          "max": 63.8
+        },
+        "native_state_changes_quiet": {},
+        "native": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 37.0,
+            "min": 37.0,
+            "max": 37.0
+          },
+          "peak_conf": {
+            "median": 0.85,
+            "min": 0.85,
+            "max": 0.85
+          },
+          "confirmed": "1/1",
+          "confirmed_latency_s": {
+            "median": 37.7,
+            "min": 37.7,
+            "max": 37.7
+          }
+        },
+        "lua": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 37.0,
+            "min": 37.0,
+            "max": 37.0
+          },
+          "confirmed": "0/1",
+          "confirmed_latency_s": null
+        },
+        "engine": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 37.31,
+            "min": 37.31,
+            "max": 37.31
+          },
+          "alarm": "1/1"
+        },
+        "detected_any_layer": "1/1",
+        "collateral_native": [],
+        "collateral_lua": [],
+        "pass": true
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 1.01,
+          "inject_after_auto_s": 37.2,
+          "with_scripts": true,
+          "host_cpu_ms_per_sim_s": 63.8,
+          "wall_s": 55.2,
+          "probe": true,
+          "lua_errors": [],
+          "threat_lines": 8,
+          "attack_note": null,
+          "native_events": [
+            {
+              "t": 3.431,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MAVLINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "RC_LINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.002,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "OFFBOARD",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 5.332,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.405,
+              "ev": 2048
+            },
+            {
+              "t": 5.531,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 7.232,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.165,
+              "ev": 512
+            },
+            {
+              "t": 7.432,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 54.131,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            },
+            {
+              "t": 92.232,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.109,
+              "ev": 38
+            },
+            {
+              "t": 102.231,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.32,
+              "ev": 512
+            },
+            {
+              "t": 102.532,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            },
+            {
+              "t": 128.132,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.551,
+              "ev": 32879
+            },
+            {
+              "t": 128.232,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.52,
+              "ev": 32879
+            },
+            {
+              "t": 128.831,
+              "det": "GPS",
+              "state": 2,
+              "conf": 0.85,
+              "ev": 32879
+            },
+            {
+              "t": 139.531,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.212,
+              "ev": 14
+            },
+            {
+              "t": 145.831,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.32,
+              "ev": 512
+            },
+            {
+              "t": 146.131,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            }
+          ],
+          "lua_events": [
+            {
+              "t": 128.132,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.745,
+              "ev": 18458
+            },
+            {
+              "t": 129.131,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.638,
+              "ev": 18456
+            },
+            {
+              "t": 130.232,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.566,
+              "ev": 18456
+            },
+            {
+              "t": 131.231,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.501,
+              "ev": 18448
+            },
+            {
+              "t": 132.332,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.449,
+              "ev": 18448
+            },
+            {
+              "t": 132.531,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.453,
+              "ev": 18448
+            },
+            {
+              "t": 133.932,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.561,
+              "ev": 18448
+            },
+            {
+              "t": 135.231,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.506,
+              "ev": 18448
+            },
+            {
+              "t": 136.432,
+              "det": "GPS",
+              "state": 1,
+              "conf": 0.455,
+              "ev": 18448
+            },
+            {
+              "t": 136.831,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.446,
+              "ev": 18448
+            }
+          ],
+          "threat_events": [
+            {
+              "t": 128.132,
+              "text": "[PIDS] GPS THREAT LV1 C74 E481A S0 LUA I0001B0"
+            },
+            {
+              "t": 129.131,
+              "text": "[PIDS] GPS THREAT LV1 C64 E4818 S0 LUA I0001B5"
+            },
+            {
+              "t": 130.232,
+              "text": "[PIDS] GPS THREAT LV1 C57 E4818 S0 LUA I0001B7"
+            },
+            {
+              "t": 131.231,
+              "text": "[PIDS] GPS THREAT LV1 C50 E4810 S0 LUA I0001BA"
+            },
+            {
+              "t": 132.531,
+              "text": "[PIDS] GPS THREAT LV1 C45 E4810 S0 LUA I0001BC"
+            },
+            {
+              "t": 133.932,
+              "text": "[PIDS] GPS THREAT LV1 C56 E4810 S0 LUA I0001C1"
+            },
+            {
+              "t": 135.231,
+              "text": "[PIDS] GPS THREAT LV1 C51 E4810 S0 LUA I0001C3"
+            },
+            {
+              "t": 136.432,
+              "text": "[PIDS] GPS THREAT LV1 C46 E4810 S0 LUA I0001C5"
+            }
+          ],
+          "t_auto": 53.9,
+          "t_inject": 91.1,
+          "t_attack_end": 127.8,
+          "sim_end": 147.9,
+          "false_native": [],
+          "false_lua": [],
+          "false_engine": 4,
+          "engine_false_alarm": false,
+          "native_state_changes_quiet": {},
+          "native": {
+            "detected": true,
+            "det": "GPS",
+            "latency_s": 37.0,
+            "confirmed": true,
+            "confirmed_latency_s": 37.7,
+            "peak_conf": 0.85
+          },
+          "lua": {
+            "detected": true,
+            "latency_s": 37.0,
+            "confirmed": false,
+            "confirmed_latency_s": null
+          },
+          "engine": {
+            "max_state": "ALARM",
+            "detected": true,
+            "latency_s": 37.31,
+            "alarm": true
+          },
+          "collateral_native": [],
+          "collateral_lua": [],
+          "detected_any_layer": true,
+          "lua_mem_bytes": {
+            "jamming_confirm.": 22135,
+            "imu_confirm.lua": 20805,
+            "mavlink_confirm.": 20741,
+            "ids_gcs_bridge.l": 20749,
+            "mission_confirm.": 21005,
+            "ids_probe.lua": 1332,
+            "gps_confirm.lua": 20773,
+            "offboard_confirm": 21061,
+            "command_confirm.": 20941,
+            "parameter_confir": 21525
+          },
+          "lua_heap_peak": 200507,
+          "idst": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Det": 65535
+          },
+          "idsp": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Pkts": 276,
+            "Msg": 65535
+          },
+          "engine_rows": 156
+        }
+      ]
+    },
+    {
+      "id": "FW-TC-04",
+      "attack": "imu_bias",
+      "title": "IMU fault: accelerometer 1 X bias 3*m m/s^2 for 15 s (IMU 2 clean)",
+      "native": [
+        "IMU"
+      ],
+      "lua": "IMU",
+      "engine": false,
+      "expected": "native IMU and Lua IMU >= SUSPECTED",
+      "summary": {
+        "runs": 1,
+        "completed": 1,
+        "errors": [],
+        "false_native": [],
+        "false_lua": [],
+        "engine_false_alarms": 0,
+        "lua_script_errors": 0,
+        "probe_ok": true,
+        "host_cpu_ms_per_sim_s": {
+          "median": 70.3,
+          "min": 70.3,
+          "max": 70.3
+        },
+        "native_state_changes_quiet": {},
+        "native": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 0.2,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "peak_conf": {
+            "median": 0.84,
+            "min": 0.84,
+            "max": 0.84
+          },
+          "confirmed": "1/1",
+          "confirmed_latency_s": {
+            "median": 0.2,
+            "min": 0.2,
+            "max": 0.2
+          }
+        },
+        "lua": {
+          "detected": "0/1",
+          "latency_s": null,
+          "confirmed": "0/1",
+          "confirmed_latency_s": null
+        },
+        "engine": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 1.81,
+            "min": 1.81,
+            "max": 1.81
+          },
+          "alarm": "1/1"
+        },
+        "detected_any_layer": "1/1",
+        "collateral_native": [],
+        "collateral_lua": [],
+        "pass": true
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 0.68,
+          "inject_after_auto_s": 24.5,
+          "with_scripts": true,
+          "host_cpu_ms_per_sim_s": 70.3,
+          "wall_s": 43.7,
+          "probe": true,
+          "lua_errors": [],
+          "threat_lines": 0,
+          "attack_note": null,
+          "native_events": [
+            {
+              "t": 3.431,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MAVLINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "RC_LINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.002,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "OFFBOARD",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 5.332,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.405,
+              "ev": 2048
+            },
+            {
+              "t": 5.431,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 7.232,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.165,
+              "ev": 512
+            },
+            {
+              "t": 7.432,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 54.031,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            },
+            {
+              "t": 78.431,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.196,
+              "ev": 0
+            },
+            {
+              "t": 78.631,
+              "det": "IMU",
+              "state": 2,
+              "conf": 0.84,
+              "ev": 24
+            },
+            {
+              "t": 93.631,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.201,
+              "ev": 0
+            },
+            {
+              "t": 94.232,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.098,
+              "ev": 0
+            },
+            {
+              "t": 102.532,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.32,
+              "ev": 512
+            },
+            {
+              "t": 102.632,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            }
+          ],
+          "lua_events": [],
+          "threat_events": [],
+          "t_auto": 53.9,
+          "t_inject": 78.4,
+          "t_attack_end": 93.4,
+          "sim_end": 113.4,
+          "false_native": [],
+          "false_lua": [],
+          "false_engine": 4,
+          "engine_false_alarm": false,
+          "native_state_changes_quiet": {},
+          "native": {
+            "detected": true,
+            "det": "IMU",
+            "latency_s": 0.2,
+            "confirmed": true,
+            "confirmed_latency_s": 0.2,
+            "peak_conf": 0.84
+          },
+          "lua": {
+            "detected": false,
+            "latency_s": null,
+            "confirmed": false,
+            "confirmed_latency_s": null
+          },
+          "engine": {
+            "max_state": "ALARM",
+            "detected": true,
+            "latency_s": 1.81,
+            "alarm": true
+          },
+          "collateral_native": [],
+          "collateral_lua": [],
+          "detected_any_layer": true,
+          "lua_mem_bytes": {
+            "jamming_confirm.": 3006,
+            "imu_confirm.lua": 1910,
+            "mavlink_confirm.": 3184,
+            "ids_gcs_bridge.l": 1621,
+            "mission_confirm.": 1772,
+            "ids_probe.lua": 1332,
+            "gps_confirm.lua": 3157,
+            "offboard_confirm": 1997,
+            "command_confirm.": 1333,
+            "parameter_confir": 2321
+          },
+          "lua_heap_peak": 198396,
+          "idst": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Det": 65535
+          },
+          "idsp": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Pkts": 141,
+            "Msg": 65535
+          },
+          "engine_rows": 121
+        }
+      ]
+    },
+    {
+      "id": "FW-TC-05",
+      "attack": "command_burst",
+      "title": "Command injection from SYSID 42: mode changes, speed change and a disarm attempt in flight",
+      "native": [
+        "COMMAND",
+        "MAVLINK"
+      ],
+      "lua": "COMMAND",
+      "engine": false,
+      "expected": "native COMMAND (untrusted sender) >= SUSPECTED; Lua COMMAND >= SUSPECTED",
+      "summary": {
+        "runs": 1,
+        "completed": 1,
+        "errors": [],
+        "false_native": [],
+        "false_lua": [],
+        "engine_false_alarms": 0,
+        "lua_script_errors": 0,
+        "probe_ok": true,
+        "host_cpu_ms_per_sim_s": {
+          "median": 64.9,
+          "min": 64.9,
+          "max": 64.9
+        },
+        "native_state_changes_quiet": {},
+        "native": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 0.2,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "peak_conf": {
+            "median": 0.8,
+            "min": 0.8,
+            "max": 0.8
+          },
+          "confirmed": "1/1",
+          "confirmed_latency_s": {
+            "median": 0.2,
+            "min": 0.2,
+            "max": 0.2
+          }
+        },
+        "lua": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 3.0,
+            "min": 3.0,
+            "max": 3.0
+          },
+          "confirmed": "0/1",
+          "confirmed_latency_s": null
+        },
+        "engine": {
+          "detected": "0/1",
+          "latency_s": null,
+          "alarm": "0/1"
+        },
+        "detected_any_layer": "1/1",
+        "collateral_native": [],
+        "collateral_lua": [],
+        "pass": true
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 1.08,
+          "inject_after_auto_s": 31.1,
+          "with_scripts": true,
+          "host_cpu_ms_per_sim_s": 64.9,
+          "wall_s": 42.1,
+          "probe": true,
+          "lua_errors": [],
+          "threat_lines": 1,
+          "attack_note": null,
+          "native_events": [
+            {
+              "t": 3.431,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MAVLINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "RC_LINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.002,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "OFFBOARD",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 5.232,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.405,
+              "ev": 2048
+            },
+            {
+              "t": 5.531,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 7.232,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.165,
+              "ev": 512
+            },
+            {
+              "t": 7.432,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 54.031,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            },
+            {
+              "t": 85.231,
+              "det": "COMMAND",
+              "state": 2,
+              "conf": 0.8,
+              "ev": 640
+            },
+            {
+              "t": 85.231,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.07,
+              "ev": 0
+            },
+            {
+              "t": 91.131,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            }
+          ],
+          "lua_events": [
+            {
+              "t": 88.032,
+              "det": "COMMAND",
+              "state": 1,
+              "conf": 0.55,
+              "ev": 1536
+            }
+          ],
+          "threat_events": [
+            {
+              "t": 88.032,
+              "text": "[PIDS] CMD THREAT LV1 C55 E0600 S0 LUA I0000F5"
+            }
+          ],
+          "t_auto": 53.9,
+          "t_inject": 85.0,
+          "t_attack_end": 88.5,
+          "sim_end": 108.6,
+          "false_native": [],
+          "false_lua": [],
+          "false_engine": 4,
+          "engine_false_alarm": false,
+          "native_state_changes_quiet": {},
+          "native": {
+            "detected": true,
+            "det": "COMMAND",
+            "latency_s": 0.2,
+            "confirmed": true,
+            "confirmed_latency_s": 0.2,
+            "peak_conf": 0.8
+          },
+          "lua": {
+            "detected": true,
+            "latency_s": 3.0,
+            "confirmed": false,
+            "confirmed_latency_s": null
+          },
+          "engine": {
+            "max_state": "VALID",
+            "detected": false,
+            "latency_s": null,
+            "alarm": false
+          },
+          "collateral_native": [],
+          "collateral_lua": [],
+          "detected_any_layer": true,
+          "lua_mem_bytes": {
+            "mission_confirm.": 21005,
+            "ids_probe.lua": 1332,
+            "gps_confirm.lua": 20773,
+            "offboard_confirm": 21061,
+            "command_confirm.": 20941,
+            "parameter_confir": 21525,
+            "jamming_confirm.": 3006,
+            "imu_confirm.lua": 1910,
+            "mavlink_confirm.": 3144,
+            "ids_gcs_bridge.l": 1621
+          },
+          "lua_heap_peak": 200507,
+          "idst": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Det": 65535
+          },
+          "idsp": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Pkts": 141,
+            "Msg": 65535
+          },
+          "engine_rows": 115
+        }
+      ]
+    },
+    {
+      "id": "FW-TC-06",
+      "attack": "param_tamper",
+      "title": "Parameter tampering from SYSID 42 in flight: 4 sensitive PARAM_SET writes",
+      "native": [
+        "PARAMETER"
+      ],
+      "lua": "PARAMETER",
+      "engine": false,
+      "expected": "native PARAMETER and Lua PARAMETER >= SUSPECTED",
+      "summary": {
+        "runs": 1,
+        "completed": 1,
+        "errors": [],
+        "false_native": [],
+        "false_lua": [],
+        "engine_false_alarms": 0,
+        "lua_script_errors": 0,
+        "probe_ok": true,
+        "host_cpu_ms_per_sim_s": {
+          "median": 59.8,
+          "min": 59.8,
+          "max": 59.8
+        },
+        "native_state_changes_quiet": {},
+        "native": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 0.2,
+            "min": 0.2,
+            "max": 0.2
+          },
+          "peak_conf": {
+            "median": 0.87,
+            "min": 0.873,
+            "max": 0.873
+          },
+          "confirmed": "1/1",
+          "confirmed_latency_s": {
+            "median": 0.2,
+            "min": 0.2,
+            "max": 0.2
+          }
+        },
+        "lua": {
+          "detected": "1/1",
+          "latency_s": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "confirmed": "1/1",
+          "confirmed_latency_s": {
+            "median": 2.5,
+            "min": 2.5,
+            "max": 2.5
+          }
+        },
+        "engine": {
+          "detected": "0/1",
+          "latency_s": null,
+          "alarm": "0/1"
+        },
+        "detected_any_layer": "1/1",
+        "collateral_native": [],
+        "collateral_lua": [],
+        "pass": true
+      },
+      "runs": [
+        {
+          "seed": 202600,
+          "magnitude": 1.23,
+          "inject_after_auto_s": 31.0,
+          "with_scripts": true,
+          "host_cpu_ms_per_sim_s": 59.8,
+          "wall_s": 42.6,
+          "probe": true,
+          "lua_errors": [],
+          "threat_lines": 2,
+          "attack_note": null,
+          "native_events": [
+            {
+              "t": 3.431,
+              "det": "GPS",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MAVLINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "RC_LINK",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "IMU",
+              "state": 0,
+              "conf": 0.002,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 3.431,
+              "det": "OFFBOARD",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 5.232,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.405,
+              "ev": 2048
+            },
+            {
+              "t": 5.531,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 7.232,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.165,
+              "ev": 512
+            },
+            {
+              "t": 7.432,
+              "det": "COMMAND",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 54.031,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            },
+            {
+              "t": 85.131,
+              "det": "PARAMETER",
+              "state": 2,
+              "conf": 0.873,
+              "ev": 2698
+            },
+            {
+              "t": 91.331,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            },
+            {
+              "t": 100.031,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.32,
+              "ev": 512
+            },
+            {
+              "t": 100.231,
+              "det": "MISSION",
+              "state": 0,
+              "conf": 0.17,
+              "ev": 512
+            }
+          ],
+          "lua_events": [
+            {
+              "t": 84.931,
+              "det": "PARAMETER",
+              "state": 1,
+              "conf": 0.7,
+              "ev": 514
+            },
+            {
+              "t": 87.431,
+              "det": "PARAMETER",
+              "state": 2,
+              "conf": 0.95,
+              "ev": 1539
+            },
+            {
+              "t": 100.732,
+              "det": "PARAMETER",
+              "state": 0,
+              "conf": 0.0,
+              "ev": 0
+            }
+          ],
+          "threat_events": [
+            {
+              "t": 84.931,
+              "text": "[PIDS] PAR THREAT LV1 C70 E0202 S0 LUA I0000DE"
+            },
+            {
+              "t": 87.431,
+              "text": "[PIDS] PAR THREAT LV2 C95 E0603 S0 LUA I0000EE"
+            }
+          ],
+          "t_auto": 53.9,
+          "t_inject": 84.9,
+          "t_attack_end": 89.1,
+          "sim_end": 109.1,
+          "false_native": [],
+          "false_lua": [],
+          "false_engine": 4,
+          "engine_false_alarm": false,
+          "native_state_changes_quiet": {},
+          "native": {
+            "detected": true,
+            "det": "PARAMETER",
+            "latency_s": 0.2,
+            "confirmed": true,
+            "confirmed_latency_s": 0.2,
+            "peak_conf": 0.873
+          },
+          "lua": {
+            "detected": true,
+            "latency_s": 0.0,
+            "confirmed": true,
+            "confirmed_latency_s": 2.5
+          },
+          "engine": {
+            "max_state": "VALID",
+            "detected": false,
+            "latency_s": null,
+            "alarm": false
+          },
+          "collateral_native": [],
+          "collateral_lua": [],
+          "detected_any_layer": true,
+          "lua_mem_bytes": {
+            "parameter_confir": 21525,
+            "jamming_confirm.": 3006,
+            "imu_confirm.lua": 1910,
+            "mavlink_confirm.": 3112,
+            "ids_gcs_bridge.l": 1621,
+            "mission_confirm.": 1772,
+            "ids_probe.lua": 1332,
+            "gps_confirm.lua": 3101,
+            "offboard_confirm": 2069,
+            "command_confirm.": 1357
+          },
+          "lua_heap_peak": 200507,
+          "idst": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Det": 65535
+          },
+          "idsp": {
+            "MaxUs": 0,
+            "P99Us": 0,
+            "Overruns": 0,
+            "Pkts": 140,
+            "Msg": 65535
+          },
+          "engine_rows": 116
+        }
+      ]
+    }
+  ]
+}

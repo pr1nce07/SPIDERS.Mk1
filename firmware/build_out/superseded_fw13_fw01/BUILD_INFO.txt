@@ -1,0 +1,11 @@
+SPIDERS.Mk1 Pixhawk6C image: FW-13 stack fix + FW-01 IDST timing
+built:        2026-11-19T11:59:05Z  (UTC, WSL clock)
+tree:         /root/ardupilot-471  HEAD=dbe7921  branch=feature/gnss-integrity-physics
+toolchain:    arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009
+patches:      fw13_propagator_reset_stack.patch  b1cea2f46221b475...
+              fw01_idst_timing.patch             8a7094db5ab90711...
+apj sha256:   16ad724f13a49c6e96e7ff40f5bbe3c27a9db7a9bfd23db678b8d88155851abc
+elf sha256:   eb7959aed1f6ef0e3850039f7fc5118a6cf9bdc33e2f7f15108f4f9cddd5efda
+size:         bin/arducopter   1632004      4628   160364               1636632          329440  Not Applicable         
+NOT A RELEASE: FW-00 (release baseline, clean commit) is still open. Bench use only, props off.
+Set LOG_DISARMED=1 to record IDST while disarmed. Also SCR_ENABLE=1, SCR_HEAP_SIZE=400000 for the Lua scripts.

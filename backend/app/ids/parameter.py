@@ -31,6 +31,8 @@ class ParameterDetector(Detector):
         self.burst_w = float(self.cfg.get("burst_window_s", 10))
         self.ratio = float(self.cfg.get("large_deviation_ratio", 0.5))
         self.sensitive = tuple(self.cfg.get("sensitive_prefixes", []))
+        # Firmware-maintained counters (e.g. STAT_RUNTIME, re-sent every ~30 s) change by design.
+        self.counters = tuple(self.cfg.get("counter_prefixes", ["STAT_"]))
         self.values: dict[str, float] = {}
         self.original: dict[str, float] = {}
         self.sets: dict[str, dict] = {}
@@ -70,6 +72,8 @@ class ParameterDetector(Detector):
             return []
         old = self.values.get(name)
         self.values[name] = val
+        if self.counters and name.startswith(self.counters):
+            return []
         if old is None:
             self.original.setdefault(name, val)
             return []

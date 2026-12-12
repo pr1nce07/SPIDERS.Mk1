@@ -37,6 +37,8 @@ class IMUConsistencyDetector(Detector):
         self.acc_thr = float(self.cfg.get("accel_residual_mg", 350))
         self.gyr_thr = float(self.cfg.get("gyro_residual_mrads", 150))
         self.alt_thr = float(self.cfg.get("baro_gps_alt_residual_m", 25))
+        self.max_skew = float(self.cfg.get("max_pair_skew_ms", 50)) / 1000.0
+        self.settle_s = float(self.cfg.get("ground_settle_s", 15.0))
         ps = float(self.cfg.get("persistence_s", 2.0))
         self.imu: dict[int, dict] = {}
         self.acc_ewma = EWMA(0.3)
@@ -60,7 +62,8 @@ class IMUConsistencyDetector(Detector):
             acc = _vec(f, ("xacc", "yacc", "zacc"))
             gyr = _vec(f, ("xgyro", "ygyro", "zgyro"))
             if acc and gyr:
-                self.imu[IMU_MSGS[n]] = {"acc": acc, "gyr": gyr, "mono": ctx.mono, "idx": ev.idx}
+                self.imu[IMU_MSGS[n]] = {"acc": acc, "gyr": gyr, "mono": ctx.mono, "idx": ev.idx,
+                                         "boot": self._boot_s(f)}
                 out += self._cross_imu(ev, ctx)
                 out += self._imu_vs_ahrs(ev, ctx)
         elif n == "ATTITUDE":
@@ -80,8 +83,22 @@ class IMUConsistencyDetector(Detector):
             self.clip_prev = clips
         return out
 
+    @staticmethod
+    def _boot_s(f) -> Optional[float]:
+        if f.get("time_usec"):
+            return f["time_usec"] / 1e6
+        return f["time_boot_ms"] / 1e3 if f.get("time_boot_ms") else None
+
+    @staticmethod
+    def _skew(a, b) -> float:
+        if a["boot"] is not None and b["boot"] is not None and abs(a["boot"] - b["boot"]) < 10:
+            return abs(a["boot"] - b["boot"])
+        return 0.0  # no common vehicle clock (e.g. DataFlash, UNIX-epoch time_usec): rely on the arrival-time window
+
     def _cross_imu(self, ev, ctx):
-        fresh = {k: v for k, v in self.imu.items() if ctx.mono - v["mono"] < 0.5}
+        # Samples taken at different instants differ by the vehicle's own motion, so only compare simultaneous ones.
+        now = self.imu[IMU_MSGS[ev.msg_name]]
+        fresh = {k: v for k, v in self.imu.items() if ctx.mono - v["mono"] < 0.5 and self._skew(now, v) <= self.max_skew}
         if len(fresh) < 2:
             return []
         keys = sorted(fresh)
@@ -137,6 +154,9 @@ class IMUConsistencyDetector(Detector):
     def _alt(self, ev, ctx, ekf_alt):
         if not self.gps_alt or ctx.mono - self.gps_alt[1] > 2:
             return []
+        if ctx.gnss_unusable_on_ground(self.settle_s):
+            self.p_alt.update(False, ctx.mono)
+            return []  # nor learn the offset from a fix this poor
         diff = self.gps_alt[0] - ekf_alt
         if len(self.alt_offset) < self.alt_offset.n:
             self.alt_offset.push(diff)  # learn the static GPS/baro offset

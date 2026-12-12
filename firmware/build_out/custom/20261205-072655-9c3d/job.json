@@ -1,0 +1,12 @@
+{
+  "id": "20261205-072655-9c3d",
+  "spec": {
+    "target": "cubeorange",
+    "params": {
+      "FRAME_CLASS": "2",
+      "LOG_DISARMED": "1"
+    }
+  },
+  "user": "local-operator",
+  "started": "2026-12-05T07:26:55+00:00"
+}

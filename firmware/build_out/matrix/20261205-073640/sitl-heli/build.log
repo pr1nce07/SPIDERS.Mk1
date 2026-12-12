@@ -1,0 +1,267 @@
+
+$ /usr/bin/python3 ./waf configure --board=sitl
+Setting top to                           : /root/spiders-fwbuild/ardupilot 
+Setting out to                           : /root/spiders-fwbuild/ardupilot/build 
+Autoconfiguration                        : enabled 
+Checking for program 'python'            : /usr/bin/python3 
+Checking for python version >= 3.8.0     : 3.12.3 
+Setting board to                         : sitl 
+Processing /root/spiders-fwbuild/ardupilot/libraries/AP_HAL_SITL/hwdef/sitl/hwdef.dat
+Writing hwdef setup in /root/spiders-fwbuild/ardupilot/build/sitl/hwdef.h
+Using toolchain                          : native 
+Checking for 'g++' (C++ compiler)        : /usr/bin/g++ 
+Checking for 'gcc' (C compiler)          : /usr/bin/gcc 
+Checking for c flags '-MMD'              : yes 
+Checking for cxx flags '-MMD'            : yes 
+CXX Compiler                             : g++ 13.3.0 
+Checking for need to link with librt     : not necessary 
+Checking for feenableexcept              : yes 
+Enabling -Werror                         : no 
+Enabled OpenDroneID                      : no 
+Enabled firmware ID checking             : no 
+GPS Debug Logging                        : no 
+Enabled custom controller                : yes 
+Checking for HAVE_CMATH_ISFINITE         : yes 
+Checking for HAVE_CMATH_ISINF            : yes 
+Checking for HAVE_CMATH_ISNAN            : yes 
+Checking for NEED_CMATH_ISFINITE_STD_NAMESPACE : yes 
+Checking for NEED_CMATH_ISINF_STD_NAMESPACE    : yes 
+Checking for NEED_CMATH_ISNAN_STD_NAMESPACE    : yes 
+Checking for header endian.h                   : yes 
+Checking for header byteswap.h                 : yes 
+Checking for HAVE_MEMRCHR                      : yes 
+Configured VSCode Intellisense:                : no 
+DC_DSDL compiler in                            : /root/spiders-fwbuild/ardupilot/modules/DroneCAN/dronecan_dsdlc 
+Source is git repository                       : yes 
+Update submodules                              : yes 
+Checking for program 'git'                     : /usr/bin/git 
+Littlefs                                       : disabled 
+Checking for program 'size'                    : /usr/bin/size 
+Benchmarks                                     : disabled 
+Unit tests                                     : enabled 
+Scripting                                      : maybe 
+Scripting runtime checks                       : enabled 
+Debug build                                    : disabled 
+Coverage build                                 : disabled 
+Consistent build                               : disabled 
+Force 32-bit build                             : disabled 
+Checking for program 'rsync'                   : /usr/bin/rsync 
+Removing target_list file /root/spiders-fwbuild/ardupilot/build/sitl/target_list
+'configure' finished successfully (9.004s)
+
+$ /usr/bin/python3 ./waf heli -j10
+Waf: Entering directory `/root/spiders-fwbuild/ardupilot/build/sitl'
+Embedding file locations.txt:Tools/autotest/locations.txt
+Embedding file models/Callisto.json:Tools/autotest/models/Callisto.json
+Embedding file models/freestyle.json:Tools/autotest/models/freestyle.json
+Embedding file models/plane-3d.parm:Tools/autotest/models/plane-3d.parm
+Embedding file models/plane.parm:Tools/autotest/models/plane.parm
+Embedding file models/skywalker_2013.json:Tools/autotest/models/skywalker_2013.json
+Embedding file models/xplane_heli.json:Tools/autotest/models/xplane_heli.json
+Embedding file models/xplane_plane.json:Tools/autotest/models/xplane_plane.json
+No target_list file found, creating
+Generating compile_commands.json
+Build commands will be stored in build/sitl/compile_commands.json
+Generating compile_commands.json
+Build commands will be stored in build/sitl/compile_commands.json
+[1071/1438] Compiling libraries/AP_AHRS/AP_AHRS_Backend.cpp
+[1072/1438] Compiling libraries/AP_AHRS/AP_AHRS.cpp
+[1073/1438] Compiling libraries/AP_AHRS/AP_AHRS_DCM.cpp
+[1074/1438] Compiling libraries/AP_Airspeed/AP_Airspeed_NMEA.cpp
+[1075/1438] Compiling libraries/AP_Airspeed/AP_Airspeed.cpp
+[1076/1438] Compiling libraries/AP_Airspeed/AP_Airspeed_Params.cpp
+[1077/1438] Compiling libraries/AP_Baro/AP_Baro.cpp
+[1078/1438] Compiling libraries/AP_Baro/AP_Baro_SITL.cpp
+[1079/1438] Compiling libraries/AP_Baro/AP_Baro_Backend.cpp
+[1080/1438] Compiling libraries/AP_BattMonitor/AP_BattMonitor_Params.cpp
+[1081/1438] Compiling libraries/AP_BattMonitor/AP_BattMonitor.cpp
+[1082/1438] Compiling libraries/AP_BoardConfig/AP_BoardConfig.cpp
+[1083/1438] Compiling libraries/AP_HAL/SIMState.cpp
+[1084/1438] Compiling libraries/AP_InertialSensor/AP_InertialSensor.cpp
+[1085/1438] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Backend.cpp
+[1086/1438] Compiling libraries/AP_InertialSensor/AP_InertialSensor_Invensensev3.cpp
+[1087/1438] Compiling libraries/AP_InertialSensor/FastRateBuffer.cpp
+[1088/1438] Compiling libraries/AP_Math/SCurve.cpp
+[1089/1438] Compiling libraries/AP_Mission/AP_Mission.cpp
+[1090/1438] Compiling libraries/AP_DAL/AP_DAL_RangeFinder.cpp
+[1091/1438] Compiling libraries/AP_DAL/AP_DAL_VisualOdom.cpp
+[1092/1438] Compiling libraries/AP_DAL/AP_DAL.cpp
+[1093/1438] Compiling libraries/AP_DAL/AP_DAL_Beacon.cpp
+[1094/1438] Compiling libraries/AP_NavEKF2/AP_NavEKF2_OptFlowFusion.cpp
+[1095/1438] Compiling libraries/AP_NavEKF2/AP_NavEKF2.cpp
+[1096/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp
+[1097/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_GyroBias.cpp
+[1098/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_OptFlowFusion.cpp
+[1099/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_RngBcnFusion.cpp
+[1100/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_VehicleStatus.cpp
+[1101/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_core.cpp
+[1102/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp
+[1103/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Logging.cpp
+[1104/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp
+[1105/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3.cpp
+[1106/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_AirDataFusion.cpp
+[1107/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp
+[1108/1438] Compiling libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp
+[1109/1438] Compiling libraries/AP_Rally/AP_Rally.cpp
+[1110/1438] Compiling libraries/AP_Scheduler/AP_Scheduler.cpp
+[1111/1438] Compiling libraries/AP_Terrain/AP_Terrain.cpp
+[1112/1438] Compiling libraries/AP_Vehicle/AP_Vehicle.cpp
+[1113/1438] Compiling libraries/AP_Logger/AP_Logger.cpp
+[1114/1438] Compiling libraries/AP_Logger/AP_Logger_Backend.cpp
+[1115/1438] Compiling libraries/AP_Logger/LoggerMessageWriter.cpp
+[1116/1438] Compiling libraries/AP_Logger/AP_Logger_File.cpp
+[1117/1438] Compiling libraries/Filter/HarmonicNotchFilter.cpp
+[1118/1438] Compiling libraries/GCS_MAVLink/GCS_Common.cpp
+[1119/1438] Compiling libraries/GCS_MAVLink/GCS_Fence.cpp
+[1120/1438] Compiling libraries/GCS_MAVLink/GCS_MAVLink_Parameters.cpp
+[1121/1438] Compiling libraries/GCS_MAVLink/GCS_Dummy.cpp
+[1122/1438] Compiling libraries/GCS_MAVLink/GCS.cpp
+[1123/1438] Compiling libraries/RC_Channel/RC_Channel.cpp
+[1124/1438] Compiling libraries/StorageManager/StorageManager.cpp
+[1125/1438] Compiling libraries/AP_Frsky_Telem/AP_Frsky_SPort_Passthrough.cpp
+[1126/1438] Compiling libraries/AP_IBus_Telem/AP_IBus_Telem.cpp
+[1127/1438] Compiling libraries/AP_Relay/AP_Relay.cpp
+[1128/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol_SRXL2.cpp
+[1129/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol_UDP.cpp
+[1130/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FPort2.cpp
+[1131/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol_GHST.cpp
+[1132/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol.cpp
+[1133/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol_FPort.cpp
+[1134/1438] Compiling libraries/AP_RCProtocol/AP_RCProtocol_CRSF.cpp
+[1135/1438] Compiling libraries/AP_BLHeli/AP_BLHeli.cpp
+[1136/1438] Compiling libraries/AP_Proximity/AP_Proximity_Utils.cpp
+[1137/1438] Compiling libraries/AC_Fence/AC_Fence.cpp
+[1138/1438] Compiling libraries/AC_Fence/AC_PolyFence_loader.cpp
+[1139/1438] Compiling libraries/AC_Avoidance/AP_OADatabase.cpp
+[1140/1438] Compiling libraries/AC_Avoidance/AP_OABendyRuler.cpp
+[1141/1438] Compiling libraries/AC_Avoidance/AC_Avoid.cpp
+[1142/1438] Compiling libraries/AP_LandingGear/AP_LandingGear.cpp
+[1143/1438] Compiling libraries/AP_OSD/AP_OSD_ParamSetting.cpp
+[1144/1438] Compiling libraries/AP_OSD/AP_OSD_Screen.cpp
+[1145/1438] Compiling libraries/AP_OSD/AP_OSD_ParamScreen.cpp
+[1322/1438] Compiling libraries/AP_Filesystem/AP_Filesystem_posix.cpp
+[1323/1438] Compiling libraries/AP_ADSB/AP_ADSB.cpp
+[1324/1438] Compiling libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp
+[1325/1438] Compiling libraries/AP_ESC_Telem/AP_ESC_Telem_Backend.cpp
+[1326/1438] Compiling libraries/AP_GyroFFT/AP_GyroFFT.cpp
+[1327/1438] Compiling libraries/AP_RCTelemetry/AP_RCTelemetry.cpp
+[1328/1438] Compiling libraries/AP_RCTelemetry/AP_CRSF_Telem.cpp
+[1329/1438] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_InertialLabs.cpp
+[1330/1438] Compiling libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp
+[1331/1438] Compiling libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp
+[1332/1438] Compiling libraries/AP_AIS/AP_AIS.cpp
+[1333/1438] Compiling libraries/AP_Arming/AP_Arming.cpp
+[1334/1438] Compiling libraries/AP_Follow/AP_Follow.cpp
+[1335/1438] Compiling libraries/AC_AttitudeControl/AC_WeatherVane.cpp
+[1336/1438] Compiling libraries/AC_AttitudeControl/AC_AttitudeControl.cpp
+[1337/1438] Compiling libraries/AC_AttitudeControl/AC_PosControl.cpp
+[1338/1438] Compiling libraries/AC_PrecLand/AC_PrecLand.cpp
+[1339/1438] Compiling libraries/AC_WPNav/AC_Circle.cpp
+[1340/1438] Compiling libraries/AC_WPNav/AC_Loiter.cpp
+[1341/1438] Compiling libraries/AC_WPNav/AC_WPNav.cpp
+[1342/1438] Compiling libraries/AP_Motors/AP_MotorsMatrix.cpp
+[1343/1438] Compiling libraries/AP_Motors/AP_Motors_Thrust_Linearization.cpp
+[1344/1438] Compiling libraries/AP_Motors/AP_MotorsTri.cpp
+[1345/1438] Compiling libraries/AP_Motors/AP_MotorsMulticopter.cpp
+[1346/1438] Compiling libraries/AP_Avoidance/AP_Avoidance.cpp
+[1347/1438] Compiling libraries/AC_AutoTune/AC_AutoTune.cpp
+[1348/1438] Compiling libraries/AC_AutoTune/AC_AutoTune_Multi.cpp
+[1349/1438] Compiling libraries/AP_HAL_SITL/Storage.cpp
+[1350/1438] Compiling libraries/AP_HAL_SITL/UARTDriver.cpp
+[1351/1438] Compiling libraries/AP_HAL_SITL/SITL_cmdline.cpp
+[1352/1438] Compiling libraries/SITL/SITL.cpp
+[1353/1438] Compiling libraries/SITL/SIM_XPlane.cpp
+[1354/1438] Compiling libraries/SITL/SIM_Aircraft.cpp
+[1355/1438] Compiling libraries/SITL/SIM_DroneCANDevice.cpp
+[1356/1438] Compiling build/sitl/libraries/AP_Scripting/lua_generated_bindings.cpp
+[1357/1438] Compiling libraries/AP_Scripting/lua_bindings.cpp
+[1358/1438] Compiling libraries/AP_Scripting/AP_Scripting_CRSFMenu.cpp
+[1359/1438] Compiling libraries/AP_Scripting/lua_boxed_numerics.cpp
+[1360/1438] Compiling libraries/AP_Scripting/AP_Scripting_helpers.cpp
+[1361/1438] Compiling libraries/AP_Scripting/lua_scripts.cpp
+[1362/1438] Compiling ArduCopter/AP_ExternalControl_Copter.cpp
+[1363/1438] Compiling ArduCopter/mode_stabilize_heli.cpp
+[1364/1438] Compiling ArduCopter/mode_althold.cpp
+[1365/1438] Compiling ArduCopter/events.cpp
+[1366/1438] Compiling ArduCopter/toy_mode.cpp
+[1367/1438] Compiling ArduCopter/mode_guided_nogps.cpp
+[1368/1438] Compiling ArduCopter/tuning.cpp
+[1369/1438] Compiling ArduCopter/mode_acro.cpp
+[1370/1438] Compiling ArduCopter/rate_thread.cpp
+[1371/1438] Compiling ArduCopter/precision_landing.cpp
+[1372/1438] Compiling ArduCopter/avoidance_adsb.cpp
+[1373/1438] Compiling ArduCopter/baro_ground_effect.cpp
+[1374/1438] Compiling ArduCopter/takeoff_check.cpp
+[1375/1438] Compiling ArduCopter/autoyaw.cpp
+[1376/1438] Compiling ArduCopter/inertia.cpp
+[1377/1438] Compiling ArduCopter/mode_acro_heli.cpp
+[1378/1438] Compiling ArduCopter/mode_poshold.cpp
+[1379/1438] Compiling ArduCopter/motor_test.cpp
+[1380/1438] Compiling ArduCopter/AP_Arming_Copter.cpp
+[1381/1438] Compiling ArduCopter/mode_circle.cpp
+[1382/1438] Compiling ArduCopter/mode_stabilize.cpp
+[1383/1438] Compiling ArduCopter/mode_rtl.cpp
+[1384/1438] Compiling ArduCopter/mode_brake.cpp
+[1385/1438] Compiling ArduCopter/crash_check.cpp
+[1386/1438] Compiling ArduCopter/GCS_Copter.cpp
+[1387/1438] Compiling ArduCopter/GCS_MAVLink_Copter.cpp
+[1388/1438] Linking build/sitl/lib/libArduCopter_libs.a
+[1389/1438] Compiling ArduCopter/AP_State.cpp
+[1390/1438] Compiling ArduCopter/RC_Channel_Copter.cpp
+[1391/1438] Compiling ArduCopter/mode_turtle.cpp
+[1392/1438] Compiling ArduCopter/Attitude.cpp
+[1393/1438] Compiling ArduCopter/surface_tracking.cpp
+[1394/1438] Compiling ArduCopter/sensors.cpp
+[1395/1438] Compiling ArduCopter/UserParameters.cpp
+[1396/1438] Compiling ArduCopter/mode_flowhold.cpp
+[1397/1438] Compiling ArduCopter/heli.cpp
+[1398/1438] Compiling ArduCopter/AP_Rally.cpp
+[1399/1438] Compiling ArduCopter/commands.cpp
+[1400/1438] Compiling ArduCopter/land_detector.cpp
+[1401/1438] Compiling ArduCopter/mode_systemid.cpp
+[1402/1438] Compiling ArduCopter/ekf_check.cpp
+[1403/1438] Compiling ArduCopter/takeoff.cpp
+[1404/1438] Compiling ArduCopter/mode_sport.cpp
+[1405/1438] Compiling ArduCopter/mode_follow.cpp
+[1406/1438] Compiling ArduCopter/mode_avoid_adsb.cpp
+[1407/1438] Compiling ArduCopter/terrain.cpp
+[1408/1438] Compiling ArduCopter/navigation.cpp
+[1409/1438] Compiling ArduCopter/esc_calibration.cpp
+[1410/1438] Compiling ArduCopter/fence.cpp
+[1411/1438] Compiling ArduCopter/mode_autorotate.cpp
+[1412/1438] Compiling ArduCopter/system.cpp
+[1413/1438] Compiling ArduCopter/mode_loiter.cpp
+[1414/1438] Compiling ArduCopter/mode_guided_custom.cpp
+[1415/1438] Compiling ArduCopter/UserCode.cpp
+[1416/1438] Compiling ArduCopter/Log.cpp
+[1417/1438] Compiling ArduCopter/mode_guided.cpp
+[1418/1438] Compiling ArduCopter/mode_auto.cpp
+[1419/1438] Compiling ArduCopter/mode_throw.cpp
+[1420/1438] Compiling ArduCopter/mode_zigzag.cpp
+[1421/1438] Compiling ArduCopter/landing_gear.cpp
+[1422/1438] Compiling ArduCopter/Copter.cpp
+[1423/1438] Compiling ArduCopter/radio.cpp
+[1424/1438] Compiling ArduCopter/mode.cpp
+[1425/1438] Compiling ArduCopter/mode_flip.cpp
+[1426/1438] Compiling ArduCopter/mode_drift.cpp
+[1427/1438] Compiling ArduCopter/mode_autotune.cpp
+[1428/1438] Compiling ArduCopter/motors.cpp
+[1429/1438] Compiling ArduCopter/compassmot.cpp
+[1430/1438] Compiling ArduCopter/standby.cpp
+[1431/1438] Compiling ArduCopter/avoidance.cpp
+[1432/1438] Compiling ArduCopter/failsafe.cpp
+[1433/1438] Compiling ArduCopter/mode_smart_rtl.cpp
+[1434/1438] Compiling ArduCopter/mode_land.cpp
+[1435/1438] Compiling ArduCopter/Parameters.cpp
+[1436/1438] Compiling ArduCopter/afs_copter.cpp
+[1437/1438] Linking build/sitl/bin/arducopter-heli
+[1438/1438] checking symbols build/sitl/bin/arducopter-heli
+Waf: Leaving directory `/root/spiders-fwbuild/ardupilot/build/sitl'
+
+BUILD SUMMARY
+Build directory: /root/spiders-fwbuild/ardupilot/build/sitl
+Target               Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+---------------------------------------------------------------------------------------------------------------
+bin/arducopter-heli   4415133    210045   247168               4625178  Not Applicable  Not Applicable         
+
+'heli' finished successfully (1m31.931s)

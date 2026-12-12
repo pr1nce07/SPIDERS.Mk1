@@ -1,0 +1,55 @@
+{
+  "board": "Pixhawk1-1M",
+  "vehicle": "copter",
+  "target": null,
+  "scripts": "none",
+  "params": {},
+  "defines": [],
+  "flash_kb": 1024,
+  "scripting": false,
+  "warnings": [
+    "Pixhawk1-1M has 1024 KB flash: ArduPilot builds it without Lua scripting, so only the native AP_IDS stage runs (no *_confirm.lua, no ids binding)."
+  ],
+  "extra_patches": [],
+  "overlays": [],
+  "built": "2026-12-05T08:26:06+00:00",
+  "embedded_scripts": [],
+  "artifacts": [
+    {
+      "file": "arducopter.apj",
+      "sha256": "33535cbfe8328c8095b79b60cc4d186f0c197b0b5c6d14a8e26ba15f41ceef17",
+      "bytes": 925139
+    },
+    {
+      "file": "arducopter.bin",
+      "sha256": "4365b64824c329a0641a979e618dc573250e97e4e762b7ef8411b082aa0864d4",
+      "bytes": 1000192
+    },
+    {
+      "file": "arducopter.elf",
+      "sha256": "c0f4d75c13f1d62700699cb69eb1a21a324f11a565ebcde5fa5b228b9aec0f6a",
+      "bytes": 2121812
+    }
+  ],
+  "symbol_checks": {
+    "native AP_IDS": true,
+    "fw14 parameter seed": true,
+    "fw01 IDST timing": true,
+    "GNSS integrity engine": true
+  },
+  "size_summary": [
+    "Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)",
+    "bin/arducopter    998372      1792   101828               1000164           32000  Not Applicable         "
+  ],
+  "base_commit": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+  "patches": [
+    "ardupilot_tracked_changes.patch",
+    "fw13_propagator_reset_stack.patch",
+    "fw01_idst_timing.patch",
+    "fw01b_idst_packet_timing.patch",
+    "fw14_param_seed.patch",
+    "fw14b_offboard_hijack.patch",
+    "gcc11plus_chibios_waddress.patch"
+  ],
+  "toolchain": "arm-none-eabi-g++ (15:13.2.rel1-2) 13.2.1 20231009"
+}

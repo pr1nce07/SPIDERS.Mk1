@@ -1,0 +1,459 @@
+{
+  "generated": "20261205-073640",
+  "rows": [
+    {
+      "board": "sitl",
+      "vehicle": "copter",
+      "what": "SITL multicopter (attack lab target)",
+      "ok": true,
+      "rc": 0,
+      "minutes": 5.7,
+      "flash_kb": null,
+      "scripting": true,
+      "scripts": "sd",
+      "embedded": 0,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   4428365    209021   246240               4637386  Not Applicable  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/sitl-copter"
+    },
+    {
+      "board": "sitl",
+      "vehicle": "heli",
+      "what": "SITL helicopter",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.8,
+      "flash_kb": null,
+      "scripting": true,
+      "scripts": "sd",
+      "embedded": 0,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter-heli   4415133    210045   247168               4625178  Not Applicable  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter-heli"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/sitl-heli"
+    },
+    {
+      "board": "Pixhawk6C",
+      "vehicle": "copter",
+      "what": "Holybro Pixhawk 6C, STM32H743",
+      "ok": true,
+      "rc": 0,
+      "minutes": 0.5,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1632332      4628   160660               1636960          329112  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.abin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6C-copter"
+    },
+    {
+      "board": "Pixhawk6C",
+      "vehicle": "heli",
+      "what": "Pixhawk 6C, traditional helicopter",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.7,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter-heli   1625016      4628   161320               1629644          336432  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter-heli.apj",
+        "arducopter-heli.bin",
+        "arducopter-heli.abin",
+        "arducopter-heli.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6C-heli"
+    },
+    {
+      "board": "Pixhawk6X",
+      "vehicle": "copter",
+      "what": "Holybro Pixhawk 6X, STM32H753",
+      "ok": false,
+      "rc": 1,
+      "minutes": 0.3,
+      "flash_kb": null,
+      "scripting": null,
+      "scripts": null,
+      "embedded": 0,
+      "checks": {},
+      "size": "",
+      "warnings": [],
+      "error": "build failed; see /mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6X-copter/build.log",
+      "artifacts": [],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk6X-copter"
+    },
+    {
+      "board": "CubeOrange",
+      "vehicle": "copter",
+      "what": "CubePilot Cube Orange, STM32H743",
+      "ok": true,
+      "rc": 0,
+      "minutes": 0.4,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1686456      4628   158808               1691084          274992  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.abin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/CubeOrange-copter"
+    },
+    {
+      "board": "CubeOrangePlus",
+      "vehicle": "copter",
+      "what": "CubePilot Cube Orange+, STM32H757",
+      "ok": true,
+      "rc": 0,
+      "minutes": 4.9,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1755804      4640   164436               1760444          205632  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.abin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/CubeOrangePlus-copter"
+    },
+    {
+      "board": "Durandal",
+      "vehicle": "copter",
+      "what": "Holybro Durandal, STM32H743",
+      "ok": true,
+      "rc": 0,
+      "minutes": 4.8,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1639596      4628   161868               1644224          321848  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Durandal-copter"
+    },
+    {
+      "board": "Pixhawk4",
+      "vehicle": "copter",
+      "what": "Holybro Pixhawk 4, STM32F765",
+      "ok": true,
+      "rc": 0,
+      "minutes": 14.6,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1606212      4628   148420               1610840          453504  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk4-copter"
+    },
+    {
+      "board": "CUAVv5",
+      "vehicle": "copter",
+      "what": "CUAV V5, STM32F765",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.7,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1609776      4628   148536               1614404          449944  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/CUAVv5-copter"
+    },
+    {
+      "board": "fmuv3",
+      "vehicle": "copter",
+      "what": "Pixhawk 2.4.8 / Pixhawk 1 2 MB, STM32F427",
+      "ok": true,
+      "rc": 0,
+      "minutes": 9.5,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1583036      4604   123828               1587640          493120  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/fmuv3-copter"
+    },
+    {
+      "board": "MatekH743",
+      "vehicle": "copter",
+      "what": "Matek H743 FPV/racer, STM32H743",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.8,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1593588      4628   160460               1598216          105712  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.abin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/MatekH743-copter"
+    },
+    {
+      "board": "KakuteH7",
+      "vehicle": "copter",
+      "what": "Holybro Kakute H7, STM32H743",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.6,
+      "flash_kb": 2048,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1478776      4336   149432               1483112          220776  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/KakuteH7-copter"
+    },
+    {
+      "board": "SpeedyBeeF405v4",
+      "vehicle": "copter",
+      "what": "SpeedyBee F405 V4, STM32F405 1 MB",
+      "ok": false,
+      "rc": 1,
+      "minutes": 0.0,
+      "flash_kb": null,
+      "scripting": null,
+      "scripts": null,
+      "embedded": 0,
+      "checks": {},
+      "size": "",
+      "warnings": [],
+      "error": "ArduPilot has no board 'SpeedyBeeF405v4'. Run: fwbuild.py boards",
+      "artifacts": [],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/SpeedyBeeF405v4-copter"
+    },
+    {
+      "board": "Pixhawk1-1M",
+      "vehicle": "copter",
+      "what": "Pixhawk 1 with 1 MB flash limit, STM32F427",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.4,
+      "flash_kb": 1024,
+      "scripting": false,
+      "scripts": "none",
+      "embedded": 0,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true
+      },
+      "size": "bin/arducopter    998372      1792   101828               1000164           32000  Not Applicable         ",
+      "warnings": [
+        "Pixhawk1-1M has 1024 KB flash: ArduPilot builds it without Lua scripting, so only the native AP_IDS stage runs (no *_confirm.lua, no ids binding)."
+      ],
+      "error": null,
+      "artifacts": [
+        "arducopter.apj",
+        "arducopter.bin",
+        "arducopter.elf"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/Pixhawk1-1M-copter"
+    },
+    {
+      "board": "pxfmini",
+      "vehicle": "copter",
+      "what": "Erle-Brain 3 / PXFmini, Linux (Raspberry Pi)",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.8,
+      "flash_kb": null,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1919361     82388    86760               2001749  Not Applicable  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/pxfmini-copter"
+    },
+    {
+      "board": "navigator",
+      "vehicle": "copter",
+      "what": "Blue Robotics Navigator, Linux (Raspberry Pi 4)",
+      "ok": true,
+      "rc": 0,
+      "minutes": 1.8,
+      "flash_kb": null,
+      "scripting": true,
+      "scripts": "embed",
+      "embedded": 10,
+      "checks": {
+        "native AP_IDS": true,
+        "fw14 parameter seed": true,
+        "fw01 IDST timing": true,
+        "GNSS integrity engine": true,
+        "ids Lua binding": true
+      },
+      "size": "bin/arducopter   1957174     83452    87136               2040626  Not Applicable  Not Applicable         ",
+      "warnings": [],
+      "error": null,
+      "artifacts": [
+        "arducopter"
+      ],
+      "out": "/mnt/c/Users/princ/Downloads/SPIDERS_OFFLINE/SPIDERS.Mk1-main/firmware/build_out/matrix/20261205-073640/navigator-copter"
+    }
+  ]
+}

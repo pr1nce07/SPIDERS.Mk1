@@ -41,9 +41,13 @@ class GPSIntegrityDetector(Detector):
         self.min_sats = int(c.get("min_sats", 6))
         self.max_hdop = float(c.get("max_hdop", 2.5))
         self.persist_s = float(c.get("persistence_s", 3.0))
+        self.settle_s = float(c.get("ground_settle_s", 15.0))
         self.window = RollingWindow(int(c.get("window", 30)))
         self.ewma = EWMA(float(c.get("ewma_alpha", 0.15)))
-        self.cusum = CUSUM(float(c.get("cusum_k", 1.0)), float(c.get("cusum_h", 12.0)))
+        h = float(c.get("cusum_h", 12.0))
+        # Cap: without it a brief jump keeps the drift indicator on for minutes. 4h, not less: at 10 Hz a
+        # tighter cap drains before persistence_s and held offsets of 10-14 m are no longer SUSPECTED.
+        self.cusum = CUSUM(float(c.get("cusum_k", 1.0)), h, cap=4 * h)
         self.persist = Persistence(self.persist_s)
         self.persist_short = Persistence(min(1.0, self.persist_s))
         self.ekf_pos: Optional[dict] = None
@@ -96,9 +100,17 @@ class GPSIntegrityDetector(Detector):
                                    why="Fix type, satellite count or HDOP crossed a quality limit."))
         self._prev_degraded = degraded
         self.prev_quality = quality
+        if degraded:
+            ctx.gnss_degraded_mono = ctx.mono
         if fix is None or fix < 2 or lat in (None, 0) or lon in (None, 0):
             return out
         glat, glon = lat / 1e7, lon / 1e7
+        if ctx.gnss_unusable_on_ground(self.settle_s):
+            self.prev_fix = None
+            self.persist.update(False, ctx.mono)
+            self.persist_short.update(False, ctx.mono)
+            self.metrics = {"status": "Disarmed with a poor GNSS fix — jump and residual layers inactive", **inputs}
+            return out
 
         # ---- layer 3a: jump detection (implied speed between fixes)
         if self.prev_fix is not None:

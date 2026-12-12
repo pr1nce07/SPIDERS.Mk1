@@ -1150,6 +1150,73 @@ def settings_put(request: Request, patch: dict, p: Principal = ENGINEER):
     return {"updated": flat_patch, "note": "detector threshold changes apply to the next session"}
 
 
+# ====================================================================== firmware builder
+# Builds ArduPilot + PUSHPAK IDS images on this machine. It never flashes or contacts a vehicle.
+from .firmware_builder import FirmwareBuilder
+
+FW = FirmwareBuilder(config)
+
+
+class FirmwareBuildBody(BaseModel):
+    target: Optional[str] = Field(None, max_length=40)
+    board: Optional[str] = Field(None, max_length=64)
+    vehicle: Optional[str] = Field(None, max_length=10)
+    scripts: Optional[str] = Field(None, max_length=8)
+    heap: Optional[int] = None
+    params: dict[str, str] = Field(default_factory=dict)
+    no_gnss_integrity: bool = False
+    clean: bool = False
+
+
+@app.get("/api/firmware/options")
+def firmware_options(_=ENGINEER):
+    return FW.options()
+
+
+@app.get("/api/firmware/boards")
+def firmware_boards(_=ENGINEER):
+    return {"boards": FW.boards()}
+
+
+@app.get("/api/firmware/builds")
+def firmware_builds(_=ENGINEER):
+    cur = FW.current
+    return {"current": cur.view() if cur and cur.status == "running" else None, "history": FW.history()}
+
+
+@app.post("/api/firmware/builds")
+def firmware_build_start(request: Request, body: FirmwareBuildBody, p: Principal = ENGINEER):
+    if len(body.params) > 40:
+        raise HTTPException(400, detail={"type": "INVALID_VALUE", "message": "at most 40 extra parameters"})
+    job = FW.start(body.model_dump(), p.user)
+    rt(request).audit.record("FIRMWARE_BUILD_STARTED", job.id, job.spec, p.user, p.role)
+    return job.view(since=0)
+
+
+@app.get("/api/firmware/builds/{job_id}")
+def firmware_build_get(job_id: str, since: int = Query(0, ge=0), _=ENGINEER):
+    job = FW.get(job_id)
+    if job is None:
+        row = next((h for h in FW.history(200) if h["id"] == job_id), None)
+        if row is None:
+            raise KeyError(job_id)
+        return {**row, "log": [], "log_from": 0, "line_count": 0}
+    return job.view(since=since)
+
+
+@app.post("/api/firmware/builds/{job_id}/cancel")
+def firmware_build_cancel(request: Request, job_id: str, p: Principal = ENGINEER):
+    job = FW.cancel(job_id)
+    rt(request).audit.record("FIRMWARE_BUILD_CANCELLED", job.id, {}, p.user, p.role)
+    return job.view()
+
+
+@app.get("/api/firmware/builds/{job_id}/files/{name}")
+def firmware_build_file(job_id: str, name: str, _=ENGINEER):
+    f = FW.sd_zip(job_id) if name == "sd_card_APM.zip" else FW.file(job_id, name)
+    return FileResponse(f, filename=f"{job_id}_{f.name}", media_type="application/octet-stream")
+
+
 # ====================================================================== websockets
 @app.websocket("/ws/{channel}")
 async def ws(websocket: WebSocket, channel: str):

@@ -13,7 +13,7 @@ This document lists the firmware changes needed to close the onboard gaps in *SP
 | ID | Work item | Gap | Priority | GCS side |
 |---|---|---|---|---|
 | FW-00 | Release baseline: APJ/ELF/source/ROMFS identity | GAP-14 | P0 | `scripts/make_release_manifest.py` ready |
-| FW-01 | Bench + HITL validation and timing instrumentation | GAP-01 | P0 | `IDST` record format below; evaluation harness ready |
+| FW-01 | Bench + HITL validation and timing instrumentation | GAP-01 | P0 | `IDST` implemented as a patch (status below); evaluation harness ready |
 | FW-02 | Resolve PreArm `flow_of_ctrl` | GAP-03 | P0 | — |
 | FW-03 | Native DataFlash IDS records `IDSE/IDSH/IDSC/IDSF` | GAP-05 | P1 | **Parses `IDSE/IDSH/IDSF` today** |
 | FW-04 | Passive `PARAM_SET` receive hook + `IDSW` record | GAP-06 | P1 | **Parses `IDSW` today** (sender, result) |
@@ -82,6 +82,20 @@ The build_v3 tree also has uncommitted changes outside AP_IDS (`git status` show
 5. Repeat on at least two boards.
 
 **Done when (V-001..V-003):** no IDS-attributable reset or scheduler miss; `IDST.MaxUs` < 900 µs for every profile (report the maximum and p99, not the mean); RAM, stack and flash stay inside a written budget with margin.
+
+**Status (2026-11-19).** The instrumentation exists as a patch and one boot blocker found while preparing it is fixed. Nothing has run on a Pixhawk yet.
+- **`IDST` is implemented:** `GNSSIntegrity_snapshot/fw01_idst_timing.patch` (portable core `native/AP_IDS/AP_IDS_Timing.h`, host tests `native/tests/test_idst_timing.cpp`). It times `AP_IDS::update()`, which is exactly the `update_ids` task. Where it differs from the text above:
+  - Max, p99 and overruns are **cumulative since boot** (at 5 Hz a one-second window holds five samples), so the last `IDST` row of a log is the session summary.
+  - `Det` is the stage that took longest **in the run that set `MaxUs`**: 0–7 detector index, 8 GNSS engine logging, 9 adapters (RC poll + event-driven publishes), 65535 unmarked.
+  - The lazy one-time `init()` is excluded from the measurement; the cost of writing `IDST` is too.
+  - p99 is a 16 µs-resolution upper bound, never above `MaxUs`; runs of 1008 µs or more share one overflow bin.
+  - **Budget:** the overrun threshold is 900 µs as written here, but the Copter patch registers the task as `SCHED_TASK(update_ids, 5, 500, 170)`. Pick one; `AP_IDS_TIMING_BUDGET_US` sets it. Build cost on Pixhawk6C (both monitors): +588 B flash, +580 B RAM.
+  - **Bench logging:** DataFlash only records while armed unless `LOG_DISARMED=1`; set it for the props-off bench runs or no `IDST` or `IDSP` rows are written.
+- **`IDSP`: the per-packet path is measured too.** `AP_IDS::handle_mavlink()` (MAVLink, Command, Parameter and Offboard work) runs from `packetReceived`, not from `update_ids`, and under the max-`SRx_*` profile it is the heavier path, so it has its own monitor and record: `GNSSIntegrity_snapshot/fw01b_idst_packet_timing.patch` (applies on top of `fw01`). `IDSP  QIIIIIH  TimeUS, Boot, MaxUs, P99Us, Overruns, Pkts, Msg`:
+  - Cumulative since boot, like `IDST`; 4 µs histogram bins (0–251 µs; 252 µs and above share an overflow bin, where p99 is reported as `MaxUs`).
+  - `Pkts` is the number of packets handled, i.e. the load the other figures were taken under. `Msg` is the MAVLink message id of the slowest packet (65535 = unknown, or an id that does not fit in 16 bits).
+  - **Budget 180 µs** (`AP_IDS_TIMING_PKT_BUDGET_US`): the Copter scheduler declares the whole GCS `update_receive` task as `SCHED_TASK_CLASS(GCS, ..., update_receive, 400, 180, 102)`, so a single packet over that breaks the task budget by itself.
+  - Checked in SITL with a test GCS: `Pkts` equals the packets sent (505 of 505); with a test-only delay on `COMMAND_LONG`, `Overruns` equals the `COMMAND_LONG` sent (33 of 33) and `Msg` is 76.- **Stack overflow fixed:** `InertialPropagator::reset()` was `*this = InertialPropagator();`, which builds an 8.5 KB temporary (the 32-entry history ring). The Pixhawk6C main thread, which runs the scheduler tasks, has `HAL_PROCESS_STACK_SIZE 0x1C00` (7,168 B), and the first `update_ids()` reaches it through `AP_IDS::update()` → `init()`. SITL cannot show this (its stacks are megabytes); the ARM build warned `frame size of 8496 bytes is larger than 1300 bytes`. It now constructs in place: the frame is 8,512 B → 16 B (pinned arm-none-eabi 10.2.1, and again in the ELF of the real Pixhawk6C build); the largest remaining AP_IDS/GNSSInt frame is 700 B. Patch: `GNSSIntegrity_snapshot/fw13_propagator_reset_stack.patch` (also applied to `native/`). `run_tests.sh` and `test_native_gnss_integrity.py` now build the engine with `-Wframe-larger-than=1300`, ArduPilot's own limit, so this cannot come back unnoticed. This is a static result: **measure the main-thread stack high-water mark on the bench** (`@SYS/threads.txt`), which is still open here.
 
 ---
 
@@ -349,6 +363,20 @@ Found while running the upstream Copter autotests against the AP_IDS tree.
 | `AP_IDS_ENABLED 0` does not compile | Open. `IMUDetector.cpp:16` defines `constexpr uint8_t IMUDetector::MAX_IMUS;` before `#if AP_IDS_ENABLED`, while the class is only declared inside it. Move the definition inside the guard. This blocks a clean "feature off" baseline build. |
 | Idle bridge sends `FC_EVENT` about once a second | Open. `event_sequence` only advances when a detector's state, evidence or instance changes, and it rises about 2/s on a stationary SITL vehicle, with or without the GNSS engine. Find the flapping detector (likely an event-driven one reset every cycle in `AP_IDS_Adapters.cpp`) and add hysteresis, or rate-limit `FC_EVENT`. |
 | `ATTITUDE_FAST` rate about 350 Hz against a 400 Hz target | Environment timing on the WSL test machine; also fails with the engine off. |
+
+**Firmware attack lab (2 Dec 2026).** `firmware/attack_lab/run_firmware_attack_lab.py` attacks the SITL firmware
+(10 tests × 3 runs) and scores native AP_IDS, Lua and the GNSS engine; see `validation/firmware/FINDINGS.md`.
+All tests pass (every attack caught by at least one layer, 0 false alarms), but:
+
+| Item | Status / work |
+|---|---|
+| Native PARAMETER never scored the first write of a parameter (`ParameterDetector` only opened a track), so an untrusted sender writing each sensitive parameter once was invisible (0/3) | **Fixed** in the WSL tree: `fw14_param_seed.patch` seeds the track from `AP_Param`'s current value before an untrusted `PARAM_SET` is applied → 3/3 CONFIRMED at 0.2 s, no new false alarms. Built into the Pixhawk6C image `firmware/build_out/arducopter_fw14b.apj` (2 Dec 2026, with fw14b; 0 warnings); not yet run on hardware. Trusted-GCS writes are unchanged. |
+| Native OFFBOARD stayed below 0.45 while an untrusted SYSID streamed position targets (only the weighted 0.15 × source score counted, no tracking error is supplied); it reached SUSPECTED only after the stream ended | **Fixed**: `fw14b_offboard_hijack.patch`. An unexpected sender streaming setpoints to an armed vehicle scores ≥ 0.60, and ≥ 0.80 in GUIDED; the vehicle's own SYSID (onboard companion) now counts as an expected source with the configured GCS → lab 3/3 CONFIRMED at 0.4 s (was SUSPECTED at 18 s). A companion computer on a **different** SYSID would now be flagged; there is no parameter for extra trusted sources yet. |
+| Lua OFFBOARD missed a hijack that switches to GUIDED within 3 s of the trusted GCS going silent (it checked the silence only at the mode change, and the source flag alone was below SUSPECTED) | **Fixed** in `firmware/scripts/offboard_confirm.lua`: silence is re-checked for the whole GUIDED period, and GUIDED-by-command with the configured GCS silent is SUSPECTED on its own while flying → lab 3/3 at 2.6 s (was 0/3). A real GCS link loss during operator GUIDED is also reported as SUSPECTED. New benign lab test FW-TC-11 (trusted GCS flying GUIDED with a setpoint stream): 0 alarms on any layer. |
+| Lua RC_LINK reaches CONFIRMED only for about 0.3 s at the very end of the third RC loss (3 cycles ≥ 0.78) | Borderline: 2/3 CONFIRMED in one lab run, 3/3 in the other (detection 3/3 either way). Consider fewer confirm cycles or a longer hold. |
+| Consistent GNSS drag-off (position and velocity pulled together) is seen during the drag only by the GNSS engine (2 of 3 runs); native and Lua GPS fire only on the snap-back | Open: engine time-to-WARNING varied 10.5 s to end of attack. |
+| GNSS engine goes to ALARM on an accelerometer fault (3/3) | Open: correlate with native IMU before treating an engine ALARM as spoofing. |
+| Lua heap peak 200,789 B with the nine scripts: 98% of the 204,800 B default `SCR_HEAP_SIZE` | Open: raise `SCR_HEAP_SIZE` on the vehicle (400000 used in the lab) or cut per-script memory. |
 
 ---
 

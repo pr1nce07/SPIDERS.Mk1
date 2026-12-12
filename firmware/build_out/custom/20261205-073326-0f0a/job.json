@@ -1,0 +1,12 @@
+{
+  "id": "20261205-073326-0f0a",
+  "spec": {
+    "target": "sitl"
+  },
+  "user": "local-operator",
+  "started": "2026-12-05T07:33:26+00:00",
+  "finished": "2026-12-05T07:33:41+00:00",
+  "status": "cancelled",
+  "error": null,
+  "elapsed_s": 14.7
+}
