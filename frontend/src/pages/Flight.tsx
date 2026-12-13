@@ -1,6 +1,6 @@
 // Operational flight workspace (spec §57): map + attitude + telemetry + mode + battery + link + compact IDS.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLive } from "../services/store";
+import { useLive, testConfidenceSound } from "../services/store";
 import MapView from "../map/MapView";
 import Attitude from "../components/Attitude";
 import Chart, { type Series } from "../charts/Chart";
@@ -50,7 +50,11 @@ export default function Flight() {
     { name: "VFR ground speed", points: roll.groundspeed_ms || [] },
   ], [roll.gps_speed_ms?.length, tel.t]);
 
-  if (!tel.session_id) return <><PageTitle title="Flight" /><Empty title="NO VEHICLE CONNECTED" text="Connect a MAVLink source to begin telemetry monitoring." action={<button className="btn primary" onClick={() => openDrawer({ kind: "connect" })}>Open Connection Center</button>} /></>;
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("preview") === "incident") testConfidenceSound(false);
+  }, []);
+  const preview = <button className="btn sm" onClick={() => testConfidenceSound()}>Preview incident</button>;
+  if (!tel.session_id) return <><PageTitle title="Flight" right={preview} /><Empty title="No vehicle connected" text="Connect a MAVLink source to begin telemetry monitoring." action={<button className="btn primary" onClick={() => openDrawer({ kind: "connect" })}>Open Connection Center</button>} /></>;
   const f = (k: string, d = 1, u = "") => {
     const x = v[k];
     if (!x || x.value == null) return <span className="muted">N/A</span>;
@@ -61,10 +65,10 @@ export default function Flight() {
   const idsRows = ids?.comparison.rows || [];
   return (
     <div className="col">
-      <PageTitle title="Flight" sub={`${tel.session_id} · ${tel.kind}`} right={<><Badge v={tel.mode || "MODE N/A"} tone="info" /><Badge v={tel.armed == null ? "ARM N/A" : tel.armed ? "ARMED" : "DISARMED"} tone={tel.armed ? "high" : "muted"} /></>} />
-      <div className="grid" style={{ gridTemplateColumns: "minmax(0,1fr) 300px", gap: 12 }}>
+      <PageTitle title="Flight" sub={`${tel.session_id} · ${tel.kind}`} right={<>{preview}<Badge v={tel.mode || "MODE N/A"} tone="info" /><Badge v={tel.armed == null ? "ARM N/A" : tel.armed ? "ARMED" : "DISARMED"} tone={tel.armed ? "high" : "muted"} /></>} />
+      <div className="grid flight-layout" style={{ gridTemplateColumns: "minmax(0,1fr) 300px", gap: 12 }}>
         <div className="col">
-          <div style={{ height: 420 }}>
+          <div style={{ height: "max(370px, 53vh)" }}>
             <MapView track={track} vehicle={v.lat?.value != null ? { lat: v.lat.value, lon: v.lon.value, heading: v.heading_deg?.value } : null} home={tel.home} markers={markers} />
           </div>
           <div className="grid g2">
@@ -96,3 +100,5 @@ export default function Flight() {
     </div>
   );
 }
+
+

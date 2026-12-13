@@ -5,7 +5,7 @@ import { useLive } from "../services/store";
 import { go, openDrawer } from "../lib/nav";
 import MapView, { type MapMarker } from "../map/MapView";
 import { Badge, Confidence, Empty, Panel, State } from "../components/ui";
-import ConnectionCenter from "../components/ConnectionCenter";
+import Chart from "../charts/Chart";
 import { ago, num, time } from "../lib/format";
 import type { FieldValue, Telemetry } from "../types";
 
@@ -84,94 +84,55 @@ export default function Dashboard() {
   const timeline = useLive((s) => s.timeline);
   const health = useLive((s) => s.health);
   const markers = useMapMarkers();
-  const connected = Boolean(tel.session_id || tel.connection);
-  const openIncidents = Object.values(incidents).filter((i) => i.status === "OPEN");
-  const newAlerts = alerts.filter((a) => a.status === "NEW");
-  const dets = ids?.detectors || [];
-  const detOk = dets.filter((d) => d.health === "ONLINE" || d.health === "WAITING_FOR_DATA").length;
-  const recent = [...alerts].sort((a, b) => b.t - a.t).slice(0, 3);
-  const events = [...timeline].slice(-3).reverse();
+  const status = useLive(s => s.connection?.state ?? s.health?.connection?.state);
+  const ws = useLive(s => s.ws);
+  const connected = !!tel.session_id && ws.telemetry === "open" && status !== "DISCONNECTED";
+  const active = alerts.filter(a => a.status === "NEW");
+  const open = Object.values(incidents).filter(i => i.status === "OPEN");
+  const detectors = ws.ids === "open" ? ids?.detectors || [] : [];
+  const online = detectors.filter(d => d.health === "ONLINE").length;
+  const waiting = detectors.filter(d => d.health === "WAITING_FOR_DATA").length;
+  const ratio = detectors.length ? online / detectors.length : null;
   const vehicle = tel.vehicle || {};
   const lat = vehicle.lat?.value, lon = vehicle.lon?.value;
-  const readiness = [
-    ["Telemetry link", connected ? "Connected" : "Not connected", connected],
-    ["IDS service", dets.length ? `${detOk}/${dets.length} ready` : "Not reported", dets.length > 0],
-    ["Database", health?.database ? "Online" : "Not reported", Boolean(health?.database)],
+  const field = (f?: FieldValue) => connected && f?.availability === "AVAILABLE" && typeof f.value === "number" && f.value >= 0 ? f.value : null;
+  const hz = connected ? tel.connection?.packet_rate_hz : null;
+  const battery = field(vehicle.battery_remaining_pct);
+  const sats = field(vehicle.gps_sats);
+  const history = useLive(s => s.signal);
+  const series = useMemo(() => [
+    {name:"Telemetry (Hz)", color:"#739aff", area:true, points:history.rate},
+    {name:"Satellites", color:"#31c77e", points:history.sats}
+  ], [history]);
+  const recent = [...alerts].sort((a,b)=>b.t-a.t).slice(0,5);
+  const events = timeline.slice(-5).reverse();
+  const metrics = [
+    ["Telemetry", hz == null ? "—" : num(hz,0)+" Hz","M2 8Q12 -1 22 8M5.5 12Q12 6 18.5 12M9 16Q12 13 15 16M12 20h.01"],
+    ["Battery", battery == null ? "—" : battery+"%","M3 6.5h14q2 0 2 2v7q0 2-2 2H3q-2 0-2-2v-7q0-2 2-2ZM22 10v4M5 10v4m3-4v4m3-4v4m3-4v4"],
+    ["Satellites",sats == null ? "—" : String(sats),"M8 10l5-5 6 6-5 5zM10 8L5 3 2 6l5 5 3-3ZM16 14l5 5-3 3-5-5 3-3ZM17 7l4-4M2 15a7 7 0 0 1 7 7M2 19a3 3 0 0 1 3 3"]
   ];
-  const shortcuts = [
-    { id: "ids", title: "Detection center", sub: "Rules, health & anomaly signals", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z|M9 12l2 2 4-4" },
-    { id: "packets", title: "Packet explorer", sub: "Inspect MAVLink packet streams", icon: "M4 6h16|M4 12h16|M4 18h10" },
-    { id: "silktrace", title: "SILKTRACE", sub: "Native cases & universal drone forensics", icon: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z|M20 20l-4-4" },
-  ];
-  return (
-    <div className="overview">
-      <section className="overview-stats">
-        <button className="overview-stat" onClick={() => openDrawer({ kind: "connect" })}>
-          <span className="ov-label">CONNECTION STATUS</span><span className="ov-icon">ϟ</span>
-          <strong>{connected ? "Online" : "Offline"}</strong><small>{connected ? "Telemetry source attached" : "No telemetry source attached"}</small><i>↗</i>
-        </button>
-        <button className="overview-stat" onClick={() => go("alerts")}>
-          <span className="ov-label">NEW ALERTS</span><span className="ov-icon">♧</span>
-          <strong>{newAlerts.length}<em> events</em></strong><small>{newAlerts.length ? "Review new security alerts" : "No alerts in this workspace"}</small><i>↗</i>
-        </button>
-        <button className="overview-stat" onClick={() => go("incidents")}>
-          <span className="ov-label">OPEN INCIDENTS</span><span className="ov-icon">△</span>
-          <strong>{openIncidents.length}<em> cases</em></strong><small>{openIncidents.length ? "Cases require attention" : "No open cases recorded"}</small><i>↗</i>
-        </button>
-        <button className="overview-stat" onClick={() => go("ids")}>
-          <span className="ov-label">DETECTION ENGINE</span><span className="ov-icon">⌁</span>
-          <strong>{dets.length ? (detOk ? "Active" : "Degraded") : "Standby"}</strong><small>{dets.length ? `${detOk} of ${dets.length} detectors ready` : "Awaiting service status"}</small><i>↗</i>
-        </button>
-      </section>
-
-      <section className="overview-main-grid">
-        <article className="overview-panel network-panel">
-          <header className="overview-panel-head"><div><span className="ov-label">01 / LIVE MONITOR</span><h2>Network observatory</h2></div><span className="ov-pill"><b />{connected ? "LIVE TELEMETRY" : "AWAITING SIGNAL"}</span></header>
-          <div className="network-stage">
-            {connected ? <MapView track={track} vehicle={lat != null && lon != null ? { lat, lon, heading: vehicle.heading_deg?.value ?? vehicle.yaw_deg?.value } : null} home={tel.home} markers={markers} /> : (
-              <div className="radar-grid" aria-label="Waiting for telemetry">
-                <span className="radar-label north">N / 000°</span><span className="radar-label east">E / 090°</span><span className="radar-label south">S / 180°</span>
-                <div className="radar-rings"><span /><span /><span /><span /></div>
-                <div className="radar-mark"><img src="/brand/spider-mask-128.png" alt="SPIDERS.Mk1 vehicle marker" /></div>
-                <div className="radar-empty"><b>⌁ &nbsp; No live signal detected</b><small>Connect a source to visualize your mission data.</small></div>
-              </div>
-            )}
-          </div>
-          <footer className="overview-panel-foot"><span>● &nbsp; {connected ? "STREAM ACTIVE" : "STREAM INACTIVE"} &nbsp; / &nbsp; {num(tel.connection?.packet_rate_hz ?? 0, 0)} PACKETS / SEC</span><a onClick={() => go("packets")}>Go to packet explorer ↗</a></footer>
-        </article>
-
-        <div className="overview-right">
-          <article className="overview-panel get-started">
-            <header className="overview-panel-head"><span className="ov-label">GET STARTED</span><span className="ov-step">01 / 03</span></header>
-            <div className="get-icon"><img src="/brand/spider-mask-128.png" alt="SPIDERS.Mk1" /></div>
-            <h2>{connected ? "Telemetry connected." : "Connect your first data source."}</h2>
-            <p>{connected ? "Your workspace is receiving telemetry. Explore packets, detector health and recent events." : "Stream MAVLink telemetry, replay a capture, or start an isolated simulation to explore the platform."}</p>
-            <button className="get-action" onClick={() => openDrawer({ kind: "connect" })}>{connected ? "Manage connection" : "Configure connection"} <b>↗</b></button>
-            <div className="safe-note">♧ &nbsp; Receives data only · never sends commands</div>
-          </article>
-          <article className="overview-panel readiness-panel">
-            <header className="overview-panel-head"><div><span className="ov-label">SYSTEM / 02</span><h2>Readiness checks</h2></div><a onClick={() => go("health")}>→</a></header>
-            {readiness.map(([label, value, ok]) => <div className="readiness-row" key={label as string}><span className={ok ? "ready-dot ok" : "ready-dot"} /> <span>{label}</span><b>{value}</b></div>)}
-          </article>
-        </div>
-      </section>
-
-      <section className="overview-bottom-grid">
-        <article className="overview-panel recent-panel">
-          <header className="overview-panel-head"><div><span className="ov-label">ACTIVITY / 03</span><h2>Recent intelligence</h2></div><a onClick={() => go("alerts")}>View all alerts ↗</a></header>
-          {recent.length || events.length ? (
-            <div className="recent-list">
-              {recent.length ? recent.map((a) => <button className="recent-item" key={a.alert_id} onClick={() => openDrawer({ kind: "result", id: a.result_id })}><span className="recent-symbol">!</span><span><b>{a.title}</b><small>{a.detector} · {a.severity} · {ago(Math.max(0, (Date.now() / 1000) - a.t))}</small></span></button>) : events.map((e) => <button className="recent-item" key={e.id} onClick={() => e.ref?.incident_id ? go(`incidents/${e.ref.incident_id}`) : go("replay")}><span className="recent-symbol">≋</span><span><b>{e.title}</b><small>{e.type.replace(/_/g, " ").toLowerCase()} · {time(e.t)}</small></span></button>)}
-            </div>
-          ) : <div className="recent-empty"><span className="recent-symbol">≡</span><span><b>It's quiet in here</b><small>New detections and security events will appear when a session is active.</small></span></div>}
-        </article>
-        <article className="overview-panel quick-panel">
-          <header className="overview-panel-head"><div><span className="ov-label">QUICK ACCESS / 04</span><h2>Explore the platform</h2></div></header>
-          <div className="quick-grid">
-            {shortcuts.map((item) => <button className="quick-card" key={item.id} onClick={() => go(item.id)}><span className="quick-icon">{I(item.icon)}</span><i>↗</i><b>{item.title}</b><small>{item.sub}</small></button>)}
-          </div>
-        </article>
-      </section>
+  return <div className="studio">
+    <header><div><h1>Mission overview</h1><p>{connected ? "Receiving telemetry · "+tel.session_id : "No live telemetry. Connect a source to begin monitoring."}</p></div>
+    <button className="btn" onClick={()=>openDrawer({kind:"connect"})}>{connected?"Manage connection":"Connect source"}</button></header>
+    <div className="studio-grid">
+      <section><header><h2>System health</h2><button className="btn sm" onClick={()=>go("ids")}>View details</button></header>
+      <div className="readings">{metrics.map(([label,value,path])=><div key={label}>{I(path)} {value}<small>{label}</small></div>)}</div>
+      <div className="readiness">
+        <div><span>Detector readiness</span><strong>{ratio === null ? "Unavailable" : Math.round(ratio * 100) + "%"}</strong></div>
+        <progress aria-label="Detector readiness" max={1} value={ratio ?? 0} aria-valuetext={ratio === null ? "Unavailable" : online + " of " + detectors.length + " online"} />
+      </div>
+      <div className="facts"><span>Online　{ratio===null?"—":online+" / "+detectors.length}</span><span>Waiting　{ratio===null?"—":waiting}</span><span>Recorder　{ws.health!=="open"||health?.recording==null?"—":health.recording?"Active":"Off"}</span><span>Link　{connected?"Connected":"Offline"}</span></div></section>
+      <section><header><h2>✦　Signal history</h2><small>Last 12 min of session</small></header>
+      {history.rate.length || history.sats.length ? <Chart series={series} height={252}/> : <div className="awaiting">Waiting for signal data</div>}
+      <button className="insight" onClick={()=>go("alerts")}>Review alerts ↗<small>{active.length} new alerts · {open.length} open incidents {active[0] && " · "+active[0].title}</small></button></section>
     </div>
-  );
+    <div className="studio-grid lower">
+      <section><header><h2>Flight map</h2><button className="btn sm" onClick={()=>go("flight")}>Flight monitor ↗</button></header>
+      {connected ? <MapView height={320} track={track} vehicle={lat != null && lon != null ? {lat,lon,heading:vehicle.heading_deg?.value ?? vehicle.yaw_deg?.value}:null} home={tel.home} markers={markers}/> : <div className="awaiting"><button className="btn" onClick={()=>openDrawer({kind:"connect"})}>Connect to view flight map</button></div>}</section>
+      <section><header><h2>Recent activity</h2><button className="btn sm" onClick={()=>go("alerts")}>View alerts ↗</button></header>
+      {recent.length ? recent.map(a=><button className="entry" key={a.alert_id} onClick={()=>openDrawer({kind:"result",id:a.result_id})}>{a.title}<small>{a.severity} · {a.detector} · {time(a.t)}</small></button>) : events.length ? events.map(e=><button className="entry" key={e.id} onClick={()=>go(e.ref?.incident_id?"incidents/"+e.ref.incident_id:"replay")}>{e.title}<small>{time(e.t)}</small></button>) : <div className="awaiting">No recent activity</div>}</section>
+    </div>
+  </div>;
 }
+
+

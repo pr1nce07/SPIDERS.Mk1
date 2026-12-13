@@ -3,6 +3,7 @@ health, and the bridge from the event bus to WebSocket channels."""
 from __future__ import annotations
 
 import asyncio
+import math
 import hashlib
 import json
 import os
@@ -79,9 +80,10 @@ class ReplayController:
         self.t_end = items[-1].t if items else 0.0
         self._wake = asyncio.Event()
         self.finished = False
+        self.jumps = None
 
     def status(self) -> dict:
-        cur = self.items[min(self.pos, len(self.items) - 1)].t if self.items else 0.0
+        cur = self.items[max(0, self.pos - 1)].t if self.items else 0.0
         return {"ref": self.ref, "speed": self.speed, "paused": self.paused, "finished": self.finished, "position": self.pos,
                 "total": len(self.items), "t_start": self.t0, "t_end": self.t_end, "t_current": cur,
                 "offset_s": round(cur - self.t0, 2), "duration_s": round(self.t_end - self.t0, 2),
@@ -107,7 +109,9 @@ class ReplayController:
                     except asyncio.TimeoutError:
                         if wait > 0.5:
                             continue
-            last_wall, last_t = time.monotonic(), it.t
+            # Carry scheduling overhead forward instead of slowing down every frame.
+            last_wall = time.monotonic() if last_t is None else last_wall + max(0, it.t - last_t) / self.speed
+            last_t = it.t
             sess.pipeline.handle_item(it)
             self.pos += 1
             if self.pos % 200 == 0:
@@ -382,42 +386,88 @@ class Runtime:
         return {"session_id": sid, "replay": sess.replay.status()}
 
     async def replay_control(self, action: str, value: Any = None) -> dict:
-        sess = self.active
-        if not sess or not sess.replay:
-            raise RuntimeError("no replay active")
-        rc = sess.replay
-        if action in ("seek", "jump"):
-            target = float(value)
-            await self._replay_seek(sess, target)
-        else:
-            rc.control(action, value)
-        return rc.status()
+        async with self._lock:
+            sess = self.active
+            if not sess or not sess.replay:
+                raise RuntimeError("no replay active")
+            rc = sess.replay
+            if action == "jump" and isinstance(value, str) and value in ("anomaly", "incident", "command"):
+                if rc.jumps is None:
+                    scan = self._new_pipeline(sess.session_id, "replay", sess.source, live_clock=False,
+                                              persist=False, record=False, snapshots=False, bus=False)
+                    if scan.correlator:
+                        scan.correlator.alloc = IncidentIdAllocator()
+                    rc.jumps = await asyncio.to_thread(self._index_replay, scan, rc.items)
+                if value not in rc.jumps:
+                    return {**rc.status(), "missing": value}
+                await self._replay_seek(sess, rc.jumps[value])
+            elif action in ("seek", "jump"):
+                target = float(value)
+                if not math.isfinite(target):
+                    raise ValueError("Invalid seek time")
+                await self._replay_seek(sess, max(rc.t0, min(target, rc.t_end)))
+            elif action == "play" and rc.finished:
+                rc.paused = False
+                await self._replay_seek(sess, rc.t0, restart=True)
+            else:
+                rc.control(action, value)
+            return rc.status()
 
-    async def _replay_seek(self, sess: ActiveSession, target_t: float):
+    @staticmethod
+    def _index_replay(p, items):
+        # Search the recording independently of playback, including future events.
+        found = {}
+        for item in items:
+            p.handle_item(item)
+            while p.timeline:
+                event = p.timeline.popleft()
+                kind = event["type"]
+                if kind in ("COMMAND", "INCIDENT"):
+                    found.setdefault(kind.lower(), item.t)
+                if kind == "CRASH" or event["ref"].get("state") in ("ANOMALOUS", "SUSPECTED", "CONFIRMED"):
+                    found.setdefault("anomaly", item.t)
+            if len(found) == 3:
+                break
+        return found
+
+    async def _replay_seek(self, sess: ActiveSession, target_t: float, restart=False):
         rc = sess.replay
+        p = self._new_pipeline(sess.session_id, "replay", sess.source, live_clock=False,
+                               persist=False, record=False, snapshots=False, bus=False)
+        def fast():
+            idx = 0
+            while idx < len(rc.items) and rc.items[idx].t <= target_t:
+                p.handle_item(rc.items[idx])
+                idx += 1
+            return idx
+
         if sess.task:
             sess.task.cancel()
             try:
                 await sess.task
-            except (asyncio.CancelledError, Exception):
+            except asyncio.CancelledError:
                 pass
-        p = self._new_pipeline(sess.session_id, "replay", sess.source, live_clock=False, persist=False, record=False, snapshots=False, bus=False)
-        idx = 0
-        items = rc.items
-
-        def fast():
-            nonlocal idx
-            while idx < len(items) and items[idx].t < target_t:
-                p.handle_item(items[idx])
-                idx += 1
-        await asyncio.to_thread(fast)
+        try:
+            idx = 0 if restart else await asyncio.to_thread(fast)
+        except BaseException:
+            if not rc.finished:
+                sess.task = asyncio.create_task(rc.run(sess))
+            raise
         p.bus = self.bus
         sess.pipeline = p
         rc.pos = idx
-        rc.finished = False
-        sess.state = "CONNECTED"
-        self.bus.publish("REPLAY_RESYNC", {"session_id": sess.session_id, "t": target_t}, "replay")
-        sess.task = asyncio.create_task(rc.run(sess))
+        rc.finished = idx == len(rc.items)
+        sess.state = "REPLAY_COMPLETE" if rc.finished else "CONNECTED"
+        self.packet_batch.clear()
+        self.bus.publish("REPLAY_RESYNC", {
+            "session_id": sess.session_id, "t": target_t,
+            "timeline": list(p.timeline)[-3000:], "track": list(p.vstate.track)[-15000:],
+            "packets": [ev.summary() for ev in p.packets.last(200)],
+            "alerts": list(p.alerts.values())[-1000:][::-1],
+            "incidents": {k: Correlator.public(v) for k, v in p.correlator.incidents.items()} if p.correlator else {}
+        }, "replay")
+        sess.task = None if rc.finished else asyncio.create_task(rc.run(sess))
+
 
     async def stop_session(self, reason: str = "operator", actor="operator", role="admin") -> dict:
         async with self._lock:
@@ -886,3 +936,4 @@ class Runtime:
     def reload_rules(self):
         if self.active:
             self.active.pipeline.set_rules(self.compiled_rules())
+
