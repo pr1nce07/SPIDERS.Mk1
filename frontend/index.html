@@ -33,28 +33,64 @@
         const video = splash.querySelector("video");
         const root = document.getElementById("root");
         root.inert = true;
-        let finished = false;
-        const fallback = setTimeout(finish, 6500);
+        const localFile = location.protocol === "file:";
+        const folder = localFile && !/\/dist\/index\.html$/i.test(location.pathname)
+          ? "./public/brand/" : "./brand/";
+        const theme = matchMedia("(prefers-color-scheme: dark)").matches ? "Dark" : "Pearl";
+        const asset = folder + "SPIDERS-Intro-" + theme;
+        let finished = false, started = false, usingImage = false, timer;
         function finish() {
           if (finished) return;
           finished = true;
-          clearTimeout(fallback);
+          clearTimeout(timer);
           document.removeEventListener("keydown", skip);
+          document.removeEventListener("visibilitychange", start);
           root.inert = false;
+          if (localFile) {
+            root.innerHTML = '<main style="padding:10vh 5vw;text-align:center;font:16px system-ui"><h1>SPIDERS.MK1</h1><p>Start the local server with scripts/start.ps1, then open the dashboard.</p><a href="http://127.0.0.1:8600/">Open local dashboard</a></main>';
+          }
           splash.classList.add("leaving");
           setTimeout(() => splash.remove(), 220);
         }
         function skip(event) {
           if (event.key === "Escape") finish();
         }
+        function fallback() {
+          if (finished || usingImage) return;
+          usingImage = true;
+          clearTimeout(timer);
+          video.pause();
+          const image = new Image();
+          image.alt = "";
+          image.style.width = "min(33.3333vw, 59.2593vh)";
+          image.onload = () => {
+            clearTimeout(timer);
+            if (!finished) timer = setTimeout(finish, 3500);
+          };
+          image.onerror = finish;
+          timer = setTimeout(finish, 5000);
+          video.replaceWith(image);
+          image.src = asset + ".webp";
+        }
+        function start() {
+          if (document.hidden || started || finished) return;
+          started = true;
+          video.addEventListener("ended", () => { if (!usingImage) finish(); });
+          video.addEventListener("error", fallback);
+          video.addEventListener("playing", () => {
+            if (usingImage || finished) return;
+            clearTimeout(timer);
+            timer = setTimeout(finish, 6000);
+          }, {once:true});
+          timer = setTimeout(fallback, 2200);
+          video.muted = true;
+          video.src = asset + ".mp4";
+          video.play().catch(fallback);
+        }
         document.addEventListener("keydown", skip);
-        video.addEventListener("ended", finish, { once: true });
-        video.addEventListener("error", finish, { once: true });
-        video.muted = true;
-        video.src = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "/brand/SPIDERS-Intro-Dark.mp4"
-          : "/brand/SPIDERS-Intro-Pearl.mp4";
-        video.play().catch(finish);
+        document.addEventListener("visibilitychange", start);
+        start();
+
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
