@@ -2,7 +2,8 @@ import { useEffect, useState, type JSX } from "react";
 import { go, openDrawer, setMode, useMode, useRoute, type Mode } from "./lib/nav";
 import { setState, useLive } from "./services/store";
 import { api } from "./services/api";
-import { Dot, Toasts } from "./components/ui";
+import { toast } from "./services/store";
+import { Toasts } from "./components/ui";
 import Drawers from "./components/Drawers";
 import { num, stateTone } from "./lib/format";
 import Dashboard from "./pages/Dashboard";
@@ -58,12 +59,13 @@ export function Brand() {
   return (
     <a className="brand" href="#/dashboard" title="Security Packet Intrusion Detection Evaluation and Response System" aria-label="SPIDERS.Mk1 home">
       <span className="brand-logo" aria-hidden="true" />
-      <span className="brand-word">SPIDERS.<span className="brand-mk">Mk1</span></span>
+      <span className="brand-word">SPIDERS.<span className="brand-mk">MK1</span></span>
     </a>
   );
 }
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
+  const mode = useMode();
   const theme = useTheme();
   const tel = useLive((s) => s.telemetry);
   const health = useLive((s) => s.health);
@@ -79,7 +81,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
   const chips: [string, string, boolean?][] = [
     [`MAVLINK ${cstate}`, stateTone(cstate), cstate === "CONNECTING" || cstate === "RECONNECTING"],
     [health?.recording ? "RECORDING" : "NOT RECORDING", health?.recording ? "crit" : "muted", health?.recording],
-    [idsErr ? "IDS DEGRADED" : worst === "NORMAL" ? "IDS CLEAR" : `IDS ${worst}`, idsErr ? "warn" : stateTone(worst)],
+    [!ids?.detectors?.length ? "IDS STANDBY" : idsErr ? "IDS DEGRADED" : worst === "NORMAL" ? "IDS CLEAR" : `IDS ${worst}`, idsErr ? "warn" : stateTone(worst)],
     [`FC ${v.system_status?.value ?? "N/A"}`, v.system_status?.value === "ACTIVE" || v.system_status?.value === "STANDBY" ? "ok" : "muted"],
     [`GPS ${v.gps_fix?.value ?? "N/A"}`, v.gps_fix?.value === "3D" || String(v.gps_fix?.value || "").startsWith("RTK") ? "ok" : v.gps_fix ? "warn" : "muted"],
     [`BAT ${bat != null ? `${bat}%` : "N/A"}`, bat == null ? "muted" : bat > 30 ? "ok" : bat > 15 ? "warn" : "crit"],
@@ -90,15 +92,15 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
     <header className="topbar">
       <button className="btn ghost icon menu-btn" onClick={onMenu} aria-label="Open navigation">{I("M4 7h16|M4 12h16|M4 17h16")}</button>
       <Brand />
-      <div className="search">
-        <input type="search" enterKeyHint="search" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-label="Search incident, case or packet" placeholder="Search incident, case or packet" onKeyDown={(e) => {
-          const v = (e.target as HTMLInputElement).value.trim();
-          if (e.key !== "Enter" || !v) return;
-          if (/^INC-/i.test(v)) go(`incidents/${v.toUpperCase()}`);
-          else if (/^(CASE-|INC-)/i.test(v)) go(`silktrace/${v}`);
-          else go(`packets?q=${encodeURIComponent(v)}`);
-        }} />
-        {I("M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z|M20 20l-4-4")}
+      <div className="role-switch" data-mode={mode} role="group" aria-label="Workspace role">
+        {(["OPERATOR", "INVESTIGATOR", "ENGINEER"] as Mode[]).map(role => {
+          const label = role[0] + role.slice(1).toLowerCase();
+          return <button key={role} aria-pressed={mode === role} onClick={() => {
+            if (role === mode) return;
+            setMode(role);
+            toast("Switched to " + label + " role", "ok", "workspace-role");
+          }}>{label}</button>;
+        })}
       </div>
       {tel.kind === "simulation" && <span className="chip sim-label" title={tel.scenario ? `SIMULATION · ${tel.scenario}` : "SIMULATION"}>SIM<span className="chip-detail">ULATION{tel.scenario ? ` · ${tel.scenario}` : ""}</span></span>}
       {tel.kind === "replay" && <span className="chip bg-info t-info">REPLAY</span>}
@@ -120,7 +122,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           : I("M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5z")}
       </button>
       <button className={`btn sm ${cstate === "DISCONNECTED" ? "primary" : ""}`} onClick={() => openDrawer({ kind: "connect" })}>{cstate === "DISCONNECTED" ? "Connect" : "Connection"}</button>
-      <div className="operator"><div className="avatar">OP</div><span className="small dim">local operator</span></div>
+      <div className="operator"><div className="avatar">{mode.slice(0,2)}</div><span className="small dim">local {mode.toLowerCase()}</span></div>
     </header>
   );
 }
@@ -147,7 +149,7 @@ function StatusBar() {
       {item("DB", h?.database === "healthy" ? "ok" : "crit", `${h?.database ?? "N/A"} · q ${h?.subsystems?.database?.queued ?? 0}`)}
       {item("DISK", (h?.resources?.disk_free_mb ?? 1e9) < 2000 ? "warn" : "ok", h ? `${(h.resources.disk_free_mb / 1024).toFixed(1)} GB free` : "N/A")}
       {item("WS", wsOk ? "ok" : "crit", wsOk ? "connected" : "reconnecting…")}
-      {h?.read_only && <span className="it t-ok">READ-ONLY</span>}
+      {h?.request_streams ? <span className="it">STREAM REQUESTS</span> : h?.read_only && <span className="it t-ok">READ-ONLY</span>}
       <div className="grow" />
       <span className="mono">{clock.toISOString().substring(11, 19)} UTC</span>
     </footer>
@@ -232,16 +234,6 @@ export default function App() {
               </section>;
             })}
           </div>
-          <div className="nav-footer">
-            <div className="mode">
-              <span className="mode-label lbl">WORKSPACE ROLE</span>
-              {(["OPERATOR", "INVESTIGATOR", "ENGINEER"] as Mode[]).map((m) => (
-                <button key={m} className={mode === m ? "active" : ""} aria-pressed={mode === m} onClick={() => setMode(m)} title={m}>
-                  <Dot tone={mode === m ? "ok" : "muted"} /> <span className="lbl">{m.charAt(0) + m.slice(1).toLowerCase()}</span>
-                </button>
-              ))}
-            </div>
-          </div>
         </nav>
         <main className="workspace" id="workspace">
           <div className="page" key={page}><Page /></div>
@@ -253,3 +245,6 @@ export default function App() {
     </div>
   );
 }
+
+
+

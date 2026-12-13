@@ -4,6 +4,7 @@ import { useSyncExternalStore, useRef } from "react";
 import type { Alert, Health, IdsSnapshot, Incident, Packet, Telemetry, TimelineEvent } from "../types";
 
 export interface LiveState {
+  signal: {rate: [number,number][]; sats: [number,number][]; last:number};
   telemetry: Telemetry;
   track: [number, number, number, number][];
   ids: IdsSnapshot | null;
@@ -19,11 +20,11 @@ export interface LiveState {
   results: any[];
   builder: { nodes?: any; traces: any[] };
   sessionId: string | null;
-  toasts: { id: number; text: string; kind: string }[];
+  toasts: { id: number; group?: string; incident?: {ref:string; score:number; sample:boolean}; text: string; kind: string }[];
 }
 
 const initial: LiveState = {
-  telemetry: {}, track: [], ids: null, health: null, alerts: [], incidents: {}, timeline: [], packets: [], packetsPaused: false,
+  signal:{rate:[],sats:[],last:-Infinity}, telemetry: {}, track: [], ids: null, health: null, alerts: [], incidents: {}, timeline: [], packets: [], packetsPaused: false,
   connection: null, ws: {}, cases: {}, results: [], builder: { traces: [] }, sessionId: null, toasts: [],
 };
 
@@ -59,13 +60,42 @@ export function useLive<T>(selector: (s: LiveState) => T): T {
 }
 
 let toastId = 1;
-export function toast(text: string, kind: "info" | "error" | "ok" | "warn" = "info") {
+export function toast(text: string, kind: "info" | "error" | "ok" | "warn" = "info", group?: string, incident?: {ref:string; score:number; sample:boolean}) {
   const id = toastId++;
-  setState((s) => ({ toasts: [...s.toasts.slice(-4), { id, text, kind }] }));
-  setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), kind === "error" ? 7000 : 4000);
+  setState((s) => ({ toasts: [...s.toasts.filter(t => !group || t.group !== group).slice(-4), { id, text, kind, group, incident }] }));
+  setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), incident ? 8500 : kind === "error" ? 7000 : 4000);
 }
 
 // ------------------------------------------------------------------ websockets
+const notified = new Set<string>();
+const chime = new Audio("/confidence-alert.mp3");
+chime.preload = "auto";
+
+function announceIncident(ref: string, title: string, confidence: number, sample = false, sound = true) {
+  const score = Math.round(confidence * 1000) / 10;
+  toast(title, "warn", sample ? "incident-preview" : undefined, {ref, score, sample});
+  if (!sound || !chime.paused) return;
+  chime.currentTime = 0;
+  void chime.play().catch(error => {
+    toast(error.name === "NotAllowedError"
+      ? "Click anywhere in the app to allow sound for future incidents."
+      : "Unable to play the incident sound.", "info", "audio-feedback");
+  });
+}
+
+export function testConfidenceSound(sound = true) {
+  announceIncident("INC-DEMO-001", "GPS position discrepancy", 0.87, true, sound);
+}
+
+function notifyIncident(data: Incident) {
+  const {confidence, incident_id, session_id, title} = data;
+  if (typeof confidence !== "number" || !(confidence >= 0.60 && confidence <= 1)) return;
+  const key = session_id + ":incident:" + incident_id;
+  if (notified.has(key)) return;
+  notified.add(key);
+  if (notified.size > 5000) notified.delete(notified.values().next().value!);
+  announceIncident(incident_id, title, confidence);
+}
 const MAX_PACKETS = 5000;
 
 function onMessage(channel: string, msg: { type: string; data: any }) {
@@ -80,8 +110,21 @@ function onMessage(channel: string, msg: { type: string; data: any }) {
         track = track.length > 20000 ? [...track.slice(-15000), tp] : [...track, tp];
       }
       const reset = sid !== s.sessionId;
+      const t = data?.t;
+      let signal: LiveState["signal"] = reset || t < s.signal.last
+        ? {rate:[], sats:[], last:-Infinity} : s.signal;
+      if (sid && Number.isFinite(t) && t - signal.last >= 1) {
+        const sample = (points:[number,number][], value:number) => {
+          const next = points.filter(([at])=>at >= t - 720);
+          if (Number.isFinite(value) && value >= 0) next.push([t,value]);
+          return next;
+        };
+        const gps = data.vehicle?.gps_sats;
+        signal = {last:t, rate:sample(signal.rate,data.connection?.packet_rate_hz),
+          sats:sample(signal.sats,gps?.availability === "AVAILABLE" ? gps.value : NaN)};
+      }
       return {
-        telemetry: data, track, sessionId: sid,
+        telemetry: data, track, sessionId: sid, signal,
         ...(reset ? { alerts: [], incidents: {}, timeline: [], packets: [], results: [] } : {}),
       };
     });
@@ -90,14 +133,16 @@ function onMessage(channel: string, msg: { type: string; data: any }) {
   } else if (type === "health") {
     setState({ health: data });
   } else if (type === "alert") {
+
     setState((s) => {
       const others = s.alerts.filter((a) => a.alert_id !== data.alert_id);
       return { alerts: [data, ...others].slice(0, 1000) };
     });
   } else if (type === "incident") {
-    const isNew = !getState().incidents[data.incident_id];
+
     setState((s) => ({ incidents: { ...s.incidents, [data.incident_id]: data } }));
-    if (isNew) toast(`${data.incident_id}: ${data.title} (${data.state})`, "warn");
+    if (data.status === "OPEN") notifyIncident(data);
+
   } else if (type === "case") {
     setState((s) => ({ cases: { ...s.cases, [data.case_id]: { ...(s.cases[data.case_id] || {}), ...data } } }));
   } else if (type === "timeline") {
@@ -115,7 +160,9 @@ function onMessage(channel: string, msg: { type: string; data: any }) {
   } else if (type === "system") {
     toast(data.message, data.severity === "HIGH" ? "error" : "info");
   } else if (type === "resync") {
-    setState({ track: [], alerts: [], timeline: [], packets: [], results: [], incidents: {} });
+    if (data.session_id !== getState().sessionId) return;
+    setState({ signal:{rate:[],sats:[],last:-Infinity}, track: data.track ?? [], alerts: data.alerts ?? [],
+      timeline: data.timeline ?? [], packets: data.packets ?? [], results: [], incidents: data.incidents ?? {} });
   } else if (type === "trace") {
     setState((s) => ({ builder: { ...s.builder, traces: [data, ...s.builder.traces].slice(0, 50) } }));
   } else if (type === "nodes") {
@@ -162,3 +209,8 @@ export function connectChannel(channel: string) {
 export function startRealtime() {
   ["telemetry", "ids", "incidents", "events", "health", "builder"].forEach(connectChannel);
 }
+
+
+
+
+

@@ -1,7 +1,6 @@
 """LiveMavlinkSource: Serial/USB, UDP and TCP receive transports.
 
-Read-only by construction: the transports expose no write path, so the GCS
-cannot emit MAVLink (no heartbeats, no requests, no commands). Reconnection uses
+UDP and TCP are passive. Serial can send rate-limited stream requests. Reconnection uses
 exponential backoff and never blocks the event loop.
 """
 from __future__ import annotations
@@ -44,11 +43,12 @@ def parse_spec(spec: str, baud: int = 115200) -> LinkSpec:
 
 class LiveMavlinkSource:
     def __init__(self, spec: LinkSpec, push: Callable[[float, bytes, str], None], on_state: Callable[[str, str], None],
-                 reconnect: bool = True, rmin: float = 1.0, rmax: float = 15.0):
+                 reconnect: bool = True, rmin: float = 1.0, rmax: float = 15.0, request_streams=False, target=None):
         self.spec = spec
         self.push = push
         self.on_state = on_state
         self.reconnect = reconnect
+        self.request_streams, self.target = request_streams, target
         self.rmin, self.rmax = rmin, rmax
         self.state = "DISCONNECTED"
         self.detail = ""
@@ -169,17 +169,26 @@ class LiveMavlinkSource:
         except ImportError as exc:
             raise RuntimeError("pyserial not installed") from exc
         loop = asyncio.get_running_loop()
-        port = serial.Serial(self.spec.device, self.spec.baud, timeout=0.2)
+        port = serial.Serial(self.spec.device, self.spec.baud, timeout=0.2, write_timeout=0.3)
         self._set("CONNECTED", f"{self.spec.device} @ {self.spec.baud}")
         done = asyncio.Event()
         self._serial_stop.clear()
 
         def reader():
             try:
+                sub = None
+                if self.request_streams:
+                    from .streams import Subscription
+                    sub = Subscription(port, self.target)
                 while not self._serial_stop.is_set():
-                    data = port.read(4096)
+                    data = port.read(min(4096, port.in_waiting or 1))
                     if data:
                         loop.call_soon_threadsafe(self._rx, data)
+                        if sub and not self._serial_stop.is_set():
+                            try:
+                                sub.feed(data, time.monotonic())
+                            except Exception as exc:  # e.g. write timeout on a busy radio: retried on a later heartbeat
+                                loop.call_soon_threadsafe(self._set, "CONNECTED", f"Telemetry request failed, will retry: {exc}")
             except Exception as exc:
                 loop.call_soon_threadsafe(self._set, "ERROR", f"serial: {exc}")
             finally:

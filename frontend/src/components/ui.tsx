@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import type { Explanation, TimelineEvent, TraceRow } from "../types";
 import { fmtVal, stateTone, time } from "../lib/format";
-import { useLive } from "../services/store";
+import { useLive, setState } from "../services/store";
 
 export function Badge({ v, tone, outline, title }: { v: React.ReactNode; tone?: string; outline?: boolean; title?: string }) {
   const t = tone ?? stateTone(typeof v === "string" ? v : "");
@@ -136,8 +136,18 @@ export function KV({ rows }: { rows: [React.ReactNode, React.ReactNode][] }) {
 export function Toasts() {
   const toasts = useLive((s) => s.toasts);
   return (
-    <div className="toasts">
-      {toasts.map((t) => <div key={t.id} className={`toast ${t.kind}`}>{t.text}</div>)}
+    <div className="toasts" aria-live="polite" aria-relevant="additions">
+      {toasts.map((t) => t.incident ? (
+        <div key={t.id} className="toast incident-note">
+          <div className="note-top">
+            <span>{t.incident.sample ? "Preview" : "Incident"} · {t.incident.ref}</span>
+            <button aria-label="Dismiss incident notification" onClick={() => setState(s => ({toasts:s.toasts.filter(x => x.id !== t.id)}))}>×</button>
+          </div>
+          <strong>{t.text}</strong>
+          <div className="note-score"><span>Confidence</span><b>{t.incident.score}%</b></div>
+          <div className="note-track"><div style={{width:t.incident.score+"%"}} /></div>
+        </div>
+      ) : <div key={t.id} className={`toast ${t.kind}`}>{t.text}</div>)}
     </div>
   );
 }
@@ -270,3 +280,5 @@ export function Copy({ text, label = "Copy" }: { text: string; label?: string })
     </button>
   );
 }
+
+
