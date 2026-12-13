@@ -9,9 +9,54 @@
     <title>SPIDERS.Mk1 — Security Packet Intrusion Detection Evaluation and Response System</title>
     <link rel="icon" type="image/png" href="/brand/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/favicon.png" />
+    <style>
+      #startup {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: grid; place-items: center; background: #f9fafd;
+        transition: opacity 200ms ease-out;
+      }
+      #startup video { width: 100%; height: 100%; position: absolute; object-fit: contain; }
+      #startup.leaving { opacity: 0; pointer-events: none; }
+      @media (prefers-color-scheme: dark) { #startup { background: #0e0e10; } }
+      @media (prefers-reduced-motion: reduce) { #startup { transition: none; } }
+    </style>
   </head>
   <body>
+    <div id="startup" aria-label="SPIDERS.Mk1" role="img">
+      <video muted autoplay playsinline preload="auto" disablepictureinpicture></video>
+    </div>
     <div id="root"></div>
+    <script>
+      // One intro per document, independent of React renders and hash navigation.
+      (() => {
+        const splash = document.getElementById("startup");
+        const video = splash.querySelector("video");
+        const root = document.getElementById("root");
+        root.inert = true;
+        let finished = false;
+        const fallback = setTimeout(finish, 6500);
+        function finish() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(fallback);
+          document.removeEventListener("keydown", skip);
+          root.inert = false;
+          splash.classList.add("leaving");
+          setTimeout(() => splash.remove(), 220);
+        }
+        function skip(event) {
+          if (event.key === "Escape") finish();
+        }
+        document.addEventListener("keydown", skip);
+        video.addEventListener("ended", finish, { once: true });
+        video.addEventListener("error", finish, { once: true });
+        video.muted = true;
+        video.src = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "/brand/SPIDERS-Intro-Dark.mp4"
+          : "/brand/SPIDERS-Intro-Pearl.mp4";
+        video.play().catch(finish);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
