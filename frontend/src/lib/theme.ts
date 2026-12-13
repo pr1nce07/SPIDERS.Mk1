@@ -9,7 +9,7 @@ const mq = typeof window !== "undefined" ? window.matchMedia("(prefers-color-sch
 function readPref(): ThemePref {
   try {
     const v = localStorage.getItem(KEY) || localStorage.getItem("pushpak.theme");
-    return v === "dark" || v === "light" || v === "system" ? v : "light";
+    return v === "dark" || v === "light" || v === "system" ? v : "dark";
   } catch {
     return "light";
   }
@@ -53,3 +53,4 @@ export function useThemePref(): ThemePref {
 export function useTheme(): "light" | "dark" {
   return useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => resolved());
 }
+

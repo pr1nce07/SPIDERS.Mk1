@@ -1,0 +1,113 @@
+@font-face{font-family:Courbe;src:url("/brand/CourbeSans.otf") format("opentype");font-display:swap}
+:root{--bg:#f5f6f9;--text:#151720;--muted:#616575;--line:#e4e5eb;--accent:#13723e;--blue:#385bd1;--radius:12px}
+:root[data-theme=dark]{--nav-bg:#030304;--bg:#0e0e10;--bg-2:#101012;--panel:#161618;--panel-2:#1d1e21;--line:#29292d;--line-2:#35363a;--text:#f6f6f8;--muted:#a6a6b0;--text-2:#b9b9c1;--brand:#39d294;--accent:#60ee99;--accent-2:#39d294;--accent-soft:#153427;--blue:#82a1ff}
+.shell .workspace{background:var(--bg)}
+.shell .nav{background:var(--nav-bg)}
+.shell .topbar,.shell .statusbar{background:var(--bg-2)}
+.shell .brand{gap:2px}
+.shell .brand-logo{mask:none;background:transparent url("/brand/day.png") center/cover;width:44px;height:42px;mix-blend-mode:multiply}
+[data-theme=dark] .shell .brand-logo{background-image:url("/brand/night.png");mix-blend-mode:screen;filter:contrast(1.25)}
+.shell .brand-word{font:18px/1 Courbe,sans-serif;letter-spacing:0}
+.shell .brand-mk{color:#39d294;letter-spacing:0}
+.nav .nav-group>button.active{background:var(--panel-2);color:var(--text)}
+.shell .panel,.studio-grid>section{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.shell .panel>.ph{min-height:50px}
+.shell .panel>.ph h3{font-size:15px}
+.studio{font:14px "Segoe UI",sans-serif;max-width:1650px;margin:auto}
+.studio header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.studio h1,.studio h2{margin:0;letter-spacing:-.02em}
+.studio h1{font-size:25px;font-weight:600}
+.studio h2{font-size:17px;font-weight:500}
+.studio p,.studio small{color:var(--text-2);margin:5px 0 0;overflow-wrap:anywhere}
+.studio small{font-size:13px;display:block}
+.studio-grid{display:grid;grid-template-columns:minmax(355px,.88fr) 1.2fr;gap:17px;margin-top:18px}
+.studio-grid.lower{grid-template-columns:1.2fr 1fr}
+.studio-grid>section{overflow:hidden;display:flex;flex-direction:column}
+.studio-grid header{padding:12px 18px;border-bottom:1px solid var(--line);min-height:58px}
+.readings{display:flex;justify-content:space-around;font-size:19px;padding:18px 0 13px}
+.readings svg{color:var(--blue);width:22px;vertical-align:-4px}
+.studio .readiness{margin:auto 6%;padding:18px 0 24px}
+.readiness>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;font-weight:500}
+.readiness strong{font-size:17px;font-variant-numeric:tabular-nums}
+.readiness progress{display:block;appearance:none;width:100%;height:15px;border:none;border-radius:3px;overflow:hidden;background:var(--line-2);accent-color:var(--accent)}
+.readiness progress::-webkit-progress-bar{background:var(--line-2)}
+.readiness progress::-webkit-progress-value{background:linear-gradient(90deg,#139f61,#44df91)}
+.readiness progress::-moz-progress-bar{background:linear-gradient(90deg,#139f61,#44df91)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 6% 20px;font-size:13px}
+.facts span{border-left:1px solid var(--line-2);padding-left:9px}
+.studio .entry,.studio .insight{font:inherit;color:var(--text);text-align:left;padding:14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;overflow-wrap:anywhere}
+.studio .insight{margin:auto 18px 18px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;color:var(--accent)}
+.studio .entry:hover,.studio .insight:hover{background:var(--accent-soft)}
+.awaiting{display:grid;place-items:center;flex:1;min-height:220px;color:var(--muted);background:radial-gradient(ellipse at center,var(--panel-2),transparent)}
+@media(max-width:1060px){.studio-grid,.studio-grid.lower,.flight-layout{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:540px){.readings{font-size:15px}.facts{font-size:12px}.shell .brand-word{font-size:14px}.shell .brand-logo{width:32px;height:32px}}
+.role-switch {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,1fr);
+  flex:none; padding:3px; gap:2px; background:var(--panel-2);
+  border:1px solid var(--line-2); border-radius:11px;
+}
+.role-switch::before {
+  content:""; position:absolute; inset:3px auto 3px 3px; width:calc((100% - 10px) / 3); pointer-events:none;
+  background:var(--accent); border-radius:8px; box-shadow:0 1px 3px #0002;
+  transform:translateX(0);
+}
+.role-switch[data-mode=INVESTIGATOR]::before{transform:translateX(calc(100% + 2px))}
+.role-switch[data-mode=ENGINEER]::before{transform:translateX(calc(200% + 4px))}
+.role-switch button {
+  position:relative; border:none; background:transparent; color:var(--text-2);
+  padding:8px 12px; font:600 13px "Segoe UI",sans-serif; cursor:pointer; border-radius:8px;
+}
+.role-switch button:hover{color:var(--text)}
+.role-switch button[aria-pressed=true]{color:var(--bg-2)}
+@media(prefers-reduced-motion:no-preference){
+  .role-switch::before{transition:transform 235ms cubic-bezier(.22,1,.36,1)}
+  .role-switch button{transition:transform 130ms ease-out,color 115ms ease-out}
+  .role-switch button:active{transform:scale(.96);transition-duration:65ms}
+}
+.role-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media(max-width:1100px){.topbar .operator{display:none}}
+@media(max-width:760px){
+  :root{--top-h:106px}
+  .shell .topbar{flex-wrap:wrap;align-content:center;gap:5px 8px}
+  .topbar .role-switch{order:20;flex:0 0 100%}
+  .topbar .role-switch button{padding:9px 2px;font-size:12px}
+  .topbar .strip{display:none}
+  .topbar .theme-toggle{margin-left:auto}
+  .topbar .chip-detail{display:none}
+}
+
+
+/* Isolate the graph from repainting telemetry and inspector panels. */
+.builder .canvas { contain: layout paint; isolation: isolate; }
+.builder .react-flow__viewport, .builder .react-flow__node.dragging { will-change: transform; }
+.builder .react-flow__node.dragging .rnode { box-shadow: none; }
+
+/* Light mode: carbon outlines on containers, softer internal dividers. */
+:root[data-theme="light"] {
+  --carbon: #191E1C;
+  --bg: #F7F8F7;
+  --bg-2: var(--bg);
+  --panel: var(--bg);
+  --nav-bg: var(--bg);
+  --glass-surface: var(--bg);
+  --material: rgb(247 248 247 / 90%);
+}
+[data-theme="light"] .shell :is(.studio-grid > section, .panel, .card, .stats, .tstrip, .trace, .builder .canvas, .builder .toolbar, .libitem, .rnode:not(.selected):not(.err), .insight, .role-switch, .fw-file, pre.code),
+[data-theme="light"] :is(.drawer, .modal) {
+  border: 1px solid var(--carbon);
+}
+
+
+.toasts .incident-note {
+  width:min(348px,calc(100vw - 32px)); background:var(--panel); color:var(--text);
+  border:1px solid var(--line-2);border-left:4px solid var(--high);border-radius:13px;
+  box-shadow:0 10px 36px #0003;padding:13px 17px 18px; font:14px "Segoe UI",sans-serif;
+}
+.incident-note .note-top,.incident-note .note-score{display:flex;justify-content:space-between;align-items:center}
+.incident-note .note-top{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--text-2)}
+.incident-note button{background:none;border:0;cursor:pointer;color:inherit;font-size:20px;padding:0 5px}
+.incident-note strong{display:block;font-size:17px;margin:6px 0 14px}
+.incident-note .note-score{font-size:13px;color:var(--text-2)}
+.incident-note b{font-size:17px;color:var(--text)}
+.note-track{height:5px;background:var(--line-2);border-radius:5px;overflow:hidden;margin-top:7px}
+.note-track div{height:100%;background:var(--high)}

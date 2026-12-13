@@ -1,7 +1,7 @@
 // Settings: connection center, source-of-truth capability manifest, runtime settings, MAVLink schema.
 import { useState } from "react";
 import { api } from "../services/api";
-import { toast } from "../services/store";
+import { toast, testConfidenceSound } from "../services/store";
 import ConnectionCenter from "../components/ConnectionCenter";
 import SecuritySettings from "../components/SecuritySettings";
 import { resolved, setTheme, useThemePref, type ThemePref } from "../lib/theme";
@@ -91,6 +91,12 @@ function Display() {
           <span className="small muted">Saved in this browser. Maps, charts and rule graphs follow the selected theme.</span>
         </div>
       </Panel>
+      <Panel title="Event notifications">
+        <div className="row wrap">
+          <span className="small">Open incidents trigger one notification and chime at 60–100% confidence.</span>
+          <button className="btn" onClick={() => testConfidenceSound()}>Test alert sound</button>
+        </div>
+      </Panel>
       <Panel title="Remote access">
         <label className="fld">Bearer token for remote mode (stored in this browser only)
           <input className="in" type="password" onChange={(e) => { try { localStorage.setItem("pushpak.token", e.target.value); } catch { /* storage unavailable */ } }} />
@@ -99,3 +105,5 @@ function Display() {
     </div>
   );
 }
+
+

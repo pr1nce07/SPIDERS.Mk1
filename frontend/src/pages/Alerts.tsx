@@ -59,8 +59,8 @@ export default function Alerts() {
                     <td className="nowrap">
                       <button className="btn sm" onClick={() => openDrawer({ kind: "result", id: a.result_id })}>Open</button>{" "}
                       {a.incident_id && <button className="btn sm" onClick={() => go(`incidents/${a.incident_id}`)}>Investigate</button>}{" "}
-                      <button className="btn sm" onClick={() => act(a, "ACKNOWLEDGED")}>Ack</button>{" "}
-                      <button className="btn sm" onClick={() => act(a, "FALSE_POSITIVE")}>FP</button>{" "}
+                      <button className="btn sm" onClick={() => act(a, "ACKNOWLEDGED")}>Acknowledge</button>{" "}
+                      <button className="btn sm" onClick={() => act(a, "FALSE_POSITIVE")}>False positive</button>{" "}
                       <button className="btn sm" onClick={() => act(a, "RESOLVED")}>Resolve</button>{" "}
                       <button className="btn sm" onClick={() => snap(a)}>Snapshot</button>
                     </td>
@@ -74,3 +74,4 @@ export default function Alerts() {
     </div>
   );
 }
+

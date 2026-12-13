@@ -12,8 +12,32 @@ export default function ConnectionCenter({ onDone }: { onDone?: () => void }) {
   const [kind, setKind] = useState<Kind>("sim");
   const [host, setHost] = useState("127.0.0.1");
   const [port, setPort] = useState("14550");
-  const [device, setDevice] = useState("/dev/ttyUSB0");
-  const [baud, setBaud] = useState("115200");
+  const [device, setDevice] = useState("");
+  const [ports, setPorts] = useState<{ device: string; description: string }[]>([]);
+  const [refresh, setRefresh] = useState(0);
+  const [scanning, setScanning] = useState(false);
+  const [portError, setPortError] = useState(false);
+  const [manual, setManual] = useState(false);
+  // ArduPilot sends only heartbeats on a radio link until a ground station asks for more.
+  const [requestStreams, setRequestStreams] = useState(true);
+
+  useEffect(() => {
+    if (kind !== "serial" || manual) return;
+    let current = true;
+    setScanning(true);
+    setPortError(false);
+    api.get("/api/connection/ports").then((items: typeof ports) => {
+      if (!current) return;
+      // A backend without this endpoint answers with the app HTML, not a list.
+      if (!Array.isArray(items)) throw new Error("port list unavailable");
+      setPorts(items);
+      setDevice(previous => items.some(p => p.device === previous) ? previous : "");
+    }).catch(() => {
+      if (current) { setPorts([]); setDevice(""); setPortError(true); }
+    }).finally(() => { if (current) setScanning(false); });
+    return () => { current = false; };
+  }, [kind, refresh, manual]);
+  const [baud, setBaud] = useState("57600");
   const [scenario, setScenario] = useState("NORMAL_FLIGHT");
   const [dataset, setDataset] = useState("");
   const [speed, setSpeed] = useState(1);
@@ -38,7 +62,7 @@ export default function ConnectionCenter({ onDone }: { onDone?: () => void }) {
       let body: any;
       if (kind === "udp") body = { type: "live", spec: `udp:${host}:${port}` };
       else if (kind === "tcp") body = { type: "live", spec: `tcp:${host}:${port}` };
-      else if (kind === "serial") body = { type: "live", spec: `${device}:${baud}` };
+      else if (kind === "serial") body = { type: "live", spec: `${device.trim()}:${baud}`, request_streams: requestStreams };
       else if (kind === "sim") body = { type: "simulation", scenario, speed };
       else body = { type: "replay", dataset, speed };
       const r = await api.post("/api/connection", body);
@@ -83,10 +107,23 @@ export default function ConnectionCenter({ onDone }: { onDone?: () => void }) {
           </div>
         )}
         {kind === "serial" && (
-          <div className="row">
-            <label className="fld grow">Device<input className="in" value={device} onChange={(e) => setDevice(e.target.value)} placeholder="/dev/ttyUSB0 or COM3" /></label>
+          <>
+          <div className="row" style={{ flexWrap: "wrap" }}>
+            <label className="fld grow" style={{ minWidth: 180 }}>Device
+              {manual ? <input className="in" value={device} onChange={e => setDevice(e.target.value)} placeholder="COM3 or /dev/ttyUSB0" /> :
+                <select className="in" disabled={scanning} value={device} onChange={e => setDevice(e.target.value)}>
+                  <option value="">{scanning ? "Scanning ports..." : portError ? "Port scan failed" : ports.length ? "Select a port" : "No serial ports detected"}</option>
+                  {ports.map(p => <option key={p.device} value={p.device}>{p.device}{p.description && " - " + p.description}</option>)}
+                </select>}
+            </label>
+            {!manual && <button className="btn" disabled={scanning} onClick={() => setRefresh(n => n + 1)}>Refresh</button>}
             <label className="fld" style={{ width: 130 }}>Baud<select className="in" value={baud} onChange={(e) => setBaud(e.target.value)}>{["57600", "115200", "230400", "460800", "921600"].map((b) => <option key={b}>{b}</option>)}</select></label>
           </div>
+          <div className="row" style={{ flexWrap: "wrap" }}>
+            <button className="btn" onClick={() => { setManual(!manual); setDevice(""); }}>{manual ? "Show detected ports" : "Enter manually"}</button>
+            <label className="small"><input type="checkbox" checked={requestStreams} onChange={e => setRequestStreams(e.target.checked)} /> Request ArduPilot telemetry</label>
+          </div>
+          </>
         )}
         {kind === "sim" && (
           <>
@@ -107,8 +144,8 @@ export default function ConnectionCenter({ onDone }: { onDone?: () => void }) {
           <label className="fld">Speed<Seg<number> value={speed} onChange={setSpeed} options={[0.25, 0.5, 1, 2, 5, 10].map((v) => ({ v, l: `${v}×` }))} /></label>
         )}
         <div className="row">
-          <button className="btn primary" disabled={busy || (kind === "file" && !dataset)} onClick={connect}>{busy ? "Connecting…" : kind === "sim" ? "Start simulation" : kind === "file" ? "Start replay" : "Connect"}</button>
-          <span className="small muted">Read-only: the GCS only receives MAVLink; it never sends commands.</span>
+          <button className="btn primary" disabled={busy || (kind === "serial" && (!device.trim() || (!manual && scanning))) || (kind === "file" && !dataset)} onClick={connect}>{busy ? "Connecting…" : kind === "sim" ? "Start simulation" : kind === "file" ? "Start replay" : "Connect"}</button>
+          <span className="small muted">{kind === "serial" && requestStreams ? "Asks the drone for telemetry after its first heartbeat. No flight commands. Untick to only listen." : "Passive mode. SPIDERS only listens."}</span>
         </div>
         <div className="small muted">Examples: <Badge v="udp:127.0.0.1:14550" outline /> <Badge v="tcp:127.0.0.1:5760" outline /> <Badge v="/dev/ttyUSB0" outline /> <Badge v="COM3" outline /></div>
       </div>

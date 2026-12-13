@@ -2,9 +2,9 @@
 // the backend validates against the MAVLink registry and executes fixed node
 // implementations — no code is generated or evaluated.
 import { useTheme } from "../lib/theme";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  ReactFlow, Background, Controls, addEdge, applyEdgeChanges, applyNodeChanges,
+  ReactFlow, Background, Controls, addEdge, applyEdgeChanges, useStoreApi,
   type Connection, type Edge, type EdgeChange, type Node, type NodeChange, type ReactFlowInstance,
 } from "@xyflow/react";
 import { api } from "../services/api";
@@ -17,6 +17,21 @@ import type { DetectorHealth, RegistryMessage, Rule, RuleCatalog, RuleNode, Vali
 import { fmtVal } from "../lib/format";
 
 const nodeTypes = { rule: RuleNodeView };
+// React Flow owns the moving geometry. Sync document edits and live values
+// without overwriting an in-progress drag with the last saved position.
+function SyncDocument({ nodes }: { nodes: Node[] }) {
+  const store = useStoreApi();
+  useLayoutEffect(() => {
+    const { setNodes, nodeLookup } = store.getState();
+    setNodes(nodes.map(node => {
+      const current = nodeLookup.get(node.id);
+      return current?.dragging
+        ? { ...node, dragging: true, position: current.position }
+        : node;
+    }));
+  }, [nodes, store]);
+  return null;
+}
 const CATS = ["INPUT", "TRANSFORM", "LOGIC", "CORRELATION", "OUTPUT"];
 const SCENARIO_DATASETS = ["NORMAL_FLIGHT", "GPS_DRIFT", "GPS_JUMP", "GPS_IMU_MISMATCH", "MAVLINK_SEQUENCE_GAP", "HEARTBEAT_LOSS", "UNKNOWN_SOURCE",
   "COMMAND_BURST", "PARAMETER_CHANGE", "MISSION_CHANGE", "RC_DEGRADATION", "MULTI_SIGNAL_INCIDENT", "PUSHPAK_CONFIRMATION", "LUA_BINDING_MISMATCH"];
@@ -53,8 +68,8 @@ export default function Builder() {
   const undo = useRef<Rule[]>([]);
   const redo = useRef<Rule[]>([]);
   const rf = useRef<ReactFlowInstance<Node, Edge> | null>(null);
-  const liveNodes = useLive((s) => s.builder.nodes);
-  const liveTraces = useLive((s) => s.builder.traces);
+  const liveNodes = useLive((s) => liveOn ? s.builder.nodes : null);
+  const liveTraces = useLive((s) => liveOn ? s.builder.traces : null);
 
   const loadRules = () => api.get<Rule[]>("/api/rules").then(setRules).catch((e) => toast(e.message, "error"));
   useEffect(() => {
@@ -74,17 +89,6 @@ export default function Builder() {
       go(`builder/${rules[0].rule_id}`);
     }
   }, [route.id, rules.length]);
-
-  const canvasRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {  // re-fit after nodes are measured and whenever the canvas cell is resized
-    const fit = () => rf.current?.fitView({ padding: 0.12 });
-    const h = setTimeout(fit, 150);
-    const el = canvasRef.current;
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const ro = el ? new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fit, 60); }) : null;
-    if (el && ro) ro.observe(el);
-    return () => { clearTimeout(h); clearTimeout(t); ro?.disconnect(); };
-  }, [rule?.rule_id, rule?.version]);
 
   const update = useCallback((fn: (r: Rule) => Rule, record = true) => {
     setRule((cur) => {
@@ -158,8 +162,9 @@ export default function Builder() {
   }), [rule, liveNodes, liveOn]);
 
   const onNodesChange = (changes: NodeChange[]) => {
+    if (changes.every(c => c.type === "position" && c.dragging)) return;
     const removals = changes.filter((c) => c.type === "remove").map((c: any) => c.id);
-    const moves = changes.filter((c) => c.type === "position" && (c as any).position);
+    const moves = changes.filter((c) => c.type === "position" && !c.dragging && c.position);
     const selects = changes.filter((c) => c.type === "select" && (c as any).selected);
     if (selects.length) setSel((selects[0] as any).id);
     if (removals.length) {
@@ -170,12 +175,17 @@ export default function Builder() {
       });
       setSel(null);
     } else if (moves.length) {
-      const dragging = moves.some((m: any) => m.dragging);
-      update((r) => {
-        const applied = applyNodeChanges(moves, r.graph.nodes.map((n) => ({ id: n.id, position: n.position, data: {} })) as Node[]);
-        r.graph.nodes.forEach((n) => { const a = applied.find((x) => x.id === n.id); if (a) n.position = { x: Math.round(a.position.x), y: Math.round(a.position.y) }; });
+      const positions = new Map<string, { x: number; y: number }>();
+      for (const move of moves) {
+        if (move.type === "position" && move.position) positions.set(move.id, move.position);
+      }
+      update(r => {
+        for (const node of r.graph.nodes) {
+          const point = positions.get(node.id);
+          if (point) node.position = { x: point.x, y: point.y };
+        }
         return r;
-      }, !dragging);
+      });
     }
   };
   const onEdgesChange = (changes: EdgeChange[]) => {
@@ -362,15 +372,16 @@ export default function Builder() {
           </div>
         </div>
 
-        <div className="canvas" ref={canvasRef} onDragOver={(e) => e.preventDefault()} onDrop={(e) => {
+        <div className="canvas" onDragOver={(e) => e.preventDefault()} onDrop={(e) => {
           const t = e.dataTransfer.getData("application/pushpak-node");
           if (!t || !rf.current) return;
           addNode(t, rf.current.screenToFlowPosition({ x: e.clientX, y: e.clientY }));
         }}>
           {rule ? (
-            <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
+            <ReactFlow key={rule.rule_id} defaultNodes={nodes} autoPanOnNodeDrag={false} nodeDragThreshold={0} edges={edges} nodeTypes={nodeTypes} onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
               onInit={(i) => (rf.current = i)} onPaneClick={() => setSel(null)} fitView fitViewOptions={{ padding: 0.12 }} minZoom={0.15} maxZoom={2} colorMode={theme} deleteKeyCode={["Backspace", "Delete"]}
-              proOptions={{ hideAttribution: true }} defaultEdgeOptions={{ type: "smoothstep" }}>
+              proOptions={{ hideAttribution: true }} defaultEdgeOptions={{ type: "default" }}>
+              <SyncDocument nodes={nodes} />
               <Background gap={20} color="var(--line)" />
               <Controls />
             </ReactFlow>
@@ -408,7 +419,7 @@ export default function Builder() {
           <button className="btn" onClick={clone} disabled={!rule?.version}>Clone</button>
           <button className="btn danger" onClick={toggleEnabled} disabled={!rule?.published_version}>{rule?.status === "DISABLED" ? "Enable" : "Disable"}</button>
           {val && <span className={`small ${val.valid ? "t-ok" : "t-crit"}`}>{val.valid ? "✓ valid" : `✕ ${val.errors.length} error(s)`}{val.warnings?.length ? ` · ${val.warnings.length} warning(s)` : ""}</span>}
-          {liveOn && liveTraces.length > 0 && <button className="btn sm" onClick={() => { setTraceRows(liveTraces[0].result.trace); setModal("trace"); }}>OPEN RULE TRACE (live: {liveTraces.length})</button>}
+          {liveOn && liveTraces && liveTraces.length > 0 && <button className="btn sm" onClick={() => { setTraceRows(liveTraces[0].result.trace); setModal("trace"); }}>OPEN RULE TRACE (live: {liveTraces.length})</button>}
         </div>
       </div>
 
@@ -565,3 +576,5 @@ function RuleInspector({ rule, onChange, val }: { rule: Rule; onChange: (fn: (r:
     </div>
   );
 }
+
+

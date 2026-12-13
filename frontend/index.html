@@ -9,9 +9,90 @@
     <title>SPIDERS.Mk1 — Security Packet Intrusion Detection Evaluation and Response System</title>
     <link rel="icon" type="image/png" href="/brand/favicon.png" />
     <link rel="apple-touch-icon" href="/brand/favicon.png" />
+    <style>
+      #startup {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: grid; place-items: center; background: #f9fafd;
+        transition: opacity 200ms ease-out;
+      }
+      #startup video { width: 100%; height: 100%; position: absolute; object-fit: contain; }
+      #startup.leaving { opacity: 0; pointer-events: none; }
+      @media (prefers-color-scheme: dark) { #startup { background: #0e0e10; } }
+      @media (prefers-reduced-motion: reduce) { #startup { transition: none; } }
+    </style>
   </head>
   <body>
+    <div id="startup" aria-label="SPIDERS.Mk1" role="img">
+      <video muted autoplay playsinline preload="auto" disablepictureinpicture></video>
+    </div>
     <div id="root"></div>
+    <script>
+      // One intro per document, independent of React renders and hash navigation.
+      (() => {
+        const splash = document.getElementById("startup");
+        const video = splash.querySelector("video");
+        const root = document.getElementById("root");
+        root.inert = true;
+        const localFile = location.protocol === "file:";
+        const folder = localFile && !/\/dist\/index\.html$/i.test(location.pathname)
+          ? "./public/brand/" : "./brand/";
+        const theme = matchMedia("(prefers-color-scheme: dark)").matches ? "Dark" : "Pearl";
+        const asset = folder + "SPIDERS-Intro-" + theme;
+        let finished = false, started = false, usingImage = false, timer;
+        function finish() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          document.removeEventListener("keydown", skip);
+          document.removeEventListener("visibilitychange", start);
+          root.inert = false;
+          if (localFile) {
+            root.innerHTML = '<main style="padding:10vh 5vw;text-align:center;font:16px system-ui"><h1>SPIDERS.MK1</h1><p>Start the local server with scripts/start.ps1, then open the dashboard.</p><a href="http://127.0.0.1:8600/">Open local dashboard</a></main>';
+          }
+          splash.classList.add("leaving");
+          setTimeout(() => splash.remove(), 220);
+        }
+        function skip(event) {
+          if (event.key === "Escape") finish();
+        }
+        function fallback() {
+          if (finished || usingImage) return;
+          usingImage = true;
+          clearTimeout(timer);
+          video.pause();
+          const image = new Image();
+          image.alt = "";
+          image.style.width = "min(33.3333vw, 59.2593vh)";
+          image.onload = () => {
+            clearTimeout(timer);
+            if (!finished) timer = setTimeout(finish, 3500);
+          };
+          image.onerror = finish;
+          timer = setTimeout(finish, 5000);
+          video.replaceWith(image);
+          image.src = asset + ".webp";
+        }
+        function start() {
+          if (document.hidden || started || finished) return;
+          started = true;
+          video.addEventListener("ended", () => { if (!usingImage) finish(); });
+          video.addEventListener("error", fallback);
+          video.addEventListener("playing", () => {
+            if (usingImage || finished) return;
+            clearTimeout(timer);
+            timer = setTimeout(finish, 6000);
+          }, {once:true});
+          timer = setTimeout(fallback, 2200);
+          video.muted = true;
+          video.src = asset + ".mp4";
+          video.play().catch(fallback);
+        }
+        document.addEventListener("keydown", skip);
+        document.addEventListener("visibilitychange", start);
+        start();
+
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

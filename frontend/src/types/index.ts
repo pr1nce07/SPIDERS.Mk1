@@ -95,7 +95,7 @@ export interface TimelineEvent { id: string; t: number; ts: string; type: string
 export interface HealthIssue { component: string; status: string; message: string }
 export interface Health {
   status: string; score: number; issues: HealthIssue[]; mavlink: string; recording: boolean; database: string; websocket: string;
-  ids: string; forensics: string; session: { session_id: string; kind: string; source: string } | null; connection: any; read_only: boolean;
+  ids: string; forensics: string; session: { session_id: string; kind: string; source: string } | null; connection: any; read_only: boolean; request_streams?: boolean;
   subsystems: any; resources: { cpu_pct: number; ram_mb: number; system_ram_pct: number; disk_free_mb: number; disk_used_pct: number };
   errors_recent: any[]; uptime_s: number; version: string; server_time: string;
 }

@@ -116,7 +116,8 @@ def capabilities(request: Request, _=VIEW):
 def meta(request: Request, _=VIEW):
     r = rt(request)
     p: Principal = request.state.principal
-    return {"version": VERSION, "read_only": bool(r.config.get("security.read_only", True)), "user": p.user, "role": p.role,
+    requesting = bool(r.active and r.active.live and r.active.live.request_streams)
+    return {"version": VERSION, "request_streams": requesting, "read_only": not requesting and bool(r.config.get("security.read_only", True)), "user": p.user, "role": p.role,
             "remote_mode": bool(r.config.get("security.remote_mode", False)), "update_hz": r.config.get("gui.update_hz", 10),
             "dialect": r.registry.dialect_name, "custom_dialect": bool(r.config.get("mavlink.dialect_xml")),
             "scenarios": scenario_list(), "severities": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
@@ -751,7 +752,14 @@ def baseline_approve(request: Request, body: BaselineBody, p: Principal = ENGINE
 
 
 # ====================================================================== connection / sessions / replay
+@app.get("/api/connection/ports")
+def serial_ports(p: Principal = OPERATE):
+    from .sources.streams import ports
+    return ports()
+
+
 class ConnectBody(BaseModel):
+    request_streams: bool = Field(False, strict=True)
     type: str = Field(..., pattern="^(live|simulation|replay)$")
     spec: Optional[str] = Field(None, max_length=200)
     scenario: Optional[str] = None
@@ -763,7 +771,7 @@ class ConnectBody(BaseModel):
 async def connection_open(request: Request, body: ConnectBody, p: Principal = OPERATE):
     r = rt(request)
     if body.type == "live":
-        return await r.start_live(body.spec or r.config.get("mavlink.connection"), p.user, p.role)
+        return await r.start_live(body.spec or r.config.get("mavlink.connection"), p.user, p.role, request_streams=body.request_streams)
     if body.type == "simulation":
         return await r.start_simulation(body.scenario or "NORMAL_FLIGHT", body.speed, actor=p.user, role=p.role)
     return await r.start_replay(body.dataset or "", body.speed, p.user, p.role)
