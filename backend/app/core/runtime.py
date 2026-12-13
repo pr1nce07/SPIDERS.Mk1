@@ -292,21 +292,30 @@ class Runtime:
                                        "meta": D.dumps({"capture": f"{session_id}.tlog" if record else None})})
         return p
 
-    async def start_live(self, spec_text: str, actor="operator", role="admin") -> dict:
+    async def start_live(self, spec_text: str, actor="operator", role="admin", *, request_streams=False) -> dict:
         spec = parse_spec(spec_text, int(self.config.get("mavlink.baud", 115200)))
+        if request_streams:
+            from ..sources.streams import ports
+            if spec.kind != "serial" or spec.device not in {p["device"] for p in await asyncio.to_thread(ports)}:
+                raise ValueError("Select a detected serial port for telemetry requests")
+            policy = self.config.get("mavlink.signing_policy", {}) or {}
+            if (self.signing_key or self.config.get("mavlink.signing_expected")
+                    or policy.get("default") == "required" or "required" in (policy.get("links") or {}).values()):
+                raise ValueError("Use passive mode when MAVLink signing is configured")
         async with self._lock:
             await self._stop_locked("new connection")
             sid = _sid("live")
             p = self._new_pipeline(sid, "live", spec.text, live_clock=True)
             sess = ActiveSession(sid, "live", spec.text, p)
             sess.live = LiveMavlinkSource(spec, self._push_frame, lambda st, d: self._conn_state(sess, st, d),
+                                          request_streams=request_streams, target=self.config.get("mavlink.vehicle_sysid"),
                                           reconnect=bool(self.config.get("mavlink.auto_reconnect", True)),
                                           rmin=float(self.config.get("mavlink.reconnect_min_s", 1)),
                                           rmax=float(self.config.get("mavlink.reconnect_max_s", 15)))
             self.active = sess
             sess.live.start()
         self.db.insert("connections", {"session_id": sid, "t": time.time(), "spec": spec.text, "state": "CONNECTING", "detail": "operator request"}, critical=True)
-        self.audit.record("CONNECTION_OPENED", spec.text, {"session_id": sid}, actor=actor, role=role)
+        self.audit.record("CONNECTION_OPENED", spec.text, {"session_id": sid, "request_streams": request_streams}, actor=actor, role=role)
         return {"session_id": sid, "spec": spec.text}
 
     async def start_simulation(self, scenario: str, speed: float = 1.0, duration_s: float = 900.0, actor="operator", role="admin") -> dict:
@@ -711,6 +720,7 @@ class Runtime:
             issues.append({"component": "disk", "status": "LOW", "message": f"Disk nearly full ({free_mb:.0f} MB free)"})
         if mem_mb > float(self.config.get("limits.max_memory_mb", 2048)):
             issues.append({"component": "memory", "status": "HIGH", "message": f"Memory {mem_mb:.0f} MB above limit"})
+        requesting = bool(sess and sess.live and sess.live.request_streams)
         score = max(0, 100 - 20 * len([i for i in issues if i["component"] != "mavlink"]) - (10 if conn_state != "CONNECTED" else 0))
         status = "healthy" if not issues else ("degraded" if score >= 50 else "unhealthy")
         return {
@@ -718,7 +728,7 @@ class Runtime:
             "mavlink": conn_state.lower(), "recording": bool(rec and rec["status"] == "RECORDING"),
             "database": dbs["status"], "websocket": "healthy", "ids": "degraded" if det_err else "healthy",
             "forensics": "healthy", "session": {"session_id": sess.session_id, "kind": sess.kind, "source": sess.source} if sess else None,
-            "connection": self.last_connection, "read_only": bool(self.config.get("security.read_only", True)),
+            "connection": self.last_connection, "request_streams": requesting, "read_only": not requesting and bool(self.config.get("security.read_only", True)),
             "subsystems": {
                 "ingest": {"queued": self.ingest_q.qsize() if self.ingest_q else 0, "max": self.ingest_q.maxsize if self.ingest_q else 0, "dropped": self.ingest_dropped,
                            "packet_rate_hz": sess.pipeline.packet_rate() if sess else 0, "packets": sess.pipeline.idx if sess else 0,

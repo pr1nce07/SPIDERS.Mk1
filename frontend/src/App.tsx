@@ -149,7 +149,7 @@ function StatusBar() {
       {item("DB", h?.database === "healthy" ? "ok" : "crit", `${h?.database ?? "N/A"} · q ${h?.subsystems?.database?.queued ?? 0}`)}
       {item("DISK", (h?.resources?.disk_free_mb ?? 1e9) < 2000 ? "warn" : "ok", h ? `${(h.resources.disk_free_mb / 1024).toFixed(1)} GB free` : "N/A")}
       {item("WS", wsOk ? "ok" : "crit", wsOk ? "connected" : "reconnecting…")}
-      {h?.read_only && <span className="it t-ok">READ-ONLY</span>}
+      {h?.request_streams ? <span className="it">STREAM REQUESTS</span> : h?.read_only && <span className="it t-ok">READ-ONLY</span>}
       <div className="grow" />
       <span className="mono">{clock.toISOString().substring(11, 19)} UTC</span>
     </footer>

@@ -3,7 +3,7 @@
 
 A ground control station and IDS for Pixhawk 6C running ArduPilot with the PUSHPAK IDS firmware. It combines a live GCS view, distributed intrusion detection, incident correlation, forensic evidence cases, a visual IDS rule builder and flight replay. It was built from `PUSHPAK_GCS_IDS_BUILDER_MASTER_PROMPT.md`.
 
-**The GCS is read-only.** It only receives MAVLink. No transport or API can send commands to a vehicle. Detection does four things: it detects, records, alerts and preserves evidence.
+**Passive by default.** Under Serial / USB, choose a detected port and its baud rate. Refresh after plugging in a radio. Enable **Request ArduPilot telemetry** before connecting to request attitude, battery, GPS, RC and sensor groups directly on an unsigned link. SPIDERS sends only MAVLink REQUEST_DATA_STREAM after an ArduPilot heartbeat, up to three batches per serial connection. Rates depend on firmware and available bandwidth. Manual ports, UDP and TCP remain passive.
 
 ## Run
 
