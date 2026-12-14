@@ -32,6 +32,7 @@ For frontend development with hot reload, run the backend and Vite in separate t
 Push-Location backend
 & ..\.venv\Scripts\python.exe run.py
 
+!!!! if another local host instance already running on your device !!!
 # Terminal 2
 Push-Location frontend
 npm run dev  # open the URL printed by Vite
