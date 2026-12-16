@@ -104,11 +104,23 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
       </div>
       {tel.kind === "simulation" && <span className="chip sim-label" title={tel.scenario ? `SIMULATION · ${tel.scenario}` : "SIMULATION"}>SIM<span className="chip-detail">ULATION{tel.scenario ? ` · ${tel.scenario}` : ""}</span></span>}
       {tel.kind === "replay" && <span className="chip bg-info t-info">REPLAY</span>}
-      <div className="strip">
-        {chips.map(([label, tone, pulse]) => (
-          <span key={label} className={`chip t-${tone}`}><span className={`dot ${pulse ? "pulse" : ""}`} />{label}</span>
+      <div className="status-ribbon">
+        {chips.slice(0,2).map(([label,tone,pulse],i) => (
+          <span key={i} title={label} className={`chip t-${tone}${i === 1 && pulse ? " rec-live" : ""}`}>
+            <span className={i === 0 && pulse ? "dot pulse" : "dot"} />{label}
+          </span>
         ))}
-        {tel.connection?.sysid != null && <span className="chip t-muted">SYSID {tel.connection.sysid}</span>}
+        <details className="status-more" onBlur={e => {
+          if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+        }} onKeyDown={e => {if (e.key === "Escape") e.currentTarget.open = false;}}>
+          <summary aria-label="System status" title="System status">{I("M4 7h16|M4 12h16|M4 17h16")}</summary>
+          <div className="status-list">
+            {chips.slice(2).map(([label,tone],i) => (
+              <span key={i} className={`chip t-${tone}`}><span className="dot" />{label}</span>
+            ))}
+            {tel.connection?.sysid != null && <span className="chip t-muted">SYSID {tel.connection.sysid}</span>}
+          </div>
+        </details>
       </div>
       <button
         className="btn ghost icon theme-toggle"

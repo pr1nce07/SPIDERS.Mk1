@@ -1,3 +1,4 @@
+import "./notifications.css";
 import React, { useEffect, useState } from "react";
 import type { Explanation, TimelineEvent, TraceRow } from "../types";
 import { fmtVal, stateTone, time } from "../lib/format";
@@ -134,22 +135,26 @@ export function KV({ rows }: { rows: [React.ReactNode, React.ReactNode][] }) {
 }
 
 export function Toasts() {
-  const toasts = useLive((s) => s.toasts);
-  return (
-    <div className="toasts" aria-live="polite" aria-relevant="additions">
-      {toasts.map((t) => t.incident ? (
-        <div key={t.id} className="toast incident-note">
-          <div className="note-top">
-            <span>{t.incident.sample ? "Preview" : "Incident"} · {t.incident.ref}</span>
-            <button aria-label="Dismiss incident notification" onClick={() => setState(s => ({toasts:s.toasts.filter(x => x.id !== t.id)}))}>×</button>
+  const toasts = useLive(s => s.toasts);
+  return <>
+    <div className="event-popups" aria-live="polite" aria-relevant="additions">
+      {toasts.map(t => t.incident && (
+        <div key={t.id} className="event-popup" title={t.incident.sample ? "Preview" : t.incident.ref}>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10.6 4a1.6 1.6 0 0 1 2.8 0l8.3 14.5a1.6 1.6 0 0 1-1.4 2.4H3.7a1.6 1.6 0 0 1-1.4-2.4Z M12 9v5 M12 17h.01"/>
+          </svg>
+          <div>
+            <strong>Incident &middot; {t.incident.score === null ? "Confidence unavailable" : t.incident.score + "% confidence"}</strong>
+            {t.text}
           </div>
-          <strong>{t.text}</strong>
-          <div className="note-score"><span>Confidence</span><b>{t.incident.score}%</b></div>
-          <div className="note-track"><div style={{width:t.incident.score+"%"}} /></div>
+          <button type="button" aria-label="Dismiss notification" onClick={() => setState(s => ({toasts:s.toasts.filter(x => x.id !== t.id)}))}>×</button>
         </div>
-      ) : <div key={t.id} className={`toast ${t.kind}`}>{t.text}</div>)}
+      ))}
     </div>
-  );
+    <div className="toasts" aria-live="polite" aria-relevant="additions">
+      {toasts.map(t => !t.incident && <div key={t.id} className={ "toast " + t.kind }>{t.text}</div>)}
+    </div>
+  </>;
 }
 
 export function Confidence({ v, basis }: { v: number | null | undefined; basis?: string }) {

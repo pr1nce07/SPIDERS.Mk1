@@ -20,7 +20,7 @@ export interface LiveState {
   results: any[];
   builder: { nodes?: any; traces: any[] };
   sessionId: string | null;
-  toasts: { id: number; group?: string; incident?: {ref:string; score:number; sample:boolean}; text: string; kind: string }[];
+  toasts: { id: number; group?: string; incident?: {ref:string; score:number | null; sample:boolean}; text: string; kind: string }[];
 }
 
 const initial: LiveState = {
@@ -60,10 +60,10 @@ export function useLive<T>(selector: (s: LiveState) => T): T {
 }
 
 let toastId = 1;
-export function toast(text: string, kind: "info" | "error" | "ok" | "warn" = "info", group?: string, incident?: {ref:string; score:number; sample:boolean}) {
+export function toast(text: string, kind: "info" | "error" | "ok" | "warn" = "info", group?: string, incident?: {ref:string; score:number | null; sample:boolean}) {
   const id = toastId++;
   setState((s) => ({ toasts: [...s.toasts.filter(t => !group || t.group !== group).slice(-4), { id, text, kind, group, incident }] }));
-  setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), incident ? 8500 : kind === "error" ? 7000 : 4000);
+  setTimeout(() => setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), incident ? 2000 : kind === "error" ? 7000 : 4000);
 }
 
 // ------------------------------------------------------------------ websockets
@@ -71,16 +71,46 @@ const notified = new Set<string>();
 const chime = new Audio("/confidence-alert.mp3");
 chime.preload = "auto";
 
-function announceIncident(ref: string, title: string, confidence: number, sample = false, sound = true) {
-  const score = Math.round(confidence * 1000) / 10;
-  toast(title, "warn", sample ? "incident-preview" : undefined, {ref, score, sample});
-  if (!sound || !chime.paused) return;
+// Keep one follow-up chime for bursts so playback never overlaps or falls far behind.
+let pending = false;
+let blocked = false;
+let playing = false;
+function requestChime() {
+  pending = true;
+  if (!blocked) playPending();
+}
+
+function playPending() {
+  if (!pending || playing) return;
+  playing = true;
+  pending = false;
   chime.currentTime = 0;
-  void chime.play().catch(error => {
-    toast(error.name === "NotAllowedError"
-      ? "Click anywhere in the app to allow sound for future incidents."
-      : "Unable to play the incident sound.", "info", "audio-feedback");
+  void chime.play().then(() => {
+    blocked = false;
+    setState(s => ({toasts: s.toasts.filter(t => t.group !== "audio-feedback")}));
+  }).catch(error => {
+    playing = false;
+    blocked = error.name === "NotAllowedError";
+    pending = blocked;
+    toast(blocked ? "Click or press a key to play the pending alert and enable sound."
+      : "Unable to play the alert sound.", "info", "audio-feedback");
   });
+}
+chime.onended = () => {
+  playing = false;
+  playPending();
+};
+function retryBlocked() {
+  if (blocked) playPending();
+}
+window.addEventListener("click", retryBlocked);
+window.addEventListener("keydown", retryBlocked);
+
+function announceIncident(ref: string, title: string, confidence: number, sample = false, sound = true) {
+  const score = Number.isFinite(confidence) && confidence >= 0 && confidence <= 1
+    ? Math.round(confidence * 1000) / 10 : null;
+  toast(title, "warn", sample ? "incident-preview" : undefined, {ref, score, sample});
+  if (sound) requestChime();
 }
 
 export function testConfidenceSound(sound = true) {
@@ -89,12 +119,15 @@ export function testConfidenceSound(sound = true) {
 
 function notifyIncident(data: Incident) {
   const {confidence, incident_id, session_id, title} = data;
-  if (typeof confidence !== "number" || !(confidence >= 0.60 && confidence <= 1)) return;
-  const key = session_id + ":incident:" + incident_id;
-  if (notified.has(key)) return;
+  if (firstNotification(session_id + ":incident:" + incident_id))
+    announceIncident(incident_id, title, confidence);
+}
+
+function firstNotification(key: string) {
+  if (notified.has(key)) return false;
   notified.add(key);
   if (notified.size > 5000) notified.delete(notified.values().next().value!);
-  announceIncident(incident_id, title, confidence);
+  return true;
 }
 const MAX_PACKETS = 5000;
 
@@ -133,7 +166,9 @@ function onMessage(channel: string, msg: { type: string; data: any }) {
   } else if (type === "health") {
     setState({ health: data });
   } else if (type === "alert") {
-
+    if (data.alert_id && firstNotification(data.session_id + ":alert:" + data.alert_id)) {
+      requestChime();
+    }
     setState((s) => {
       const others = s.alerts.filter((a) => a.alert_id !== data.alert_id);
       return { alerts: [data, ...others].slice(0, 1000) };

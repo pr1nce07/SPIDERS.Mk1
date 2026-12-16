@@ -93,7 +93,7 @@ function Display() {
       </Panel>
       <Panel title="Event notifications">
         <div className="row wrap">
-          <span className="small">Open incidents trigger one notification and chime at 60–100% confidence.</span>
+          <span className="small">Every new open incident shows a popup and chimes, regardless of confidence. Individual IDS alerts only chime. Click or press a key to enable blocked audio.</span>
           <button className="btn" onClick={() => testConfidenceSound()}>Test alert sound</button>
         </div>
       </Panel>
